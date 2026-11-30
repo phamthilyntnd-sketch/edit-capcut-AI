@@ -216,6 +216,13 @@ if ($env:CLAUDE_CONFIG_DIR) {   # máy đặt thư mục cấu hình riêng cho 
     }
     Ok "Máy dùng CLAUDE_CONFIG_DIR: $env:CLAUDE_CONFIG_DIR (đã đặt skill vào đó)"
 }
+# Skill phụ đi kèm: /video-text-design-2026 (thiết kế chữ 2026) = thư mục skill-chu-2026 trong skill này (tự cập nhật cùng)
+$chuSrc = Join-Path $ThuMuc "skill-chu-2026"
+$chuDst = Join-Path $env:USERPROFILE ".claude\skills\video-text-design-2026"
+if ((Test-Path (Join-Path $chuSrc "SKILL.md")) -and -not (Test-Path (Join-Path $chuDst "SKILL.md"))) {
+    if (-not $KiemTra) { cmd /c mklink /J "$chuDst" "$chuSrc" | Out-Null }
+}
+if (Test-Path (Join-Path $chuDst "SKILL.md")) { Ok "Có skill thiết kế chữ /video-text-design-2026" } else { Canh "Chưa có /video-text-design-2026 (chạy lại bộ cài)" }
 
 Write-Host ""
 if ($kq -eq 0) {

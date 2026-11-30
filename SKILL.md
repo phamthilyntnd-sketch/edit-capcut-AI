@@ -310,6 +310,13 @@ Chép `_mau.json` → `<ma>.json`, điền: `mau_chinh` / `mau_dam` / `mau_vien`
 11. **Nguyên tắc TikTok:** chữ trong vùng an toàn (y 220–1520, không sát mép phải); hook 3s đầu; nhãn "Hợp tác quảng cáo"; không từ cấm/claim y tế; số liệu chỉ từ `facts`; 9:16 1080×1920; -14 LUFS.
 12. **Sửa TẠI CHỖ project đang góp ý, không tạo v2/v3:** `--capcut` mặc định cập nhật project ghi trong `du-an.json` (`cap_nhat.py`: dựng vào `<tên>__moi`, chuyển bản cũ — không xoá — sang `projects/<du-an>/_draft-cu/`, giữ draft_id, sửa danh sách CapCut). Chỉ giữ 1 bản sao lưu gần nhất. `--moi` = tạo project mới (lần đầu). CapCut phải ĐÓNG HẲN (kể cả khay) — nhờ người dùng, không tự tắt. Ổ đĩa phải còn ≥ 2 GB; thiếu thì báo, không tự xoá project khác.
 
+## QUY CHUẨN THIẾT KẾ CHỮ 2026 (30/11/2026)
+Trước khi viết `nhan` của mỗi video: ĐỌC `SK/skill-chu-2026/SKILL.md` (cũng là skill riêng `/video-text-design-2026`,
+bộ cài tự liên kết). Tóm tắt luật: tối đa 2 font + 3 màu chữ / video; chỉ font trong `SK/fonts/` (đã kiểm đủ dấu tiếng
+Việt); 30 kiểu chữ quy chuẩn TS01–TS30 ánh xạ sang TT dựng được (kiểu chưa dựng được ghi rõ — không giả); hiệu ứng
+vào 0,15–0,4s cho hook / từ khoá, 0,4–1s cho chữ sang; giá / ưu đãi chỉ từ brief; chấm điểm 100 (≥ 80 mới giao, sai
+chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù điểm cao) — ghi điểm vào `nhat-ky.md`.
+
 ## NHẬN DIỆN NỘI DUNG TỪNG CÂU → CHỌN HIỆU ỨNG (20/11/2026)
 Người dùng: "nhận diện nội dung video để chọn hiệu ứng cho phù hợp". `scripts/noi_dung.py` đọc lời nói (chỉ phần giữ lại,
 tách câu theo dấu câu / khoảng lặng > 0,6s) và gắn LOẠI cho từng câu, khớp NGUYÊN TỪ ("đêm" không phải "êm", "như" không

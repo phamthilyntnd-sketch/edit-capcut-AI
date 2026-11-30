@@ -911,12 +911,12 @@ def bo_chuyen(cfg):
 # phẩm và video"). Loại câu đang nói ở chỗ chuyển (noi-dung.json) chọn kiểu; nhóm phong cách chữ (bán hàng / review /
 # chuyên gia / sang / vui) chọn nhịp (bao nhiêu chuyển cảnh, cách nhau bao lâu) và độ "mạnh" của kiểu.
 CHUYEN_NOI_DUNG = {
-    "so_sanh": ["then-and-now", "split", "wipe-left"], "gia": ["white-flash", "pull-in", "flash"],
-    "uu_dai": ["white-flash", "flash", "pull-in"], "thuong_hieu": ["light-beam", "blurred-highlight", "dissolve-ii"],
+    "so_sanh": ["then-and-now", "split", "wipe-left"], "gia": ["pull-in", "twinkle-zoom", "light-sweep-ii"],
+    "uu_dai": ["twinkle-zoom", "pull-in", "light-sweep-ii"], "thuong_hieu": ["light-beam", "blurred-highlight", "dissolve-ii"],
     "danh_sach": ["page-turning", "slide", "wipe-up"], "huong_dan": ["slide", "wipe-up", "page-turning"],
     "mo_dau": ["inhale", "pull-in", "woosh"], "cau_hoi": ["inhale", "woosh", "pull-in"],
     "van_de": ["horizontal-blur", "shake-3", "blur"], "dich_vu": ["slide", "dissolve", "wipe-right"],
-    "cta": ["pull-in", "white-flash", "slide"], "loi_ich": ["mix", "slide", "twinkle-zoom"],
+    "cta": ["pull-in", "slide", "twinkle-zoom"],   # không chớp trắng (góp ý 17/11) "loi_ich": ["mix", "slide", "twinkle-zoom"],
 }
 # nhóm "sang" không chớp / rung: đổi sang kiểu êm cùng ý
 CHUYEN_EM = {"white-flash": "blurred-highlight", "flash": "light-beam", "shake-3": "blur", "woosh": "dissolve",
@@ -1969,6 +1969,26 @@ def main():
                 v += 1
                 name = f"{cfg['draft']} v{v}"
         ops = list(text_style_ops) + trans_ops
+        # ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT (30/11, da_dang_capcut.py): hiệu ứng cảnh theo câu, cảnh trám chuyển động suốt
+        # cảnh, chữ quan trọng có hiệu ứng lặp, hiệu ứng người — theo nhóm phong cách chữ
+        import da_dang_capcut as ddc
+        kh_dd = ddc.ke_hoach(cfg, None if basic else nhom_video(cfg), nd_P, m, nhans, broll, total, hat=P.name)
+        if kh_dd["hieu_ung"] and "hieu_ung_capcut" not in cfg:
+            cfg["hieu_ung_capcut"] = [{"slug": e["slug"], "at": e["at"], "dur": e["dur"]} for e in kh_dd["hieu_ung"]]
+            cfg["hieu_ung_toi_da"] = max(int(cfg.get("hieu_ung_toi_da", 2)), len(kh_dd["hieu_ung"]))
+        for e in kh_dd["nguoi"]:
+            ops.append({"op": "effect", "slug": e["slug"], "start": e["at"], "duration": e["dur"]})
+        for b in broll:
+            if b["ref"] in kh_dd["tram"]:
+                b["combo"] = kh_dd["tram"][b["ref"]]
+        for n in nhans:
+            if n["name"] in kh_dd["chu_lap"]:
+                n["lap"] = kh_dd["chu_lap"][n["name"]]
+        print("Tài nguyên CapCut theo nội dung:",
+              "hiệu ứng cảnh " + (", ".join(f"{e['slug']}@{e['at']:.1f}s({e['ly_do']})" for e in kh_dd['hieu_ung']) or "-"),
+              "| cảnh trám chuyển động " + (", ".join(f"{k}:{v}" for k, v in kh_dd['tram'].items()) or "-"),
+              "| chữ lặp " + (", ".join(f"{k}:{v}" for k, v in kh_dd['chu_lap'].items()) or "-"),
+              "| hiệu ứng người " + (", ".join(f"{e['slug']}@{e['at']:.1f}s" for e in kh_dd['nguoi']) or "-"))
         if "hieu_ung_capcut" not in cfg and not basic and cfg.get("kho_capcut", True):
             hu = []   # KHÔNG hiệu ứng mở đầu (góp ý 17/11: "hiệu ứng mở đầu bị chớp, bỏ đi") — chỉ nhấn nhẹ ở ý chính
             nhan_moc = [n["a"] for n in nhans if n.get("san_pham")] + [n["a"] for n in nhans if tc.kieu(n) == "chinh"][-1:]
@@ -2044,7 +2064,7 @@ def main():
                 print("! Chưa có font Be Vietnam Pro (chạy: font_viet.py tai be-vietnam-pro) — CapCut dùng font mặc định")
             # KHO CHỮ TEAM (kho/kho-text.md): chữ nhấn ghi "kho": "<mã>" -> nhân bản đúng kiểu (font, màu, viền, hiệu ứng, hoạt ảnh)
             kho_muc = [{"text": "\n".join(tc.lines(n)), "start": n["a"], "kho": n["kho"],
-                        "bo_anim": bool(n.get("vao_pc")), "mau": n.get("mau")} for n in nhans if n.get("kho")]
+                        "bo_anim": bool(n.get("vao_pc") or n.get("lap")), "mau": n.get("mau")} for n in nhans if n.get("kho")]
             if kho_muc:
                 import kho_text
                 mau_ = GREEN if cfg.get("kho_doi_mau") else None
@@ -2056,7 +2076,7 @@ def main():
                       for tr in dc["tracks"] if tr["type"] == "text" for sg in tr["segments"]]
             na = 0
             for n in nhans:
-                if n.get("kho") and not n.get("vao_pc"):
+                if n.get("kho") and not n.get("vao_pc") and not n.get("lap"):
                     continue            # kiểu kho đã có hoạt ảnh riêng (trừ khi chuyển động theo phong cách đã chọn)
                 txt = "\n".join(tc.lines(n))
                 hit = [sid for sid, tx, st in segs_t if tx == txt and abs(st - n["a"]) < 0.05]
@@ -2068,7 +2088,9 @@ def main():
                 dur = n["b"] - n["a"]
                 vd = n.get("vao_dur") or vd
                 cmd = ["capcut", "text-anim", res["draft_path"], hit[0], "--intro", vi, "--intro-duration", f"{min(vd, dur / 3):.2f}"]
-                if dur > 1.2:
+                if n.get("lap"):     # chữ quan trọng: hiệu ứng LẶP suốt lúc hiện (thay cho vào / ra)
+                    cmd = ["capcut", "text-anim", res["draft_path"], hit[0], "--combo", n["lap"], "--combo-duration", f"{min(1.0, dur):.2f}"]
+                elif dur > 1.2:
                     cmd += ["--outro", ra, "--outro-duration", f"{min(rd, dur / 4):.2f}"]
                 rr = run(cmd, shell=True)
                 na += rr.returncode == 0
@@ -2076,7 +2098,7 @@ def main():
                     print("  ! hiệu ứng chữ lỗi:", (rr.stdout + rr.stderr)[-300:])
             import hau_ky
             nv = hau_ky.ap_video_anim(res["draft_path"], [{"start": b["start"], "dur": b["duration"], "vao": b.get("vao"),
-                                                           "ra": b.get("ra")} for b in broll])
+                                                           "ra": b.get("ra"), "combo": b.get("combo")} for b in broll])
             if nv:
                 print(f"Hoạt ảnh cảnh trám CapCut: {nv}/{len(broll)}")
             # sửa lệch làm tròn (chồng 1µs / hở 0ms trên track chính) trước khi CapCut tự dồn đoạn

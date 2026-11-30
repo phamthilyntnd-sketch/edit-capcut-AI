@@ -24,5 +24,9 @@ def ap_video_anim(dp, items, track="Canh tram"):
             cmd += ["--intro", it["vao"], "--intro-duration", f"{d:.2f}"]
         if it.get("ra") and it["dur"] > 2.0:
             cmd += ["--outro", it["ra"], "--outro-duration", f"{d:.2f}"]
+        if it.get("combo") and not it.get("vao") and not it.get("ra"):   # chuyển động suốt cảnh (Ken Burns / nảy nhẹ)
+            cmd += ["--combo", it["combo"], "--combo-duration", f"{it['dur']:.2f}"]
+        if len(cmd) == 4:
+            continue
         n += _run(cmd).returncode == 0
     return n

@@ -330,6 +330,24 @@ chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù
 Đã thử 30/11 Kb4: phong cách Tối giản thanh lịch → hook `blur`, tên SP `mini-zoom` / `zoom-in`, ý `fade-in`, ưu đãi
 `showing-up`, từ khoá `concentrate`; CapCut gắn 6/6 chữ.
 
+## ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT (30/11/2026)
+Người dùng: "chưa thấy khác biệt, dùng nguồn tài nguyên của CapCut để đẩy đa dạng". Trước đó skill khoá 9 hiệu ứng cảnh
+"mượt", tối đa 2, cảnh trám không chuyển động. `scripts/da_dang_capcut.py` lập kế hoạch từ kho CapCut thật
+(`kho/capcut.json`: 311 hiệu ứng cảnh, 59 hiệu ứng người, 93 hoạt ảnh kết hợp video), `dung.py --capcut` gắn vào draft:
+- **Hiệu ứng cảnh theo câu** (`CANH_NOI_DUNG`): giá / ưu đãi → kim tuyến, sparkle, confetti · thương hiệu → leak, gleam,
+  halo · mở đầu / câu hỏi → zoom-lens, camera-focus · so sánh → dual-screens, blinds · kêu gọi → tim, sao · lợi ích /
+  cảm nhận → nắng, sương, bướm · chi tiết SP → gleam, mini-stars, halo. Số lượng theo nhóm: bán hàng / vui 5, review 4,
+  chuyên gia / sang 3; cách nhau ≥ 3s; không trong 1s đầu; LUÔN loại chớp / rung / nhấp nháy / nhiễu / glitch (`CAM`);
+  sang / chuyên gia không dùng tim, bướm, confetti.
+- **Cảnh trám chuyển động suốt cảnh** (`CAM_TRAM`, image-anim --combo): zoom-1/2, pan trái/phải, sway, bounce theo nhóm —
+  chỉ cảnh không có hoạt ảnh vào / ra riêng.
+- **Hiệu ứng người** (nhóm vui / bán hàng, 1 lần ở câu cảm nhận / kêu gọi / lợi ích, không trùng cảnh trám).
+- Chữ hiệu ứng lặp (`capcut_chu_lap`): TẮT — capcut-cli 0.33.1 bỏ qua `--combo` của text-anim (đã thử).
+- Chuyển cảnh theo nội dung không còn chớp trắng (giá / ưu đãi / CTA dùng pull-in, twinkle-zoom, light-sweep).
+In dòng "Tài nguyên CapCut theo nội dung: …". Tắt từng phần: `capcut_hieu_ung_canh`, `capcut_cam_tram`,
+`capcut_hieu_ung_nguoi` = false. Đã gắn thật Kb4 30/11: 3 hiệu ứng cảnh (halo-2, sunset-4, gleam-1), 8/8 cảnh trám có
+hoạt ảnh (4 chuyển động suốt cảnh), 6/6 chữ, 1 chuyển cảnh ở vết cắt. Ảnh tổng hợp: `demo-chu-2026/TAI-NGUYEN-CAPCUT.jpg`.
+
 ## MÀU CHỮ NỔI TRÊN VIDEO (30/11/2026)
 Người dùng: "màu text phụ thuộc màu sản phẩm, màu video, màu nhãn hiệu, đảm bảo nổi bật". Hai lớp:
 1. `mau_tu_dong.py` chọn màu nhấn từ logo / màu bao bì / cảnh cận sản phẩm, trừ điểm màu trùng nền (như cũ).

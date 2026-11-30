@@ -139,6 +139,19 @@ dấu tiếng Việt. Muốn thêm font mới: chỉ font OFL, chép vào `SK/fo
 Không chọn chỉ theo ngành: kết hợp mục tiêu video, người xem, yêu cầu thương hiệu. Trong `edit-capcut-ai`, ngành chọn
 bộ kiểu (`cong_thuc.bo_tiktok`), loại câu nói chọn vai, vai chọn kiểu.
 
+### 6b. Phong cách chữ theo ngành — 16 ngành × 3 phong cách (30/11/2026)
+`SK/kho/bo-chu-nganh.json`: mỗi ngành (mỹ phẩm, spa, trang sức, thời trang, ẩm thực, đồ uống, gia dụng, công nghệ,
+mẹ và bé, TP chức năng, du lịch, bất động sản, xe, giáo dục, tài chính, dịch vụ) có 3 phong cách, mỗi phong cách định
+kiểu TT cho từng vai (hook, ý, từ khoá, giá, ưu đãi, tên SP, CTA, danh sách, mô tả) + bảng màu gợi ý. Ví dụ mỹ phẩm:
+"Sang tinh tế" (TT04 / TT12) · "Gen Z ngọt ngào" (TT05 / TT08 / TT22) · "Review thật" (TT14 / TT03 / TT25).
+Cách chọn cho mỗi video (tự động trong `cong_thuc.ap`):
+1. `cau-hinh` `"phong_cach_chu": "<khoá>"` (ép), hoặc `false` để tắt.
+2. Hồ sơ thương hiệu `"phong_cach_chu"` — giữ 1 giọng chữ cho 1 khách.
+3. Chấm theo NỘI DUNG video (`noi-dung.md`): nhiều giá / ưu đãi → phong cách bán hàng; nhiều câu hỏi / vấn đề / hướng dẫn
+   → review / hỏi đáp; nhiều chi tiết / thông số / dịch vụ → chuyên gia; slogan / lợi ích → sang; rồi đổi giữa các phong
+   cách hợp gần bằng nhau theo tên dự án (video sau khác video trước).
+Phong cách đã chọn ghi trong `cong-thuc.md`. Demo: `demo-chu-2026/DEMO-CHU-NGANH-1/2.jpg` (máy dựng).
+
 ## 7. Hiệu ứng vào / ra
 
 | Loại chữ | Hiệu ứng | Thời gian vào |

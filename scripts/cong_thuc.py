@@ -94,6 +94,54 @@ def bo_tiktok(ng):
     return out
 
 
+VAI_TT = ("hook", "y", "tu_khoa", "gia", "uu_dai", "ten_sp", "cta", "danh_sach", "mo_ta")
+
+
+# nhóm tính chất của từng phong cách (theo khoá trong bo-chu-nganh.json) -> loại câu nói làm nó hợp hơn
+PC_NHOM = {
+    "ban": ({"uu_dai", "khuyen_mai", "ban_nong", "ban_hang", "hook_gia", "con_so", "ngon_dam"}, {"gia": 3, "uu_dai": 3, "cta": 1}),
+    "review": ({"review", "review_quan", "so_sanh", "hoi_dap", "meo_nha", "truoc_sau", "ket_qua", "top_list", "the_hoc",
+                "me_chia_se"}, {"cau_hoi": 2, "van_de": 2, "so_sanh": 2, "huong_dan": 2, "danh_sach": 2, "cam_nhan": 1}),
+    "chuyen": ({"chuyen_gia", "thong_tin", "ky_thuat", "tin_cay", "an_tam", "chuyen_nghiep", "hud", "series"},
+               {"chi_tiet": 2, "thong_so": 3, "huong_dan": 1, "dich_vu": 2}),
+    "sang": ({"sang", "luxury", "toi_gian", "cao_cap", "thu_gian", "chill", "nhat_ky", "diem_den", "qua_tang", "cau_chuyen",
+              "ra_mat", "gon_gang"}, {"thuong_hieu": 3, "loi_ich": 1, "cam_nhan": 1}),
+    "vui": ({"genz", "lap_lanh", "phoi_do", "quan_xinh", "tre_trung", "de_thuong", "street", "manh_me"},
+            {"cam_nhan": 2, "loi_ich": 1}),
+}
+
+
+def phong_cach_chu(ng, cfg=None, P=None, nd=None, TH=None):
+    """PHONG CÁCH CHỮ THEO NGÀNH (kho/bo-chu-nganh.json, 30/11): mỗi ngành 3 phong cách, mỗi video 1 phong cách.
+    Thứ tự: cau-hinh "phong_cach_chu" > hồ sơ thương hiệu "phong_cach_chu" (giữ 1 giọng cho 1 khách) > chấm điểm theo NỘI
+    DUNG video (noi-dung: nhiều giá / ưu đãi -> bán hàng; nhiều câu hỏi / vấn đề -> review; nhiều chi tiết / thông số ->
+    chuyên gia; slogan / lợi ích -> sang) rồi đổi giữa 2 phong cách hợp nhất theo tên dự án (video sau khác video trước)."""
+    cfg, TH = cfg or {}, TH or {}
+    f = SK / "kho" / "bo-chu-nganh.json"
+    if not f.exists() or cfg.get("phong_cach_chu") is False:
+        return None, None
+    ds = json.loads(f.read_text(encoding="utf-8"))["nganh"].get(ng) or {}
+    if not ds:
+        return None, None
+    for k in (cfg.get("phong_cach_chu"), TH.get("phong_cach_chu")):
+        if k in ds:
+            return k, ds[k]
+    from collections import Counter
+    dem = Counter(x["loai"] for x in nd or [])
+
+    def diem(k):
+        for kh, w in PC_NHOM.values():
+            if k in kh:
+                return sum(dem.get(l, 0) * v for l, v in w.items())
+        return 0
+    xep = sorted(ds, key=lambda k: -diem(k))
+    hop = [k for k in xep if diem(k) >= 0.6 * diem(xep[0])][:2]   # chỉ đổi giữa các phong cách hợp gần bằng nhau
+    import zlib
+    seed = str(cfg.get("draft") or cfg.get("title") or (Path(P).name if P else "")) or "x"
+    k = hop[zlib.crc32(seed.encode("utf-8")) % len(hop)]
+    return k, ds[k]
+
+
 def chon_bo_kho(cfg, ng, P=None):
     """Bộ kiểu kho cho 1 video: cau-hinh "bo_kho" thắng; không thì chọn theo tên dự án (mỗi video 1 bộ, đổi giữa các video)."""
     if cfg.get("bo_kho") in BO_KHO or cfg.get("bo_kho") == "tiktok":
@@ -304,12 +352,19 @@ def ap(cfg, TH, P=None, in_ra=True, ghi=True):
         if ng:
             vai_map.update(ct["nganh"][ng].get("kho", {}))
         bk = chon_bo_kho(cfg, ng, P)
+        nd = _noi_dung(cfg, TH, P, gan)
         BO_TT = bo_tiktok(ng) if bk == "tiktok" else {}
+        if bk == "tiktok":
+            pk, pc = phong_cach_chu(ng, cfg, P, nd, TH)
+            if pc:
+                BO_TT.update({v: pc[v] for v in VAI_TT if pc.get(v)})
+                cfg["phong_cach_chu"] = pk
+                gan.append(f"- Phong cách chữ ngành: **{pk}** — {pc['ten']} (hợp: {pc['hop']}); đổi bằng \"phong_cach_chu\": "
+                           + " | ".join(json.loads((SK / 'kho' / 'bo-chu-nganh.json').read_text(encoding='utf-8'))['nganh'][ng]))
         cfg["bo_kho"] = bk
         ten_bo = "kiểu chữ TikTok theo ngành (kho 1.035 mẫu)" if bk == "tiktok" else BO_KHO[bk]["ten"]
         gan.append(f"- Bộ kiểu: **{bk}** — {ten_bo} (đổi bằng \"bo_kho\": tiktok | {' | '.join(BO_KHO)})")
         dem_vai = {}
-        nd = _noi_dung(cfg, TH, P, gan)
         nh = sorted(enumerate(cfg.get("nhan", [])), key=lambda x: float(x[1].get("sau", 0)))
         truoc = None
         for j, (i, n) in enumerate(nh):

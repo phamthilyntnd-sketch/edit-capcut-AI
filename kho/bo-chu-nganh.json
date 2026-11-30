@@ -1,0 +1,133 @@
+{
+ "_huong_dan": "PHONG CÁCH CHỮ THEO NGÀNH (30/11/2026, người dùng: 'đa dạng cách dùng, hợp nhiều sản phẩm ngành hàng'). Mỗi ngành 3 phong cách; mỗi video tự chọn 1 phong cách (đổi giữa các video theo tên dự án), trong video xoay các kiểu TT của từng vai. Ép 1 phong cách: cau-hinh \"phong_cach_chu\": \"<khoá>\". Vai: hook, y, tu_khoa, gia, uu_dai, ten_sp, cta, danh_sach, mo_ta. Mã TT: kho/kieu-tiktok.json. 'mau' = bảng màu gợi ý (chỉ minh hoạ; màu thật theo thương hiệu / mau_tu_dong).",
+ "nganh": {
+  "my-pham": {
+   "sang": {"ten": "Sang tinh tế", "hop": "skincare cao cấp, nước hoa, serum", "mau": ["#F6F0E6", "#C9AE83", "#6E4C3B"],
+    "hook": ["TT04", "TT12"], "y": ["TT12", "TT01"], "tu_khoa": ["TT04"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT04", "TT15"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "genz": {"ten": "Gen Z ngọt ngào", "hop": "son, má hồng, mỹ phẩm giá mềm", "mau": ["#FF66B3", "#B29BFF", "#FFFFFF"],
+    "hook": ["TT05", "TT08"], "y": ["TT25", "TT22"], "tu_khoa": ["TT08"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "review": {"ten": "Review thật", "hop": "KOC dùng thử, trước / sau", "mau": ["#FFFFFF", "#FFD600", "#171717"],
+    "hook": ["TT14", "TT03"], "y": ["TT25", "TT02"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT18"], "mo_ta": ["TT01"]}
+  },
+  "spa-tham-my": {
+   "thu_gian": {"ten": "Thư giãn", "hop": "gội đầu dưỡng sinh, massage, không gian spa", "mau": ["#FFF8E7", "#D8CEB9", "#6E4C3B"],
+    "hook": ["TT12", "TT05"], "y": ["TT12", "TT01"], "tu_khoa": ["TT04"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT04"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "ket_qua": {"ten": "Quy trình rõ ràng", "hop": "liệu trình, nail, mi, phun xăm", "mau": ["#FFFFFF", "#F4B8C5", "#171717"],
+    "hook": ["TT14", "TT03"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "uu_dai": {"ten": "Ưu đãi khai trương", "hop": "combo, voucher, khai trương", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT16"], "y": ["TT25", "TT02"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17", "TT10"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "trang-suc": {
+   "luxury": {"ten": "Luxury", "hop": "vàng, kim cương, đồng hồ", "mau": ["#F6F0E6", "#C9AE83", "#171717"],
+    "hook": ["TT04", "TT21"], "y": ["TT12", "TT04"], "tu_khoa": ["TT04"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT04"], "cta": ["TT12", "TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "qua_tang": {"ten": "Quà tặng cảm xúc", "hop": "quà 8/3, 20/10, cặp đôi", "mau": ["#FFF4E8", "#F4B8C5", "#862C39"],
+    "hook": ["TT05", "TT06"], "y": ["TT25", "TT05"], "tu_khoa": ["TT06"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT06"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "lap_lanh": {"ten": "Lấp lánh trẻ", "hop": "bạc, phụ kiện giá mềm", "mau": ["#FFFFFF", "#B29BFF", "#FF66B3"],
+    "hook": ["TT22", "TT24"], "y": ["TT25", "TT22"], "tu_khoa": ["TT24"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "thoi-trang": {
+   "street": {"ten": "Street đậm", "hop": "streetwear, giày, đồ nam", "mau": ["#FFFFFF", "#171717", "#C6FF41"],
+    "hook": ["TT07", "TT16"], "y": ["TT06", "TT07"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT06"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "toi_gian": {"ten": "Tối giản thanh lịch", "hop": "công sở, kính mắt, túi xách", "mau": ["#FFFFFF", "#171717", "#862C39"],
+    "hook": ["TT12", "TT21"], "y": ["TT12", "TT02"], "tu_khoa": ["TT21"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT04", "TT15"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "phoi_do": {"ten": "Phối đồ vui", "hop": "outfit hằng ngày, nữ trẻ", "mau": ["#FFFFFF", "#FF66B3", "#FFD84D"],
+    "hook": ["TT05", "TT14"], "y": ["TT25", "TT05"], "tu_khoa": ["TT08"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "am-thuc": {
+   "ngon_dam": {"ten": "Ngon đậm", "hop": "món mặn, đồ nướng, lẩu", "mau": ["#FFF3CF", "#F2A541", "#FF3030"],
+    "hook": ["TT07", "TT17"], "y": ["TT25", "TT07"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "quan_xinh": {"ten": "Quán xinh", "hop": "bánh, đồ ngọt, quán nhỏ", "mau": ["#FFF3CF", "#F4DDE0", "#47714A"],
+    "hook": ["TT27", "TT05"], "y": ["TT05", "TT08"], "tu_khoa": ["TT08"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT27"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "review_quan": {"ten": "Review quán", "hop": "đi ăn thử, food tour", "mau": ["#FFFFFF", "#FFD600", "#171717"],
+    "hook": ["TT14", "TT03"], "y": ["TT25", "TT02"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]}
+  },
+  "do-uong": {
+   "tre_trung": {"ten": "Trẻ trung", "hop": "trà sữa, nước ép", "mau": ["#FFFFFF", "#FF66B3", "#B29BFF"],
+    "hook": ["TT08", "TT24"], "y": ["TT22", "TT25"], "tu_khoa": ["TT08"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "chill": {"ten": "Quán chill", "hop": "cà phê, không gian quán", "mau": ["#FFF8E7", "#C4B6A5", "#333333"],
+    "hook": ["TT12", "TT27"], "y": ["TT12", "TT05"], "tu_khoa": ["TT04"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT27"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "khuyen_mai": {"ten": "Khuyến mãi", "hop": "mua 1 tặng 1, khai trương", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT16"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17", "TT10"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "gia-dung": {
+   "ban_nong": {"ten": "Bán hàng nóng", "hop": "TikTok Shop, đồ gia dụng giá tốt", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT07"], "y": ["TT25", "TT07"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "meo_nha": {"ten": "Mẹo nhà cửa", "hop": "dụng cụ bếp, vệ sinh, mẹo dùng", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT14", "TT03"], "y": ["TT25", "TT18"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "gon_gang": {"ten": "Gọn gàng hiện đại", "hop": "thiết bị thông minh, đồ decor", "mau": ["#FFFFFF", "#C4B6A5", "#333333"],
+    "hook": ["TT12", "TT21"], "y": ["TT12", "TT02"], "tu_khoa": ["TT21"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "cong-nghe": {
+   "hud": {"ten": "HUD công nghệ", "hop": "tai nghe, điện thoại, phụ kiện", "mau": ["#FFFFFF", "#00D9FF", "#111827"],
+    "hook": ["TT26", "TT12"], "y": ["TT12", "TT26"], "tu_khoa": ["TT26"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT26"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "so_sanh": {"ten": "Review so sánh", "hop": "so 2 máy, có nên mua", "mau": ["#FFFFFF", "#FFD600", "#111827"],
+    "hook": ["TT14", "TT16"], "y": ["TT25", "TT02"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]},
+   "ra_mat": {"ten": "Ra mắt sản phẩm", "hop": "máy mới, app, SaaS", "mau": ["#FFFFFF", "#00D9FF", "#171717"],
+    "hook": ["TT16", "TT21"], "y": ["TT12", "TT21"], "tu_khoa": ["TT07"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "me-va-be": {
+   "de_thuong": {"ten": "Dễ thương", "hop": "đồ chơi, quần áo bé", "mau": ["#FFF4E8", "#F4B8C5", "#A8D8C8"],
+    "hook": ["TT08", "TT19"], "y": ["TT08", "TT22"], "tu_khoa": ["TT19"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "me_chia_se": {"ten": "Mẹ chia sẻ", "hop": "bỉm, sữa, ăn dặm, kinh nghiệm", "mau": ["#FFF4E8", "#F4B8C5", "#171717"],
+    "hook": ["TT05", "TT14"], "y": ["TT25", "TT02"], "tu_khoa": ["TT08"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "an_tam": {"ten": "An tâm chuyên gia", "hop": "sản phẩm cho mẹ bầu, vệ sinh cho bé", "mau": ["#FFFFFF", "#A8D8C8", "#171717"],
+    "hook": ["TT12", "TT14"], "y": ["TT12", "TT18"], "tu_khoa": ["TT10"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT18"], "mo_ta": ["TT01"]}
+  },
+  "thuc-pham-chuc-nang": {
+   "chuyen_gia": {"ten": "Chuyên gia", "hop": "giải thích thành phần, cách dùng", "mau": ["#FFFFFF", "#47714A", "#171717"],
+    "hook": ["TT14", "TT12"], "y": ["TT18", "TT12"], "tu_khoa": ["TT10"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "cau_chuyen": {"ten": "Câu chuyện người dùng", "hop": "trải nghiệm, thói quen sống khoẻ", "mau": ["#FFF8E7", "#F2A541", "#47714A"],
+    "hook": ["TT05", "TT14"], "y": ["TT25", "TT01"], "tu_khoa": ["TT06"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT06"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "uu_dai": {"ten": "Ưu đãi", "hop": "combo, mua kèm", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT07"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "du-lich": {
+   "nhat_ky": {"ten": "Nhật ký chuyến đi", "hop": "vlog, homestay, cafe view", "mau": ["#F5E6A8", "#FFFAF0", "#777B5C"],
+    "hook": ["TT05", "TT27"], "y": ["TT12", "TT05"], "tu_khoa": ["TT27"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT27"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "diem_den": {"ten": "Điểm đến ấn tượng", "hop": "resort, tour, cảnh đẹp", "mau": ["#FFFFFF", "#F5E6A8", "#171717"],
+    "hook": ["TT16", "TT21"], "y": ["TT12", "TT21"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "top_list": {"ten": "Top list", "hop": "top quán, lịch trình, kinh nghiệm", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT11", "TT14"], "y": ["TT25", "TT13"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT13"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]}
+  },
+  "bat-dong-san": {
+   "cao_cap": {"ten": "Cao cấp", "hop": "căn hộ hạng sang, biệt thự, nội thất", "mau": ["#FFFFFF", "#C9AE83", "#333333"],
+    "hook": ["TT04", "TT21"], "y": ["TT12", "TT04"], "tu_khoa": ["TT04"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT04"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "thong_tin": {"ten": "Thông tin rõ ràng", "hop": "vị trí, pháp lý, tiện ích", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT14", "TT18"], "y": ["TT18", "TT25"], "tu_khoa": ["TT10"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]},
+   "hook_gia": {"ten": "Hook giá / lợi nhuận", "hop": "đất nền, cho thuê, giá tốt", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT16", "TT09"], "y": ["TT25", "TT07"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "xe": {
+   "manh_me": {"ten": "Mạnh mẽ", "hop": "xe máy, ô tô, phụ kiện độ", "mau": ["#FFFFFF", "#C6FF41", "#171717"],
+    "hook": ["TT07", "TT16"], "y": ["TT07", "TT26"], "tu_khoa": ["TT26"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "ky_thuat": {"ten": "Kỹ thuật", "hop": "thông số, bảo dưỡng, so sánh", "mau": ["#FFFFFF", "#00D9FF", "#111827"],
+    "hook": ["TT26", "TT14"], "y": ["TT18", "TT26"], "tu_khoa": ["TT26"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT26"], "cta": ["TT02"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "ban_hang": {"ten": "Bán hàng showroom", "hop": "khuyến mãi, trả góp", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT09"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT16"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "giao-duc": {
+   "the_hoc": {"ten": "Thẻ học", "hop": "từ vựng, mẹo học, kiến thức", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT14", "TT18"], "y": ["TT18", "TT25"], "tu_khoa": ["TT10"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]},
+   "hoi_dap": {"ten": "Hỏi đáp", "hop": "trả lời bình luận, giải đáp", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT03", "TT14"], "y": ["TT02", "TT25"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "series": {"ten": "Series bài học", "hop": "khoá học, chuỗi video", "mau": ["#FFFFFF", "#00D9FF", "#171717"],
+    "hook": ["TT13", "TT21"], "y": ["TT12", "TT25"], "tu_khoa": ["TT10"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT13"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  },
+  "tai-chinh": {
+   "tin_cay": {"ten": "Tin cậy", "hop": "bảo hiểm, ngân hàng, tư vấn", "mau": ["#FFFFFF", "#00D9FF", "#111827"],
+    "hook": ["TT12", "TT14"], "y": ["TT12", "TT18"], "tu_khoa": ["TT10"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "con_so": {"ten": "Con số nổi bật", "hop": "lãi suất, phí, so sánh gói", "mau": ["#FFFFFF", "#FFD600", "#111827"],
+    "hook": ["TT09", "TT16"], "y": ["TT21", "TT25"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT21"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]},
+   "hoi_dap": {"ten": "Hỏi đáp tài chính", "hop": "giải thích khái niệm, sai lầm hay gặp", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT14", "TT03"], "y": ["TT02", "TT25"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT18"], "mo_ta": ["TT01"]}
+  },
+  "dich-vu": {
+   "truoc_sau": {"ten": "Trước / sau", "hop": "vệ sinh, sửa chữa, thi công", "mau": ["#FFFFFF", "#FFD84D", "#171717"],
+    "hook": ["TT14", "TT16"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT15"], "cta": ["TT10"], "danh_sach": ["TT11", "TT18"], "mo_ta": ["TT01"]},
+   "chuyen_nghiep": {"ten": "Chuyên nghiệp", "hop": "quy trình, đội ngũ, cam kết", "mau": ["#FFFFFF", "#00D9FF", "#171717"],
+    "hook": ["TT12", "TT21"], "y": ["TT12", "TT18"], "tu_khoa": ["TT21"], "gia": ["TT21"], "uu_dai": ["TT10"], "ten_sp": ["TT15"], "cta": ["TT02"], "danh_sach": ["TT18", "TT11"], "mo_ta": ["TT01"]},
+   "uu_dai": {"ten": "Ưu đãi dịch vụ", "hop": "giảm giá, gói combo", "mau": ["#FFFFFF", "#FFD600", "#FF3030"],
+    "hook": ["TT17", "TT07"], "y": ["TT25", "TT10"], "tu_khoa": ["TT07"], "gia": ["TT09"], "uu_dai": ["TT17"], "ten_sp": ["TT10"], "cta": ["TT10"], "danh_sach": ["TT11"], "mo_ta": ["TT01"]}
+  }
+ }
+}

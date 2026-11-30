@@ -484,6 +484,11 @@ slogan / kêu gọi); câu Whisper nghe sai nặng có thể ra "câu nối" →
       khi đọc trơn tru như kịch bản. Chỉ dựng (`dung.py`) khi soát xong. Ghi số chỗ đã cắt vào `nhat-ky.md`.
       Đã thử 30/11 trên bản CHƯA cắt của Kb4: bắt được câu ưu đãi nói dở rồi nói lại (39,7–43,1s) và slogan + địa chỉ
       nói 2 lần (47,8–61,3s) — bộ cũ (--kiem) bỏ sót cả hai.
+      **Tự đánh giá 30/11** (`SK/scripts/danh_gia_cat.py <gốc> <bản tay đã duyệt> <tên>`: chạy TRỌN bộ cắt từ bản gốc, so
+      TỪNG TỪ với bản cắt tay): T-5 ĐỦ 100% · SẠCH 99,6%; O-5 ĐỦ 99,2% · SẠCH 97,9% → sửa thêm luật "bắt đầu lại câu 2
+      từ" ("Chất gel của em này nhá… Chất gel thì…"). Giới hạn còn lại (AI phải tự đọc soat.md để bù): nói sai chữ mà
+      không có từ sửa / không nói lại; video không có kịch bản; hội thoại 2 người; ngập ngừng đúng chữ (Whisper không thấy).
+      Có bản cắt tay mới được duyệt → chạy lại danh_gia_cat.py để đo.
    g. `noi_dung.py projects/<du-an>` rồi (máy có Mike, mặc định) `mike_tu_dong.py chuan_bi projects/<du-an>` — chạy nền,
       làm tiếp các bước dưới trong lúc chờ; xem mục CHẾ ĐỘ MIKE.
    Đo 19/11 so với bản cắt tay đã duyệt: O-5 đúng 86% → **100%** (đủ 99%), T-5 98% → **99%** (đủ 100%), C-6 hội thoại giữ 100%.

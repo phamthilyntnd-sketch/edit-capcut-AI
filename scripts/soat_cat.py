@@ -36,6 +36,9 @@ LAY = {"nho nhỏ", "xinh xinh", "nhè nhẹ", "từ từ", "dần dần", "thư
        "khe khẽ", "hihi", "haha", "dạ dạ", "vâng vâng", "ừ ừ"}   # láy / thói quen nói hợp lệ: không coi là lặp
 
 
+CUOI = {"nha", "nhá", "nhé", "nè", "đấy", "đó", "luôn", "ạ", "á", "nhỉ", "ha", "hen"}
+
+
 def n_(w):
     return cat_vap.norm(w)
 
@@ -144,7 +147,11 @@ def do(cfg, OW, cau, kb=None):
             nang = sum(1 for x in t[i:i + L] if x not in cat_vap.PHO)
             # cụm càng dài càng chắc là nói lại; cụm ngắn (từ chủ đề như "sản phẩm…") chỉ tính khi lặp lại rất gần
             cach = OW[j]["s"] - OW[i]["s"]
-            if (L >= 5 and cach <= 25) or (L == 4 and nang >= 2 and cach <= 12) or (L == 3 and nang >= 2 and cach <= 6):
+            # 2 từ "nặng" mở đầu câu lặp lại sát (<= 4s, chen <= 5 từ), CẢ HAI lần đều ở đầu cụm nói (sau ngừng / dấu câu /
+            # tiếng cuối câu): "Chất gel của em này nhá… Chất gel thì…" = bắt đầu lại câu. Điệp ngữ giữa câu ("tinh tế
+            # trong từng… thoải mái trong từng…") không ở đầu cụm -> không tính
+            dau_cum = lambda k: k == 0 or OW[k]["s"] - OW[k - 1]["e"] >= 0.2 or t[k - 1] in CUOI or re.search(r"[.?!,]$", OW[k - 1]["w"])
+            if (L >= 5 and cach <= 25) or (L == 4 and nang >= 2 and cach <= 12) or (L == 3 and nang >= 2 and cach <= 6) or                     (L == 2 and nang == 2 and cach <= 4 and j - i - L <= 5 and dau_cum(i) and dau_cum(j)):
                 chay.append((L, i, j))
     da_chay = []
     for L, i, j in sorted(chay, reverse=True):

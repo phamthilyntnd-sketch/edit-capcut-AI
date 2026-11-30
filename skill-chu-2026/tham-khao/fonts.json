@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Montserrat",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Roboto",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Inter",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Be Vietnam Pro",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Arial",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Lato",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Poppins",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Anton",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Oswald",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bebas Neue",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Playfair Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Georgia",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Libre Baskerville",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Merriweather",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Serif",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Roboto Mono",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Courier New",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Caveat",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Dancing Script",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Patrick Hand",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Permanent Marker",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bangers",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Orbitron",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Rajdhani",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Nunito",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Quicksand",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Open Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Source Sans 3",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Work Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  }
+]

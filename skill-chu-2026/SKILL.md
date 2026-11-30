@@ -186,6 +186,16 @@ Phong cách đã chọn ghi trong `cong-thuc.md`. Demo: `demo-chu-2026/DEMO-CHU-
 | Chữ điện ảnh | Hiện dần chậm | 0,5–1s |
 | CTA | Trượt lên + bật | 0,2–0,5s |
 
+**Gói TechPro Text & Motion 2026 (30/11/2026)** đã gộp vào: dữ liệu gốc ở `tham-khao/` (100 biến thể kiểu, 50
+chuyển động = 10 họ × 5 thời lượng, 50 bảng màu, 30 bố cục, 20 ngành, 30 font ứng viên). Bảng dùng thật:
+`SK/kho/chuyen-dong-chu.json` — 10 họ chuyển động (bật lên, nảy, hiện dần, trượt lên, giãn ngang, phóng nhẹ, xoay nhẹ,
+mờ → rõ, trôi nhẹ, tắt dần) kèm keyframe, hiệu ứng CapCut gần nhất và tiếng đi kèm; và chuyển động theo VAI cho từng
+nhóm phong cách (bán hàng: bật / nảy nhanh 0,25s · review: bật + trượt · chuyên gia: trượt / giãn 0,4s · sang: mờ → rõ,
+hiện dần 0,6–0,8s · vui: nảy, xoay nhẹ). Demo chữ động: `PY -X utf8 SK/skill-chu-2026/demo_motion.py <ra.html> <ảnh nền>`
+→ trang HTML 57 khung (10 chuyển động + 16 ngành × 3 phong cách), lọc theo ngành, chữ lặp mỗi 5s.
+Giới hạn: CHƯA nối chuyển động này vào project CapCut (CapCut vẫn dùng hiệu ứng chữ có sẵn theo kiểu); hiện từng từ,
+quét, gõ chữ, bám vật, chữ sau người của gói cần bộ dựng riêng — chưa có.
+
 Vào: chậm dần (ease out). Ra: nhanh dần (ease in). Nhiều dòng một nhóm: lệch nhau 0,1–0,2s. Trong skill, hiệu ứng là
 hiệu ứng chữ có sẵn của CapCut (`chu.py` / `ANIM_CAPCUT`), tiếng nhấn đặt đúng lúc chữ bật.
 

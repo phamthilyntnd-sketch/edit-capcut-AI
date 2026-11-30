@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Montserrat",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Roboto",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Inter",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Be Vietnam Pro",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Arial",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Lato",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Poppins",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Anton",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Oswald",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bebas Neue",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Playfair Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Georgia",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Libre Baskerville",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Merriweather",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Serif",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Roboto Mono",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Courier New",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Caveat",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Dancing Script",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Patrick Hand",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Permanent Marker",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bangers",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Orbitron",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Rajdhani",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Nunito",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Quicksand",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Open Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Source Sans 3",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Work Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Sans Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Noto Serif Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Nunito Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Manrope",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Mulish",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Rubik",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "DM Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "DM Serif Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "DM Serif Text",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Source Serif 4",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "IBM Plex Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "IBM Plex Serif",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "IBM Plex Mono",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Fira Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Fira Mono",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Ubuntu",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Cabin",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Karla",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Barlow",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Barlow Condensed",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Archivo",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Archivo Black",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Asap",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Assistant",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Exo 2",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Sora",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Urbanist",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Outfit",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Plus Jakarta Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Space Grotesk",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Space Mono",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Lexend",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Readex Pro",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Public Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Jost",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Raleway",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Josefin Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Cinzel",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Cormorant Garamond",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bodoni Moda",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Prata",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Lora",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Vollkorn",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Spectral",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Alegreya",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Alegreya Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Crimson Pro",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "EB Garamond",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bitter",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Fraunces",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Bricolage Grotesque",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Chivo",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Overpass",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Red Hat Display",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Red Hat Text",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Hanken Grotesk",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Instrument Sans",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Instrument Serif",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Newsreader",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Literata",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Petrona",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Sarabun",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Mitr",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Prompt",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Kanit",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Chakra Petch",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Tinos",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Arimo",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Cousine",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  },
+  {
+    "name": "Comfortaa",
+    "status": "unverified",
+    "requires_vietnamese_test": true,
+    "requires_commercial_license_check": true
+  }
+]

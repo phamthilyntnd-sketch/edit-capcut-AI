@@ -247,3 +247,36 @@ if __name__ == "__main__":
     the = T._doc(T.SKILL / "thuong-hieu" / f"{json.loads((P / 'cau-hinh.json').read_text(encoding='utf-8')).get('thuong_hieu', '')}.json")
     th["_mau_ho_so"] = the.get("mau_chinh")
     print(json.dumps(chon(P, th), ensure_ascii=False, indent=1))
+
+
+# ------------------------------------------------------------------ NỔI BẬT TRÊN NỀN (30/11/2026)
+def _lum(rgb):
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(x) for x in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def tuong_phan(a, b):
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def noi_bat(hex_mau, nen_rgb, nguong=3.0):
+    """Giữ SẮC (tông thương hiệu / sản phẩm), chỉnh độ sáng + độ bão hoà cho chữ đọc rõ trên nền nen_rgb (0..1).
+    Trả (hex mới, độ tương phản cũ, mới). Đủ tương phản rồi thì giữ nguyên."""
+    c0 = _rgb(hex_mau)
+    t0 = tuong_phan(c0, nen_rgb)
+    if t0 >= nguong:
+        return hex_mau, t0, t0
+    h, s, v = colorsys.rgb_to_hsv(*c0)
+    sang = _lum(nen_rgb) > 0.35          # nền sáng -> chữ đậm hơn; nền tối -> chữ sáng / tươi hơn
+    best = (t0, hex_mau)
+    for vv in ([0.62, 0.52, 0.44, 0.36, 0.28] if sang else [0.9, 0.97, 1.0]):
+        for ss in ([max(s, 0.75), 0.9, 1.0] if sang else [min(s, 0.75), 0.55, 0.35]):
+            c = colorsys.hsv_to_rgb(h, ss, vv)
+            t = tuong_phan(c, nen_rgb)
+            if t > best[0] + 1e-6:
+                best = (t, _hex(c))
+            if t >= nguong:
+                return _hex(c), t0, t
+    return best[1], t0, best[0]

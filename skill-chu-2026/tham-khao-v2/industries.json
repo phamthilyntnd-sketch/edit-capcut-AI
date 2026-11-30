@@ -1,0 +1,302 @@
+[
+  {
+    "industry": "my-pham",
+    "preferred_styles": [
+      "luxury",
+      "pill"
+    ]
+  },
+  {
+    "industry": "thoi-trang",
+    "preferred_styles": [
+      "oversized",
+      "editorial"
+    ]
+  },
+  {
+    "industry": "gia-dung",
+    "preferred_styles": [
+      "minimal",
+      "highlight"
+    ]
+  },
+  {
+    "industry": "cong-nghe",
+    "preferred_styles": [
+      "hud",
+      "minimal"
+    ]
+  },
+  {
+    "industry": "noi-that",
+    "preferred_styles": [
+      "editorial",
+      "minimal"
+    ]
+  },
+  {
+    "industry": "thuc-pham",
+    "preferred_styles": [
+      "highlight",
+      "flash-sale"
+    ]
+  },
+  {
+    "industry": "do-uong",
+    "preferred_styles": [
+      "korean-vlog",
+      "highlight"
+    ]
+  },
+  {
+    "industry": "me-va-be",
+    "preferred_styles": [
+      "pill",
+      "doodle"
+    ]
+  },
+  {
+    "industry": "du-lich",
+    "preferred_styles": [
+      "cinematic",
+      "typewriter"
+    ]
+  },
+  {
+    "industry": "giao-duc",
+    "preferred_styles": [
+      "pill",
+      "marker"
+    ]
+  },
+  {
+    "industry": "sach",
+    "preferred_styles": [
+      "editorial",
+      "typewriter"
+    ]
+  },
+  {
+    "industry": "the-thao",
+    "preferred_styles": [
+      "oversized",
+      "kinetic"
+    ]
+  },
+  {
+    "industry": "trang-suc",
+    "preferred_styles": [
+      "luxury",
+      "minimal"
+    ]
+  },
+  {
+    "industry": "nuoc-hoa",
+    "preferred_styles": [
+      "luxury",
+      "cinematic"
+    ]
+  },
+  {
+    "industry": "cham-soc-ca-nhan",
+    "preferred_styles": [
+      "pill",
+      "luxury"
+    ]
+  },
+  {
+    "industry": "vat-lieu-xay-dung",
+    "preferred_styles": [
+      "minimal",
+      "hud"
+    ]
+  },
+  {
+    "industry": "dich-vu",
+    "preferred_styles": [
+      "highlight",
+      "pill"
+    ]
+  },
+  {
+    "industry": "tai-chinh",
+    "preferred_styles": [
+      "minimal",
+      "pill"
+    ]
+  },
+  {
+    "industry": "giai-tri",
+    "preferred_styles": [
+      "y2k",
+      "scrapbook"
+    ]
+  },
+  {
+    "industry": "thuong-hieu",
+    "preferred_styles": [
+      "editorial",
+      "cinematic"
+    ]
+  },
+  {
+    "name": "Pet care",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Automotive",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Finance",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Insurance",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Real estate",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Healthcare",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Fitness",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Gaming",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Books",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Stationery",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Jewelry",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Home cleaning",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Gardening",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Outdoor",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Restaurants",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Hotels",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Travel services",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "B2B SaaS",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Recruitment",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  },
+  {
+    "name": "Events",
+    "preferred_styles": [
+      "TS001",
+      "TS101"
+    ],
+    "requires_brand_review": true
+  }
+]

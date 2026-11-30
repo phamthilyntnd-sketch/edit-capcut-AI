@@ -30,7 +30,17 @@ GIOI_HAN = {"sfx_db": (-6, 4), "punch": (1.0, 1.12), "chuyen_toi_da": (0, 5), "h
             "cho_giua_cau": (0.12, 0.26), "tram_chia": (5, 14), "tram_min": (2.5, 6), "chu_moi_phut": (5, 22)}
 BIDANH = {"thuc-pham": "am-thuc", "do-an": "am-thuc", "spa": "spa-tham-my", "tpcn": "thuc-pham-chuc-nang",
           "o-to-xe-may": "xe", "noi-that": "bat-dong-san", "cafe": "do-uong", "cong-nghe-saas": "cong-nghe",
-          "dien-tu": "cong-nghe", "thuong-mai": "gia-dung", "tiktok-shop": "gia-dung"}
+          "dien-tu": "cong-nghe", "thuong-mai": "gia-dung", "tiktok-shop": "gia-dung",
+          # 40 ngành của gói TechPro Text & Motion V2 -> ngành gần nhất có bộ chữ (30/11/2026)
+          "nuoc-hoa": "my-pham", "cham-soc-ca-nhan": "my-pham", "vat-lieu-xay-dung": "dich-vu", "sach": "giao-duc",
+          "the-thao": "thoi-trang", "giai-tri": "do-uong", "thuong-hieu": "my-pham", "pet-care": "me-va-be",
+          "thu-cung": "me-va-be", "automotive": "xe", "finance": "tai-chinh", "insurance": "tai-chinh",
+          "bao-hiem": "tai-chinh", "real-estate": "bat-dong-san", "healthcare": "thuc-pham-chuc-nang",
+          "y-te": "thuc-pham-chuc-nang", "fitness": "thoi-trang", "gym": "thoi-trang", "gaming": "cong-nghe",
+          "books": "giao-duc", "stationery": "gia-dung", "van-phong-pham": "gia-dung", "jewelry": "trang-suc",
+          "home-cleaning": "dich-vu", "gardening": "gia-dung", "outdoor": "du-lich", "restaurants": "am-thuc",
+          "hotels": "du-lich", "khach-san": "du-lich", "travel-services": "du-lich", "b2b-saas": "cong-nghe",
+          "recruitment": "giao-duc", "tuyen-dung": "giao-duc", "events": "dich-vu", "su-kien": "dich-vu"}
 
 
 # BỘ KIỂU KHO (người dùng 19/11: "nhiều kiểu đẹp mà toàn dùng 1 kiểu"): mỗi bộ = các kiểu cùng 1 dự án team đã edit thật

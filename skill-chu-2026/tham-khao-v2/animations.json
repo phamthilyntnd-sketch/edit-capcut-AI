@@ -1,0 +1,3882 @@
+[
+  {
+    "id": "AN01",
+    "name": "pop",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.8
+      },
+      {
+        "t": 0.5,
+        "scale": 1.1
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN02",
+    "name": "pop",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.8
+      },
+      {
+        "t": 0.5,
+        "scale": 1.1
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN03",
+    "name": "pop",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.8
+      },
+      {
+        "t": 0.5,
+        "scale": 1.1
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN04",
+    "name": "pop",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.8
+      },
+      {
+        "t": 0.5,
+        "scale": 1.1
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN05",
+    "name": "pop",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.8
+      },
+      {
+        "t": 0.5,
+        "scale": 1.1
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN06",
+    "name": "bounce",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.7
+      },
+      {
+        "t": 0.5,
+        "scale": 1.15
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN07",
+    "name": "bounce",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.7
+      },
+      {
+        "t": 0.5,
+        "scale": 1.15
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN08",
+    "name": "bounce",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.7
+      },
+      {
+        "t": 0.5,
+        "scale": 1.15
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN09",
+    "name": "bounce",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.7
+      },
+      {
+        "t": 0.5,
+        "scale": 1.15
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN10",
+    "name": "bounce",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.7
+      },
+      {
+        "t": 0.5,
+        "scale": 1.15
+      },
+      {
+        "t": 1.0,
+        "scale": 1
+      }
+    ]
+  },
+  {
+    "id": "AN11",
+    "name": "fade",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN12",
+    "name": "fade",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN13",
+    "name": "fade",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN14",
+    "name": "fade",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN15",
+    "name": "fade",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN16",
+    "name": "slide",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 40,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "dy": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN17",
+    "name": "slide",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 40,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "dy": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN18",
+    "name": "slide",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 40,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "dy": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN19",
+    "name": "slide",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 40,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "dy": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN20",
+    "name": "slide",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 40,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "dy": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN21",
+    "name": "stretch",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale_x": 0.5
+      },
+      {
+        "t": 1.0,
+        "scale_x": 1
+      }
+    ]
+  },
+  {
+    "id": "AN22",
+    "name": "stretch",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale_x": 0.5
+      },
+      {
+        "t": 1.0,
+        "scale_x": 1
+      }
+    ]
+  },
+  {
+    "id": "AN23",
+    "name": "stretch",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale_x": 0.5
+      },
+      {
+        "t": 1.0,
+        "scale_x": 1
+      }
+    ]
+  },
+  {
+    "id": "AN24",
+    "name": "stretch",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale_x": 0.5
+      },
+      {
+        "t": 1.0,
+        "scale_x": 1
+      }
+    ]
+  },
+  {
+    "id": "AN25",
+    "name": "stretch",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale_x": 0.5
+      },
+      {
+        "t": 1.0,
+        "scale_x": 1
+      }
+    ]
+  },
+  {
+    "id": "AN26",
+    "name": "zoom",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.95
+      },
+      {
+        "t": 1.0,
+        "scale": 1.05
+      }
+    ]
+  },
+  {
+    "id": "AN27",
+    "name": "zoom",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.95
+      },
+      {
+        "t": 1.0,
+        "scale": 1.05
+      }
+    ]
+  },
+  {
+    "id": "AN28",
+    "name": "zoom",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.95
+      },
+      {
+        "t": 1.0,
+        "scale": 1.05
+      }
+    ]
+  },
+  {
+    "id": "AN29",
+    "name": "zoom",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.95
+      },
+      {
+        "t": 1.0,
+        "scale": 1.05
+      }
+    ]
+  },
+  {
+    "id": "AN30",
+    "name": "zoom",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "scale": 0.95
+      },
+      {
+        "t": 1.0,
+        "scale": 1.05
+      }
+    ]
+  },
+  {
+    "id": "AN31",
+    "name": "rotate",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "rotation": -5
+      },
+      {
+        "t": 1.0,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": "AN32",
+    "name": "rotate",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "rotation": -5
+      },
+      {
+        "t": 1.0,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": "AN33",
+    "name": "rotate",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "rotation": -5
+      },
+      {
+        "t": 1.0,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": "AN34",
+    "name": "rotate",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "rotation": -5
+      },
+      {
+        "t": 1.0,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": "AN35",
+    "name": "rotate",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "rotation": -5
+      },
+      {
+        "t": 1.0,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": "AN36",
+    "name": "blur",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "blur": 8,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "blur": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN37",
+    "name": "blur",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "blur": 8,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "blur": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN38",
+    "name": "blur",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "blur": 8,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "blur": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN39",
+    "name": "blur",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "blur": 8,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "blur": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN40",
+    "name": "blur",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "blur": 8,
+        "opacity": 0
+      },
+      {
+        "t": 1.0,
+        "blur": 0,
+        "opacity": 1
+      }
+    ]
+  },
+  {
+    "id": "AN41",
+    "name": "exit",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 1
+      },
+      {
+        "t": 1.0,
+        "opacity": 0
+      }
+    ]
+  },
+  {
+    "id": "AN42",
+    "name": "exit",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 1
+      },
+      {
+        "t": 1.0,
+        "opacity": 0
+      }
+    ]
+  },
+  {
+    "id": "AN43",
+    "name": "exit",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 1
+      },
+      {
+        "t": 1.0,
+        "opacity": 0
+      }
+    ]
+  },
+  {
+    "id": "AN44",
+    "name": "exit",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 1
+      },
+      {
+        "t": 1.0,
+        "opacity": 0
+      }
+    ]
+  },
+  {
+    "id": "AN45",
+    "name": "exit",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "opacity": 1
+      },
+      {
+        "t": 1.0,
+        "opacity": 0
+      }
+    ]
+  },
+  {
+    "id": "AN46",
+    "name": "float",
+    "duration_s": 0.15,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dy": -8
+      },
+      {
+        "t": 1.0,
+        "dy": 0
+      }
+    ]
+  },
+  {
+    "id": "AN47",
+    "name": "float",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dy": -8
+      },
+      {
+        "t": 1.0,
+        "dy": 0
+      }
+    ]
+  },
+  {
+    "id": "AN48",
+    "name": "float",
+    "duration_s": 0.4,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dy": -8
+      },
+      {
+        "t": 1.0,
+        "dy": 0
+      }
+    ]
+  },
+  {
+    "id": "AN49",
+    "name": "float",
+    "duration_s": 0.6,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dy": -8
+      },
+      {
+        "t": 1.0,
+        "dy": 0
+      }
+    ]
+  },
+  {
+    "id": "AN50",
+    "name": "float",
+    "duration_s": 0.8,
+    "easing": "ease-out",
+    "keyframes": [
+      {
+        "t": 0.0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dy": -8
+      },
+      {
+        "t": 1.0,
+        "dy": 0
+      }
+    ]
+  },
+  {
+    "id": "AN051",
+    "name": "Liquid Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "warp glyph contours with smooth displacement",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN052",
+    "name": "Inflated Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "rounded extruded glyphs with soft lighting",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN053",
+    "name": "Chrome Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "metallic reflection and bevel",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN054",
+    "name": "Stretch Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "transform",
+    "procedure": "animate horizontal or vertical scale",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN055",
+    "name": "Wave Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "offset glyph baselines along sine curve",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN056",
+    "name": "Echo Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "duplicate text with decreasing opacity and offsets",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN057",
+    "name": "Cutout Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "alternate paper shapes and glyph rotations",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN058",
+    "name": "Morphing Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "interpolate compatible paths or crossfade",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN059",
+    "name": "Particle Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "sample glyph mask and converge particles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN060",
+    "name": "Magnetic Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "move glyphs toward anchor with easing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN061",
+    "name": "Physics Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "physics",
+    "procedure": "simulate gravity and collision with seeded timing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN062",
+    "name": "Elastic Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "transform",
+    "procedure": "overshoot scale then settle",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN063",
+    "name": "Glitch Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "brief RGB offsets without rapid flashing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN064",
+    "name": "Character Animation",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "stagger grapheme clusters without splitting accents",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN065",
+    "name": "Perspective Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "map text onto tracked planar quadrilateral",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN066",
+    "name": "3D Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "extrude glyph mesh and light it",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN067",
+    "name": "AR Floating Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "anchor labels to tracked object",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN068",
+    "name": "Parallax Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "offset layers according to camera motion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN069",
+    "name": "Object Wrap Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "map glyphs along object contour",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN070",
+    "name": "Reflection Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "mirror layer with gradient opacity",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN071",
+    "name": "Surface Projection Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "warp onto surface with occlusion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN072",
+    "name": "Glass Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "translucent fill and edge highlights",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN073",
+    "name": "Gold Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "gold gradient and bevel",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN074",
+    "name": "Fur Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "sample fibers along glyph mask",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN075",
+    "name": "Embossed Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "paired light and dark offset edges",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN076",
+    "name": "Neon Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "soft outer glow with readable core",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN077",
+    "name": "Clay Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "rounded matte extrusion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN078",
+    "name": "Holographic Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "iridescent gradient across glyphs",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN079",
+    "name": "Emotion Caption",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "map verified emotional emphasis to weight and scale",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN080",
+    "name": "Voice Intensity Caption",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "normalize audio energy and cap scale changes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN081",
+    "name": "Speaker Color Caption",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "assign stable colors to diarized speakers",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN082",
+    "name": "Semantic Highlight",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "highlight meaningful phrases without altering transcript",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN083",
+    "name": "Emoji Context Caption",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "add optional relevant emoji outside transcript",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN084",
+    "name": "Adaptive Caption",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "fit text to available safe rectangle",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN085",
+    "name": "Dynamic Line Break",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "wrap at phrase boundaries and measure glyphs",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN086",
+    "name": "Pain Point Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "emphasize verified customer problem",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN087",
+    "name": "Before After Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "label verified comparison without fabricated claims",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN088",
+    "name": "Social Proof Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "display supplied review with attribution",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN089",
+    "name": "Countdown Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "derive timer from verified deadline",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN090",
+    "name": "Comparison Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "align verified comparable metrics",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN091",
+    "name": "Benefit Stack",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "reveal supplied benefits in priority order",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN092",
+    "name": "Voucher Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "show verified code and conditions",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN093",
+    "name": "Quiet Luxury",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "restrained serif and generous spacing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN094",
+    "name": "Old Money",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "classic serif and muted palette",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN095",
+    "name": "Clean Girl",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "light sans and soft neutral background",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN096",
+    "name": "Dopamine Design",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "playful contrasting blocks with readable text",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN097",
+    "name": "Wabi Sabi",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "asymmetric natural spacing and muted colors",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN098",
+    "name": "Swiss Design",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "grid aligned sans hierarchy",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN099",
+    "name": "Retro Futurism",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "geometric type and restrained neon accents",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN100",
+    "name": "Sticker Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "outlined text on offset sticker shape",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN101",
+    "name": "Speech Bubble",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "anchor rounded callout to speaker",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN102",
+    "name": "Comic Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "bold expressive text with burst shapes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN103",
+    "name": "Infographic Text",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "align labels to verified chart values",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN104",
+    "name": "Callout Annotation",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "connect label to tracked detail with leader line",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN105",
+    "name": "Shape Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "combine geometric shapes and type hierarchy",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN106",
+    "name": "Text Masking",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "mask",
+    "procedure": "clip footage to glyph alpha mask",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN107",
+    "name": "Scene Aware Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "choose style per scene while preserving brand",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN108",
+    "name": "Background Aware Color",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "sample background and enforce contrast",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN109",
+    "name": "Face Aware Layout",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "exclude detected face rectangles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN110",
+    "name": "Product Aware Layout",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "exclude product and logo rectangles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN111",
+    "name": "Motion Aware Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "match motion direction without obscuring subject",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN112",
+    "name": "Music Aware Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "align entrances to detected beat markers",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN113",
+    "name": "Brand Aware Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "apply approved brand tokens before defaults",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN114",
+    "name": "Style Fusion",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "combine compatible visual and motion rules",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN115",
+    "name": "Font Weight Variation",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "vary supported font weight axes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN116",
+    "name": "Procedural Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "generate seeded layouts within constraints",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN117",
+    "name": "Creative Composition",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "rank candidate compositions by readability",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN118",
+    "name": "Reference Style Extraction",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "infer visual attributes from supplied reference",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN119",
+    "name": "Typography Variation",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "produce distinct controlled design variants",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN120",
+    "name": "AB Testing Typography",
+    "duration_s": 0.25,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "vary one design factor while holding copy constant",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN121",
+    "name": "Liquid Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "warp glyph contours with smooth displacement",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN122",
+    "name": "Inflated Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "rounded extruded glyphs with soft lighting",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN123",
+    "name": "Chrome Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "metallic reflection and bevel",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN124",
+    "name": "Stretch Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "transform",
+    "procedure": "animate horizontal or vertical scale",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN125",
+    "name": "Wave Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "offset glyph baselines along sine curve",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN126",
+    "name": "Echo Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "duplicate text with decreasing opacity and offsets",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN127",
+    "name": "Cutout Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "alternate paper shapes and glyph rotations",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN128",
+    "name": "Morphing Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "interpolate compatible paths or crossfade",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN129",
+    "name": "Particle Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "sample glyph mask and converge particles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN130",
+    "name": "Magnetic Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "move glyphs toward anchor with easing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN131",
+    "name": "Physics Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "physics",
+    "procedure": "simulate gravity and collision with seeded timing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN132",
+    "name": "Elastic Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "transform",
+    "procedure": "overshoot scale then settle",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN133",
+    "name": "Glitch Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "brief RGB offsets without rapid flashing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN134",
+    "name": "Character Animation",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "stagger grapheme clusters without splitting accents",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN135",
+    "name": "Perspective Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "map text onto tracked planar quadrilateral",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN136",
+    "name": "3D Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "extrude glyph mesh and light it",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN137",
+    "name": "AR Floating Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "anchor labels to tracked object",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN138",
+    "name": "Parallax Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "offset layers according to camera motion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN139",
+    "name": "Object Wrap Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "map glyphs along object contour",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN140",
+    "name": "Reflection Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "mirror layer with gradient opacity",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN141",
+    "name": "Surface Projection Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "warp onto surface with occlusion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN142",
+    "name": "Glass Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "translucent fill and edge highlights",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN143",
+    "name": "Gold Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "gold gradient and bevel",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN144",
+    "name": "Fur Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "sample fibers along glyph mask",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN145",
+    "name": "Embossed Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "paired light and dark offset edges",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN146",
+    "name": "Neon Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "soft outer glow with readable core",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN147",
+    "name": "Clay Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "rounded matte extrusion",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN148",
+    "name": "Holographic Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "iridescent gradient across glyphs",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN149",
+    "name": "Emotion Caption",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "map verified emotional emphasis to weight and scale",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN150",
+    "name": "Voice Intensity Caption",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "normalize audio energy and cap scale changes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN151",
+    "name": "Speaker Color Caption",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "assign stable colors to diarized speakers",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN152",
+    "name": "Semantic Highlight",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "highlight meaningful phrases without altering transcript",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN153",
+    "name": "Emoji Context Caption",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "add optional relevant emoji outside transcript",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN154",
+    "name": "Adaptive Caption",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "fit text to available safe rectangle",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN155",
+    "name": "Dynamic Line Break",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "caption",
+    "procedure": "wrap at phrase boundaries and measure glyphs",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN156",
+    "name": "Pain Point Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "emphasize verified customer problem",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN157",
+    "name": "Before After Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "label verified comparison without fabricated claims",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN158",
+    "name": "Social Proof Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "display supplied review with attribution",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN159",
+    "name": "Countdown Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "derive timer from verified deadline",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN160",
+    "name": "Comparison Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "align verified comparable metrics",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN161",
+    "name": "Benefit Stack",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "reveal supplied benefits in priority order",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN162",
+    "name": "Voucher Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "commerce",
+    "procedure": "show verified code and conditions",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN163",
+    "name": "Quiet Luxury",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "restrained serif and generous spacing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN164",
+    "name": "Old Money",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "classic serif and muted palette",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN165",
+    "name": "Clean Girl",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "light sans and soft neutral background",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN166",
+    "name": "Dopamine Design",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "playful contrasting blocks with readable text",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN167",
+    "name": "Wabi Sabi",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "asymmetric natural spacing and muted colors",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN168",
+    "name": "Swiss Design",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "grid aligned sans hierarchy",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN169",
+    "name": "Retro Futurism",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "geometric type and restrained neon accents",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN170",
+    "name": "Sticker Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "outlined text on offset sticker shape",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN171",
+    "name": "Speech Bubble",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "anchor rounded callout to speaker",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN172",
+    "name": "Comic Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "bold expressive text with burst shapes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN173",
+    "name": "Infographic Text",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layout",
+    "procedure": "align labels to verified chart values",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN174",
+    "name": "Callout Annotation",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "tracking",
+    "procedure": "connect label to tracked detail with leader line",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN175",
+    "name": "Shape Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "combine geometric shapes and type hierarchy",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN176",
+    "name": "Text Masking",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "mask",
+    "procedure": "clip footage to glyph alpha mask",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN177",
+    "name": "Scene Aware Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "choose style per scene while preserving brand",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN178",
+    "name": "Background Aware Color",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "sample background and enforce contrast",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN179",
+    "name": "Face Aware Layout",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "exclude detected face rectangles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN180",
+    "name": "Product Aware Layout",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "exclude product and logo rectangles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN181",
+    "name": "Motion Aware Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "match motion direction without obscuring subject",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN182",
+    "name": "Music Aware Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "align entrances to detected beat markers",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN183",
+    "name": "Brand Aware Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "adaptive",
+    "procedure": "apply approved brand tokens before defaults",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN184",
+    "name": "Style Fusion",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "combine compatible visual and motion rules",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN185",
+    "name": "Font Weight Variation",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "vary supported font weight axes",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN186",
+    "name": "Procedural Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "generate seeded layouts within constraints",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN187",
+    "name": "Creative Composition",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "rank candidate compositions by readability",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN188",
+    "name": "Reference Style Extraction",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "infer visual attributes from supplied reference",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN189",
+    "name": "Typography Variation",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "produce distinct controlled design variants",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN190",
+    "name": "AB Testing Typography",
+    "duration_s": 0.45,
+    "easing": "ease-out",
+    "capability": "generative",
+    "procedure": "vary one design factor while holding copy constant",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN191",
+    "name": "Liquid Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "warp glyph contours with smooth displacement",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN192",
+    "name": "Inflated Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "rounded extruded glyphs with soft lighting",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN193",
+    "name": "Chrome Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "3d",
+    "procedure": "metallic reflection and bevel",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN194",
+    "name": "Stretch Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "transform",
+    "procedure": "animate horizontal or vertical scale",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN195",
+    "name": "Wave Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "offset glyph baselines along sine curve",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN196",
+    "name": "Echo Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "duplicate text with decreasing opacity and offsets",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN197",
+    "name": "Cutout Typography",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "layers",
+    "procedure": "alternate paper shapes and glyph rotations",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN198",
+    "name": "Morphing Text",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "interpolate compatible paths or crossfade",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN199",
+    "name": "Particle Text",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "shader",
+    "procedure": "sample glyph mask and converge particles",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  },
+  {
+    "id": "AN200",
+    "name": "Magnetic Text",
+    "duration_s": 0.7,
+    "easing": "ease-out",
+    "capability": "glyph",
+    "procedure": "move glyphs toward anchor with easing",
+    "keyframes": [
+      {
+        "t": 0,
+        "opacity": 0
+      },
+      {
+        "t": 1,
+        "opacity": 1
+      }
+    ],
+    "keyframes_note": "fallback only; implement requested effect in renderer",
+    "status": "unrendered"
+  }
+]

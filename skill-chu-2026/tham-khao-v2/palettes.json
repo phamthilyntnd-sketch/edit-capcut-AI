@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "PL01",
+    "name": "gold-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#C9AE83",
+    "check_contrast": true
+  },
+  {
+    "id": "PL02",
+    "name": "gold-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#C9AE83",
+    "check_contrast": true
+  },
+  {
+    "id": "PL03",
+    "name": "gold-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#C9AE83",
+    "check_contrast": true
+  },
+  {
+    "id": "PL04",
+    "name": "gold-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#C9AE83",
+    "check_contrast": true
+  },
+  {
+    "id": "PL05",
+    "name": "gold-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#C9AE83",
+    "check_contrast": true
+  },
+  {
+    "id": "PL06",
+    "name": "yellow-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#FFD600",
+    "check_contrast": true
+  },
+  {
+    "id": "PL07",
+    "name": "yellow-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#FFD600",
+    "check_contrast": true
+  },
+  {
+    "id": "PL08",
+    "name": "yellow-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#FFD600",
+    "check_contrast": true
+  },
+  {
+    "id": "PL09",
+    "name": "yellow-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#FFD600",
+    "check_contrast": true
+  },
+  {
+    "id": "PL10",
+    "name": "yellow-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#FFD600",
+    "check_contrast": true
+  },
+  {
+    "id": "PL11",
+    "name": "pink-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#F4B8C5",
+    "check_contrast": true
+  },
+  {
+    "id": "PL12",
+    "name": "pink-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#F4B8C5",
+    "check_contrast": true
+  },
+  {
+    "id": "PL13",
+    "name": "pink-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#F4B8C5",
+    "check_contrast": true
+  },
+  {
+    "id": "PL14",
+    "name": "pink-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#F4B8C5",
+    "check_contrast": true
+  },
+  {
+    "id": "PL15",
+    "name": "pink-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#F4B8C5",
+    "check_contrast": true
+  },
+  {
+    "id": "PL16",
+    "name": "cyan-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#00D9FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL17",
+    "name": "cyan-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#00D9FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL18",
+    "name": "cyan-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#00D9FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL19",
+    "name": "cyan-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#00D9FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL20",
+    "name": "cyan-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#00D9FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL21",
+    "name": "olive-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#777B5C",
+    "check_contrast": true
+  },
+  {
+    "id": "PL22",
+    "name": "olive-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#777B5C",
+    "check_contrast": true
+  },
+  {
+    "id": "PL23",
+    "name": "olive-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#777B5C",
+    "check_contrast": true
+  },
+  {
+    "id": "PL24",
+    "name": "olive-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#777B5C",
+    "check_contrast": true
+  },
+  {
+    "id": "PL25",
+    "name": "olive-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#777B5C",
+    "check_contrast": true
+  },
+  {
+    "id": "PL26",
+    "name": "orange-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#F2A541",
+    "check_contrast": true
+  },
+  {
+    "id": "PL27",
+    "name": "orange-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#F2A541",
+    "check_contrast": true
+  },
+  {
+    "id": "PL28",
+    "name": "orange-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#F2A541",
+    "check_contrast": true
+  },
+  {
+    "id": "PL29",
+    "name": "orange-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#F2A541",
+    "check_contrast": true
+  },
+  {
+    "id": "PL30",
+    "name": "orange-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#F2A541",
+    "check_contrast": true
+  },
+  {
+    "id": "PL31",
+    "name": "wine-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#862C39",
+    "check_contrast": true
+  },
+  {
+    "id": "PL32",
+    "name": "wine-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#862C39",
+    "check_contrast": true
+  },
+  {
+    "id": "PL33",
+    "name": "wine-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#862C39",
+    "check_contrast": true
+  },
+  {
+    "id": "PL34",
+    "name": "wine-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#862C39",
+    "check_contrast": true
+  },
+  {
+    "id": "PL35",
+    "name": "wine-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#862C39",
+    "check_contrast": true
+  },
+  {
+    "id": "PL36",
+    "name": "lime-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#C6FF41",
+    "check_contrast": true
+  },
+  {
+    "id": "PL37",
+    "name": "lime-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#C6FF41",
+    "check_contrast": true
+  },
+  {
+    "id": "PL38",
+    "name": "lime-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#C6FF41",
+    "check_contrast": true
+  },
+  {
+    "id": "PL39",
+    "name": "lime-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#C6FF41",
+    "check_contrast": true
+  },
+  {
+    "id": "PL40",
+    "name": "lime-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#C6FF41",
+    "check_contrast": true
+  },
+  {
+    "id": "PL41",
+    "name": "violet-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#B29BFF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL42",
+    "name": "violet-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#B29BFF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL43",
+    "name": "violet-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#B29BFF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL44",
+    "name": "violet-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#B29BFF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL45",
+    "name": "violet-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#B29BFF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL46",
+    "name": "blue-dark",
+    "foreground": "#FFFFFF",
+    "background": "#171717",
+    "accent": "#2763FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL47",
+    "name": "blue-light",
+    "foreground": "#171717",
+    "background": "#FFFFFF",
+    "accent": "#2763FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL48",
+    "name": "blue-cream",
+    "foreground": "#292929",
+    "background": "#FFF8E7",
+    "accent": "#2763FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL49",
+    "name": "blue-slate",
+    "foreground": "#FFFFFF",
+    "background": "#334155",
+    "accent": "#2763FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PL50",
+    "name": "blue-brown",
+    "foreground": "#FFFFFF",
+    "background": "#513B30",
+    "accent": "#2763FF",
+    "check_contrast": true
+  },
+  {
+    "id": "PAL051",
+    "name": "hue-000",
+    "colors": [
+      "#FADCDC",
+      "#D94C4C",
+      "#381919",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL052",
+    "name": "hue-001",
+    "colors": [
+      "#FADEDC",
+      "#D9544C",
+      "#381B19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL053",
+    "name": "hue-002",
+    "colors": [
+      "#FAE0DC",
+      "#D95D4C",
+      "#381D19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL054",
+    "name": "hue-003",
+    "colors": [
+      "#FAE1DC",
+      "#D9654C",
+      "#381F19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL055",
+    "name": "hue-004",
+    "colors": [
+      "#FAE3DC",
+      "#D96E4C",
+      "#382119",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL056",
+    "name": "hue-005",
+    "colors": [
+      "#FAE5DC",
+      "#D9764C",
+      "#382319",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL057",
+    "name": "hue-006",
+    "colors": [
+      "#FAE7DC",
+      "#D97F4C",
+      "#382419",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL058",
+    "name": "hue-007",
+    "colors": [
+      "#FAE9DC",
+      "#D9874C",
+      "#382619",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL059",
+    "name": "hue-008",
+    "colors": [
+      "#FAEADC",
+      "#D98F4C",
+      "#382819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL060",
+    "name": "hue-009",
+    "colors": [
+      "#FAECDC",
+      "#D9984C",
+      "#382A19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL061",
+    "name": "hue-010",
+    "colors": [
+      "#FAEEDC",
+      "#D9A04C",
+      "#382C19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL062",
+    "name": "hue-011",
+    "colors": [
+      "#FAF0DC",
+      "#D9A94C",
+      "#382E19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL063",
+    "name": "hue-012",
+    "colors": [
+      "#FAF2DC",
+      "#D9B14C",
+      "#382F19",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL064",
+    "name": "hue-013",
+    "colors": [
+      "#FAF3DC",
+      "#D9BA4C",
+      "#383119",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL065",
+    "name": "hue-014",
+    "colors": [
+      "#FAF5DC",
+      "#D9C24C",
+      "#383319",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL066",
+    "name": "hue-015",
+    "colors": [
+      "#FAF7DC",
+      "#D9CB4C",
+      "#383519",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL067",
+    "name": "hue-016",
+    "colors": [
+      "#FAF9DC",
+      "#D9D34C",
+      "#383719",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL068",
+    "name": "hue-017",
+    "colors": [
+      "#F9FADC",
+      "#D6D94C",
+      "#373819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL069",
+    "name": "hue-018",
+    "colors": [
+      "#F8FADC",
+      "#CDD94C",
+      "#363819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL070",
+    "name": "hue-019",
+    "colors": [
+      "#F6FADC",
+      "#C5D94C",
+      "#343819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL071",
+    "name": "hue-020",
+    "colors": [
+      "#F4FADC",
+      "#BDD94C",
+      "#323819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL072",
+    "name": "hue-021",
+    "colors": [
+      "#F2FADC",
+      "#B4D94C",
+      "#303819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL073",
+    "name": "hue-022",
+    "colors": [
+      "#F0FADC",
+      "#ACD94C",
+      "#2E3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL074",
+    "name": "hue-023",
+    "colors": [
+      "#EFFADC",
+      "#A3D94C",
+      "#2C3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL075",
+    "name": "hue-024",
+    "colors": [
+      "#EDFADC",
+      "#9BD94C",
+      "#2B3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL076",
+    "name": "hue-025",
+    "colors": [
+      "#EBFADC",
+      "#92D94C",
+      "#293819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL077",
+    "name": "hue-026",
+    "colors": [
+      "#E9FADC",
+      "#8AD94C",
+      "#273819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL078",
+    "name": "hue-027",
+    "colors": [
+      "#E7FADC",
+      "#81D94C",
+      "#253819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL079",
+    "name": "hue-028",
+    "colors": [
+      "#E6FADC",
+      "#79D94C",
+      "#233819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL080",
+    "name": "hue-029",
+    "colors": [
+      "#E4FADC",
+      "#70D94C",
+      "#213819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL081",
+    "name": "hue-030",
+    "colors": [
+      "#E2FADC",
+      "#68D94C",
+      "#1F3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL082",
+    "name": "hue-031",
+    "colors": [
+      "#E0FADC",
+      "#60D94C",
+      "#1E3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL083",
+    "name": "hue-032",
+    "colors": [
+      "#DEFADC",
+      "#57D94C",
+      "#1C3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL084",
+    "name": "hue-033",
+    "colors": [
+      "#DDFADC",
+      "#4FD94C",
+      "#1A3819",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL085",
+    "name": "hue-034",
+    "colors": [
+      "#DCFADD",
+      "#4CD951",
+      "#19381A",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL086",
+    "name": "hue-035",
+    "colors": [
+      "#DCFADF",
+      "#4CD95A",
+      "#19381C",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL087",
+    "name": "hue-036",
+    "colors": [
+      "#DCFAE1",
+      "#4CD962",
+      "#19381E",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL088",
+    "name": "hue-037",
+    "colors": [
+      "#DCFAE3",
+      "#4CD96B",
+      "#193820",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL089",
+    "name": "hue-038",
+    "colors": [
+      "#DCFAE4",
+      "#4CD973",
+      "#193822",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL090",
+    "name": "hue-039",
+    "colors": [
+      "#DCFAE6",
+      "#4CD97C",
+      "#193824",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL091",
+    "name": "hue-040",
+    "colors": [
+      "#DCFAE8",
+      "#4CD984",
+      "#193826",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL092",
+    "name": "hue-041",
+    "colors": [
+      "#DCFAEA",
+      "#4CD98D",
+      "#193827",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL093",
+    "name": "hue-042",
+    "colors": [
+      "#DCFAEC",
+      "#4CD995",
+      "#193829",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL094",
+    "name": "hue-043",
+    "colors": [
+      "#DCFAED",
+      "#4CD99E",
+      "#19382B",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL095",
+    "name": "hue-044",
+    "colors": [
+      "#DCFAEF",
+      "#4CD9A6",
+      "#19382D",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL096",
+    "name": "hue-045",
+    "colors": [
+      "#DCFAF1",
+      "#4CD9AE",
+      "#19382F",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL097",
+    "name": "hue-046",
+    "colors": [
+      "#DCFAF3",
+      "#4CD9B7",
+      "#193831",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL098",
+    "name": "hue-047",
+    "colors": [
+      "#DCFAF5",
+      "#4CD9BF",
+      "#193833",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL099",
+    "name": "hue-048",
+    "colors": [
+      "#DCFAF6",
+      "#4CD9C8",
+      "#193834",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL100",
+    "name": "hue-049",
+    "colors": [
+      "#DCFAF8",
+      "#4CD9D0",
+      "#193836",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL101",
+    "name": "hue-050",
+    "colors": [
+      "#DCFAFA",
+      "#4CD9D9",
+      "#193838",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL102",
+    "name": "hue-051",
+    "colors": [
+      "#DCF8FA",
+      "#4CD0D9",
+      "#193638",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL103",
+    "name": "hue-052",
+    "colors": [
+      "#DCF6FA",
+      "#4CC8D9",
+      "#193438",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL104",
+    "name": "hue-053",
+    "colors": [
+      "#DCF5FA",
+      "#4CBFD9",
+      "#193338",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL105",
+    "name": "hue-054",
+    "colors": [
+      "#DCF3FA",
+      "#4CB7D9",
+      "#193138",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL106",
+    "name": "hue-055",
+    "colors": [
+      "#DCF1FA",
+      "#4CAED9",
+      "#192F38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL107",
+    "name": "hue-056",
+    "colors": [
+      "#DCEFFA",
+      "#4CA6D9",
+      "#192D38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL108",
+    "name": "hue-057",
+    "colors": [
+      "#DCEDFA",
+      "#4C9ED9",
+      "#192B38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL109",
+    "name": "hue-058",
+    "colors": [
+      "#DCECFA",
+      "#4C95D9",
+      "#192938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL110",
+    "name": "hue-059",
+    "colors": [
+      "#DCEAFA",
+      "#4C8DD9",
+      "#192738",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL111",
+    "name": "hue-060",
+    "colors": [
+      "#DCE8FA",
+      "#4C84D9",
+      "#192638",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL112",
+    "name": "hue-061",
+    "colors": [
+      "#DCE6FA",
+      "#4C7CD9",
+      "#192438",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL113",
+    "name": "hue-062",
+    "colors": [
+      "#DCE4FA",
+      "#4C73D9",
+      "#192238",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL114",
+    "name": "hue-063",
+    "colors": [
+      "#DCE3FA",
+      "#4C6BD9",
+      "#192038",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL115",
+    "name": "hue-064",
+    "colors": [
+      "#DCE1FA",
+      "#4C62D9",
+      "#191E38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL116",
+    "name": "hue-065",
+    "colors": [
+      "#DCDFFA",
+      "#4C5AD9",
+      "#191C38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL117",
+    "name": "hue-066",
+    "colors": [
+      "#DCDDFA",
+      "#4C51D9",
+      "#191A38",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL118",
+    "name": "hue-067",
+    "colors": [
+      "#DDDCFA",
+      "#4F4CD9",
+      "#1A1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL119",
+    "name": "hue-068",
+    "colors": [
+      "#DEDCFA",
+      "#574CD9",
+      "#1C1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL120",
+    "name": "hue-069",
+    "colors": [
+      "#E0DCFA",
+      "#604CD9",
+      "#1E1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL121",
+    "name": "hue-070",
+    "colors": [
+      "#E2DCFA",
+      "#684CD9",
+      "#1F1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL122",
+    "name": "hue-071",
+    "colors": [
+      "#E4DCFA",
+      "#704CD9",
+      "#211938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL123",
+    "name": "hue-072",
+    "colors": [
+      "#E6DCFA",
+      "#794CD9",
+      "#231938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL124",
+    "name": "hue-073",
+    "colors": [
+      "#E7DCFA",
+      "#814CD9",
+      "#251938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL125",
+    "name": "hue-074",
+    "colors": [
+      "#E9DCFA",
+      "#8A4CD9",
+      "#271938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL126",
+    "name": "hue-075",
+    "colors": [
+      "#EBDCFA",
+      "#924CD9",
+      "#291938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL127",
+    "name": "hue-076",
+    "colors": [
+      "#EDDCFA",
+      "#9B4CD9",
+      "#2B1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL128",
+    "name": "hue-077",
+    "colors": [
+      "#EFDCFA",
+      "#A34CD9",
+      "#2C1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL129",
+    "name": "hue-078",
+    "colors": [
+      "#F0DCFA",
+      "#AC4CD9",
+      "#2E1938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL130",
+    "name": "hue-079",
+    "colors": [
+      "#F2DCFA",
+      "#B44CD9",
+      "#301938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL131",
+    "name": "hue-080",
+    "colors": [
+      "#F4DCFA",
+      "#BD4CD9",
+      "#321938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL132",
+    "name": "hue-081",
+    "colors": [
+      "#F6DCFA",
+      "#C54CD9",
+      "#341938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL133",
+    "name": "hue-082",
+    "colors": [
+      "#F8DCFA",
+      "#CD4CD9",
+      "#361938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL134",
+    "name": "hue-083",
+    "colors": [
+      "#F9DCFA",
+      "#D64CD9",
+      "#371938",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL135",
+    "name": "hue-084",
+    "colors": [
+      "#FADCF9",
+      "#D94CD3",
+      "#381937",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL136",
+    "name": "hue-085",
+    "colors": [
+      "#FADCF7",
+      "#D94CCB",
+      "#381935",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL137",
+    "name": "hue-086",
+    "colors": [
+      "#FADCF5",
+      "#D94CC2",
+      "#381933",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL138",
+    "name": "hue-087",
+    "colors": [
+      "#FADCF3",
+      "#D94CBA",
+      "#381931",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL139",
+    "name": "hue-088",
+    "colors": [
+      "#FADCF2",
+      "#D94CB1",
+      "#38192F",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL140",
+    "name": "hue-089",
+    "colors": [
+      "#FADCF0",
+      "#D94CA9",
+      "#38192E",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL141",
+    "name": "hue-090",
+    "colors": [
+      "#FADCEE",
+      "#D94CA0",
+      "#38192C",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL142",
+    "name": "hue-091",
+    "colors": [
+      "#FADCEC",
+      "#D94C98",
+      "#38192A",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL143",
+    "name": "hue-092",
+    "colors": [
+      "#FADCEA",
+      "#D94C8F",
+      "#381928",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL144",
+    "name": "hue-093",
+    "colors": [
+      "#FADCE9",
+      "#D94C87",
+      "#381926",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL145",
+    "name": "hue-094",
+    "colors": [
+      "#FADCE7",
+      "#D94C7F",
+      "#381924",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL146",
+    "name": "hue-095",
+    "colors": [
+      "#FADCE5",
+      "#D94C76",
+      "#381923",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL147",
+    "name": "hue-096",
+    "colors": [
+      "#FADCE3",
+      "#D94C6E",
+      "#381921",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL148",
+    "name": "hue-097",
+    "colors": [
+      "#FADCE1",
+      "#D94C65",
+      "#38191F",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL149",
+    "name": "hue-098",
+    "colors": [
+      "#FADCE0",
+      "#D94C5D",
+      "#38191D",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  },
+  {
+    "id": "PAL150",
+    "name": "hue-099",
+    "colors": [
+      "#FADCDE",
+      "#D94C54",
+      "#38191B",
+      "#FFFFFF"
+    ],
+    "status": "contrast_check_required"
+  }
+]

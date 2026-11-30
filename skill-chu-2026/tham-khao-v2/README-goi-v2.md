@@ -1,0 +1,4 @@
+# TechPro Text & Motion V2
+Copy this folder to .claude/skills/techpro-text-motion-v2. The root SKILL.md orchestrates the 100 reference skills. For independent discovery copy individual skill folders to .claude/skills/. Run python scripts/validate.py.
+This is a design specification pack, not a CapCut plugin. Font availability, licenses and Vietnamese glyphs are unverified. New presets are generated variants; advanced animation keyframes implement only fade fallback. JSON extensions require an adapter; legacy entries retain their original schema. No rendered video previews or third-party code are included.
+External references: https://github.com/remotion-dev/skills ; https://www.remotion.dev/ ; https://www.capcut.com/templates ; https://threejs.org/ ; https://motion.dev/ ; https://ffmpeg.org/ .

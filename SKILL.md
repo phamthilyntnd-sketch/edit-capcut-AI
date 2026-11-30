@@ -330,6 +330,25 @@ chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù
 Đã thử 30/11 Kb4: phong cách Tối giản thanh lịch → hook `blur`, tên SP `mini-zoom` / `zoom-in`, ý `fade-in`, ưu đãi
 `showing-up`, từ khoá `concentrate`; CapCut gắn 6/6 chữ.
 
+## MÀU CHỮ NỔI TRÊN VIDEO (30/11/2026)
+Người dùng: "màu text phụ thuộc màu sản phẩm, màu video, màu nhãn hiệu, đảm bảo nổi bật". Hai lớp:
+1. `mau_tu_dong.py` chọn màu nhấn từ logo / màu bao bì / cảnh cận sản phẩm, trừ điểm màu trùng nền (như cũ).
+2. **Mới — `dung.py` đo nền từng chữ**: lúc dò bố cục, lấy màu nền ở dải chữ sẽ nằm (trên đầu / ngực) trong đúng thời
+   gian chữ hiện; so với THỨ NẰM SÁT màu nhấn (hộp màu nhấn → chữ trắng trên hộp; viền đậm → viền; không có → cảnh quay).
+   Tương phản < 3 → `mau_tu_dong.noi_bat` GIỮ SẮC (tông thương hiệu), làm đậm hơn trên nền sáng / sáng hơn trên nền
+   tối, vẽ lại ảnh chữ; CapCut nhận màu riêng từng chữ (`kho_text.ap_kho` muc "mau"). Kiểu không có màu nhấn (chữ
+   trắng / đen) không đổi. In dòng "Màu chữ chỉnh cho nổi trên nền …". Tắt: `"mau_noi_bat": false`.
+Giới hạn đã thấy 30/11: dòng chữ nhỏ (TT25, dòng 1 của TT38) trên nền rối vẫn chỉ đạt tương phản ~2,5–3,4 — nên dùng kiểu
+có viền / hộp cho chữ quan trọng.
+
+## GÓI TechPro Text & Motion V2 (30/11/2026)
+Dữ liệu ở `SK/skill-chu-2026/tham-khao-v2/` (500 biến thể kiểu, 200 chuyển động, 150 bảng màu, 100 bố cục, 40 ngành,
+100 font ứng viên) + `CHI-MUC-100-SKILL.md` (100 skill con, mỗi skill 1 dòng việc). Đã dùng thật: 40 ngành của gói ánh
+xạ về 16 ngành có bộ chữ (`cong_thuc.BIDANH`: nước hoa, chăm sóc cá nhân → mỹ phẩm; thú cưng → mẹ và bé; bảo hiểm →
+tài chính; khách sạn → du lịch; B2B SaaS, gaming → công nghệ; sự kiện, vệ sinh nhà → dịch vụ…); background-aware-color /
+brand-aware / product-aware = phần màu chữ nổi + bố cục né người & sản phẩm đã có. Chưa làm (gói tự ghi chỉ là đặc tả,
+dự phòng hiện dần): chữ 3D, chrome, kính, lông, chất lỏng, hạt, chữ bám vật, AR, theo nhạc, theo giọng.
+
 ## CHUYỂN CẢNH + CẮT GHÉP THEO NỘI DUNG (30/11/2026)
 Người dùng: "chuyển cảnh, cắt ghép đa dạng hơn, hợp sản phẩm và video". Tự chạy trong `dung.py` khi có `noi-dung.json`:
 - **Chuyển cảnh theo câu đang nói** (`CHUYEN_NOI_DUNG`): so sánh → then-and-now / split / wipe · giá, ưu đãi → white-flash /

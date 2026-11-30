@@ -176,6 +176,7 @@ def ap_kho(draft_dir, muc, P, mau=None):
                 if not hit:
                     continue
                 row = rows[hit["kho"]]
+                mau_th = hit.get("mau") or mau          # màu riêng của chữ này (đã chỉnh cho nổi trên nền) nếu có
                 d = sg["target_timerange"]["duration"]
                 # vật liệu chữ: lấy của kho, giữ id cũ (segment trỏ tới), nội dung mới, font thay bằng font kèm skill
                 nm = copy.deepcopy(row["mat"])

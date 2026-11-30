@@ -950,7 +950,7 @@ def _nguon_tai(pieces, t):
 def _loai_tai(nd, ts):
     if ts is None:
         return None
-    x = next((c for c in nd if c["a"] - 0.3 <= ts <= c["b"] + 0.3), None)
+    x = next((c for c in nd if c["a"] <= ts <= c["b"]), None) or         min((c for c in nd if c["a"] - 0.4 <= ts <= c["b"] + 0.4), key=lambda c: min(abs(ts - c["a"]), abs(ts - c["b"])), default=None)
     return x["loai"] if x else None
 
 
@@ -992,8 +992,12 @@ def zoom_doan(cfg, pieces, nd, punch):
             z = manh
         else:
             z = punch if (out and out[-1] == 1.0) or (not out and i % 2) else 1.0
-        if out and abs(z - out[-1]) < 0.01:     # vết cắt cùng khung = nhảy hình -> đổi khung
-            z = 1.0 if z > 1.001 else punch
+        nhay = i > 0 and abs(p["s"] - pieces[i - 1]["e"]) > 0.05   # vết cắt thật (bỏ 1 khúc) chứ không phải tách đầu câu
+        if out and abs(z - out[-1]) < 0.01 and nhay:     # vết cắt nhảy cùng khung -> đổi khung
+            if lo in ("chi_tiet", "thong_so", "huong_dan"):
+                z = 1.04 if out[-1] < 1.001 else 1.0      # vẫn gần như rộng, thấy sản phẩm
+            else:
+                z = 1.0 if z > 1.001 else punch
         out.append(round(z, 3))
     return out
 
@@ -1515,6 +1519,46 @@ def main():
             frames = bc.clean_frames(";".join(fv).replace("[base]", "[v]"), inp, total, P / "_nhap_bo_cuc.npz")
             person = bc.person_masks(frames, P / "_nguoi.npz")
             faces, prods = bc.scene_maps(frames, person)
+            # MÀU CHỮ NỔI TRÊN NỀN (30/11): màu nhấn = thương hiệu / sản phẩm / video (mau_tu_dong); đo nền ở dải chữ sẽ
+            # nằm trong lúc chữ hiện -> nếu chìm (tương phản < 3) chỉnh sáng / đậm, GIỮ SẮC; vẽ lại ảnh chữ đó
+            if cfg.get("kho_doi_mau") and cfg.get("mau_noi_bat", True) is not False:
+                import mau_tu_dong as mtd
+                TT_KIEU = json.loads((ROOT / "kho" / "kieu-tiktok.json").read_text(encoding="utf-8"))["kieu"]
+                sx = frames.shape[2] / W
+                lai, ghi_mau = [], []
+                for n in nhans:
+                    if not n.get("kho"):
+                        continue
+                    vt = n.get("vi_tri")
+                    y0, y1 = (200, 540) if vt == "tren" else (1060, 1500) if vt in ("duoi", "giua") else (200, 1500)
+                    i0, i1 = int(n["a"] * bc.FPS_A), max(int(n["a"] * bc.FPS_A) + 1, int(n["b"] * bc.FPS_A))
+                    vung = frames[i0:i1, int(y0 * sx):int(y1 * sx), int(W * 0.15 * sx):int(W * 0.85 * sx)]
+                    if not vung.size:
+                        continue
+                    nen = tuple(float(x) / 255 for x in np.median(vung.reshape(-1, 3), axis=0))
+                    # cái nằm SÁT màu nhấn mới là thứ cần tương phản: nền hộp màu nhấn -> chữ trắng trên hộp; viền đậm
+                    # -> màu nhấn so với viền; không viền / hộp -> so với cảnh quay ở chỗ chữ
+                    kt_ = TT_KIEU.get(n["kho"], {})
+                    co_nhan = "BRAND" in json.dumps({k: kt_.get(k) for k in ("fill", "dong1", "bg", "stroke")}) or kt_.get("neon")
+                    if kt_.get("giu_mau") or (kt_ and not co_nhan):
+                        continue                  # kiểu không có màu nhấn (chữ trắng / đen) -> không cần chỉnh
+                    bgk, stk = kt_.get("bg") or [None], kt_.get("stroke") or [None, 0]
+                    if bgk[0] == "BRAND":
+                        sat, ten_sat = (1.0, 1.0, 1.0), "chữ trắng trên hộp"
+                    elif stk[0] and stk[0] != "BRAND" and stk[1] >= 0.03 and kt_.get("fill") == "BRAND":
+                        sat, ten_sat = mtd._rgb(stk[0]), "viền"
+                    else:
+                        sat, ten_sat = nen, "cảnh quay"
+                    moi, t0, t1 = mtd.noi_bat(GREEN, sat)
+                    if moi != GREEN:
+                        n["mau"] = moi
+                        lai.append((n["name"], tc.html_kho(n, moi)))
+                        ghi_mau.append(f"{' '.join(n['chu'])[:18]} [{n['kho']}, so {ten_sat}]: {GREEN}->{moi} ({t0:.1f}->{t1:.1f})")
+                if lai:
+                    render_pngs(lai, chu)
+                    print("Màu chữ chỉnh cho nổi trên nền (giữ tông màu):", "; ".join(ghi_mau))
+                else:
+                    print("Màu chữ: đủ nổi trên nền ở mọi chữ (giữ nguyên", GREEN + ")")
             G = bc.GW, bc.GH
 
             def rect(x0, y0, x1, y1):
@@ -2000,7 +2044,7 @@ def main():
                 print("! Chưa có font Be Vietnam Pro (chạy: font_viet.py tai be-vietnam-pro) — CapCut dùng font mặc định")
             # KHO CHỮ TEAM (kho/kho-text.md): chữ nhấn ghi "kho": "<mã>" -> nhân bản đúng kiểu (font, màu, viền, hiệu ứng, hoạt ảnh)
             kho_muc = [{"text": "\n".join(tc.lines(n)), "start": n["a"], "kho": n["kho"],
-                        "bo_anim": bool(n.get("vao_pc"))} for n in nhans if n.get("kho")]
+                        "bo_anim": bool(n.get("vao_pc")), "mau": n.get("mau")} for n in nhans if n.get("kho")]
             if kho_muc:
                 import kho_text
                 mau_ = GREEN if cfg.get("kho_doi_mau") else None

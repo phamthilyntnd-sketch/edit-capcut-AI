@@ -330,6 +330,24 @@ chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù
 Đã thử 30/11 Kb4: phong cách Tối giản thanh lịch → hook `blur`, tên SP `mini-zoom` / `zoom-in`, ý `fade-in`, ưu đãi
 `showing-up`, từ khoá `concentrate`; CapCut gắn 6/6 chữ.
 
+## CHUYỂN CẢNH + CẮT GHÉP THEO NỘI DUNG (30/11/2026)
+Người dùng: "chuyển cảnh, cắt ghép đa dạng hơn, hợp sản phẩm và video". Tự chạy trong `dung.py` khi có `noi-dung.json`:
+- **Chuyển cảnh theo câu đang nói** (`CHUYEN_NOI_DUNG`): so sánh → then-and-now / split / wipe · giá, ưu đãi → white-flash /
+  pull-in / flash · thương hiệu → light-beam / blurred-highlight · danh sách, hướng dẫn → page-turning / slide / wipe-up ·
+  mở đầu, câu hỏi → inhale / woosh · vấn đề → horizontal-blur / shake · lợi ích → mix / twinkle-zoom · cận sản phẩm vẫn
+  vệt sáng. Nhóm "sang" tự đổi kiểu chớp / rung sang kiểu êm (`CHUYEN_EM`).
+- **Nhịp theo nhóm phong cách chữ** (`NHIP_NHOM`): bán hàng 4 chuyển cảnh / cách 5s · vui 4 / 5,5s · review 3 / 6s ·
+  chuyên gia 3 / 6,5s · sang 2 / 8s (tối đa 1 + thời lượng/10s). Giữ số trong cau-hinh: `"chuyen_co_dinh": true`.
+- **Chuyển cảnh ở vết cắt người nói khi ĐỔI PHẦN** (sang giá / ưu đãi / kêu gọi / so sánh / thương hiệu): chuyển cảnh
+  thật trên track chính, 0,35s, chỗ không bị cảnh trám che, cách chuyển cảnh khác ≥ 4s (bán hàng / vui 3, review /
+  chuyên gia 2, sang 1). Cắt trong 1 câu vẫn CẮT THẲNG. Tắt: `"chuyen_cat": false`.
+- **Cắt ghép đổi khung theo câu**: đoạn người nói > 6s tách tại đầu câu (không bỏ khung nào); độ phóng theo nội dung —
+  chi tiết / thông số / hướng dẫn = khung rộng 1.0 (thấy sản phẩm), mở đầu / hỏi / giá / ưu đãi / CTA = phóng 1.12
+  (sang / chuyên gia 1.10), còn lại xen kẽ 1.0 / punch; 2 đoạn liền nhau không cùng khung. Tắt: `"cat_da_dang": false`.
+- Bản MP4 xem thử có đổi khung; chuyển cảnh ở vết cắt người nói chỉ có trong CapCut.
+Đã thử 30/11: Kb4 (sang) 14 đoạn đổi khung + light-beam ở chỗ sang ưu đãi, CapCut gắn đủ; T-5 (review) 13 đoạn, 3 chuyển
+cảnh mix / dissolve-ii / light-sweep-ii; Kb5 không có cảnh trám nên chỉ đổi khung.
+
 ## NHẬN DIỆN NỘI DUNG TỪNG CÂU → CHỌN HIỆU ỨNG (20/11/2026)
 Người dùng: "nhận diện nội dung video để chọn hiệu ứng cho phù hợp". `scripts/noi_dung.py` đọc lời nói (chỉ phần giữ lại,
 tách câu theo dấu câu / khoảng lặng > 0,6s) và gắn LOẠI cho từng câu, khớp NGUYÊN TỪ ("đêm" không phải "êm", "như" không

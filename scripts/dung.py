@@ -907,7 +907,129 @@ def bo_chuyen(cfg):
     return out
 
 
-def chon_chuyen_canh(cfg, broll, total, hat=""):
+# CHUYỂN CẢNH + CẮT GHÉP THEO NỘI DUNG / PHONG CÁCH (30/11/2026, người dùng: "chuyển cảnh, cắt ghép đa dạng hơn, hợp sản
+# phẩm và video"). Loại câu đang nói ở chỗ chuyển (noi-dung.json) chọn kiểu; nhóm phong cách chữ (bán hàng / review /
+# chuyên gia / sang / vui) chọn nhịp (bao nhiêu chuyển cảnh, cách nhau bao lâu) và độ "mạnh" của kiểu.
+CHUYEN_NOI_DUNG = {
+    "so_sanh": ["then-and-now", "split", "wipe-left"], "gia": ["white-flash", "pull-in", "flash"],
+    "uu_dai": ["white-flash", "flash", "pull-in"], "thuong_hieu": ["light-beam", "blurred-highlight", "dissolve-ii"],
+    "danh_sach": ["page-turning", "slide", "wipe-up"], "huong_dan": ["slide", "wipe-up", "page-turning"],
+    "mo_dau": ["inhale", "pull-in", "woosh"], "cau_hoi": ["inhale", "woosh", "pull-in"],
+    "van_de": ["horizontal-blur", "shake-3", "blur"], "dich_vu": ["slide", "dissolve", "wipe-right"],
+    "cta": ["pull-in", "white-flash", "slide"], "loi_ich": ["mix", "slide", "twinkle-zoom"],
+}
+# nhóm "sang" không chớp / rung: đổi sang kiểu êm cùng ý
+CHUYEN_EM = {"white-flash": "blurred-highlight", "flash": "light-beam", "shake-3": "blur", "woosh": "dissolve",
+             "inhale": "pull-in", "split": "dissolve-ii", "page-turning": "dissolve"}
+NHIP_NHOM = {"ban": (4, 5.0), "vui": (4, 5.5), "review": (3, 6.0), "chuyen": (3, 6.5), "sang": (2, 8.0)}
+
+
+def nhom_video(cfg):
+    if not cfg.get("phong_cach_chu"):
+        return None
+    import cong_thuc
+    return cong_thuc.nhom_phong_cach(cfg["phong_cach_chu"])
+
+
+def _noi_dung_P(P):
+    f = Path(P) / "noi-dung.json" if P else None
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f and f.exists() else []
+    except Exception:
+        return []
+
+
+def _nguon_tai(pieces, t):
+    """giây trên timeline -> giây nguồn A-roll (theo các đoạn giữ)."""
+    for p in pieces or []:
+        if p["o"] - 0.01 <= t <= p["o"] + (p["e"] - p["s"]) + 0.01:
+            return p["s"] + (t - p["o"])
+    return None
+
+
+def _loai_tai(nd, ts):
+    if ts is None:
+        return None
+    x = next((c for c in nd if c["a"] - 0.3 <= ts <= c["b"] + 0.3), None)
+    return x["loai"] if x else None
+
+
+def tach_theo_cau(cfg, pieces, nd):
+    """Đoạn người nói dài (> 6s, không có vết cắt) -> tách tại ĐẦU CÂU (không bỏ khung nào) để đổi khung theo từng câu
+    (kỹ thuật đổi góc khi sang câu mới). Mỗi phần >= 2,5s. Tắt cùng "cat_da_dang": false."""
+    if cfg.get("cat_da_dang") is False or not nd:
+        return pieces
+    dau = sorted(c["a"] for c in nd)
+    out = []
+    for p in pieces:
+        cur = dict(p)
+        if p["e"] - p["s"] > 6.0:
+            for a in dau:
+                a0 = a - 0.04
+                if cur["s"] + 2.5 <= a0 <= p["e"] - 2.5:
+                    x = dict(cur); x["e"] = a0
+                    out.append(x)
+                    cur = dict(p); cur["s"] = a0; cur["o"] = p["o"] + (a0 - p["s"])
+        out.append(cur)
+    return out
+
+
+def zoom_doan(cfg, pieces, nd, punch):
+    """CẮT GHÉP ĐA DẠNG: độ phóng của từng đoạn A-roll theo nội dung câu (thay cho xen kẽ 1 / 1.08 cố định):
+    câu chi tiết / thông số / hướng dẫn -> khung RỘNG 1.0 (thấy sản phẩm trên tay); câu mở đầu / hỏi / giá / ưu đãi / kêu
+    gọi -> PHÓNG MẠNH (1.12 bán hàng / vui / review, 1.1 sang / chuyên gia); còn lại xen kẽ 1.0 / punch. 2 đoạn liền nhau
+    không cùng độ phóng (che vết cắt nhảy). Tắt: "cat_da_dang": false (về xen kẽ cũ)."""
+    if cfg.get("cat_da_dang") is False or not nd or punch <= 1.001:
+        return [punch if i % 2 and punch > 1.001 else 1.0 for i in range(len(pieces))]
+    g = nhom_video(cfg) or "review"
+    manh = 1.10 if g in ("sang", "chuyen") else 1.12   # > 1.12 dễ cắt mất đỉnh đầu ở cảnh cận
+    out = []
+    for i, p in enumerate(pieces):
+        lo = _loai_tai(nd, p["s"] + 0.25)
+        if lo in ("chi_tiet", "thong_so", "huong_dan"):
+            z = 1.0
+        elif lo in ("mo_dau", "cau_hoi", "gia", "uu_dai", "cta"):
+            z = manh
+        else:
+            z = punch if (out and out[-1] == 1.0) or (not out and i % 2) else 1.0
+        if out and abs(z - out[-1]) < 0.01:     # vết cắt cùng khung = nhảy hình -> đổi khung
+            z = 1.0 if z > 1.001 else punch
+        out.append(round(z, 3))
+    return out
+
+
+def chon_chuyen_aroll(cfg, pieces, nd, broll, trans, total):
+    """CHUYỂN CẢNH Ở VẾT CẮT NGƯỜI NÓI khi ĐỔI PHẦN NỘI DUNG (sang giá / ưu đãi / kêu gọi / so sánh / thương hiệu): vết
+    cắt không bị cảnh trám che, 2 phía >= 1,5s, cách các chuyển cảnh khác >= 4s; số lượng theo nhóm phong cách (bán
+    hàng / vui 3, review / chuyên gia 2, sang 1). Cắt giữa 1 câu / cùng phần nội dung vẫn CẮT THẲNG. -> {i: slug} (giữa
+    đoạn i và i+1). Tắt: "chuyen_cat": false."""
+    if cfg.get("chuyen_cat") is False or cfg.get("chuyen_canh") is False or not nd or len(pieces) < 2:
+        return {}
+    g = nhom_video(cfg) or "review"
+    toi_da = {"ban": 3, "vui": 3, "review": 2, "chuyen": 2, "sang": 1}[g]
+    da = [b["start"] for b in broll if (b["ref"], "vao") in trans] +          [b["start"] + b["duration"] for b in broll if (b["ref"], "ra") in trans]
+    out = {}
+    for i in range(len(pieces) - 1):
+        x, y = pieces[i], pieces[i + 1]
+        t = y["o"]
+        if (x["e"] - x["s"]) < 1.5 or (y["e"] - y["s"]) < 1.5 or t > total - 1.0:
+            continue
+        if any(b["start"] - 0.1 <= t <= b["start"] + b["duration"] + 0.1 for b in broll):
+            continue                                            # cảnh trám che vết cắt
+        lo1, lo2 = _loai_tai(nd, x["e"] - 0.3), _loai_tai(nd, y["s"] + 0.3)
+        if lo2 not in ("gia", "uu_dai", "cta", "so_sanh", "thuong_hieu") or lo2 == lo1:
+            continue
+        if any(abs(t - u) < 4.0 for u in da):
+            continue
+        pool = [CHUYEN_EM.get(z, z) if g == "sang" else z for z in CHUYEN_NOI_DUNG[lo2]]
+        out[i] = pool[len(out) % len(pool)]
+        da.append(t)
+        if len(out) >= toi_da:
+            break
+    return out
+
+
+def chon_chuyen_canh(cfg, broll, total, hat="", pieces=None, nd=None):
     """Chuyển cảnh ĐA DẠNG ở chỗ ĐỔI BỐI CẢNH: vào/ra cảnh trám và giữa 2 cảnh trám khác cảnh quay — mỗi chỗ 1 kiểu hợp
     ngữ cảnh + phong cách ngành, xoay vòng (bắt đầu lệch theo dự án), không lặp kiểu liền nhau. Không đặt khi 1 phía
     < 1,5s, cách nhau >= chuyen_cach, tối đa chuyen_toi_da.
@@ -916,6 +1038,11 @@ def chon_chuyen_canh(cfg, broll, total, hat=""):
     if cfg.get("chuyen_canh") is False:
         return {}
     toi_da, cach = int(cfg.get("chuyen_toi_da", 2)), float(cfg.get("chuyen_cach", 8.0))
+    g = nhom_video(cfg)
+    if g and not cfg.get("chuyen_co_dinh"):        # nhịp theo nhóm phong cách (bán hàng dày hơn, sang thưa hơn)
+        td, cc = NHIP_NHOM[g]
+        toi_da = min(max(toi_da, td) if g != "sang" else min(toi_da, td) or td, 1 + int(total // 10))
+        cach = min(cach, cc) if g != "sang" else max(cach, cc)
     bo = bo_chuyen(cfg)
     sp_refs = {f"b{i}" for i, x in enumerate(cfg.get("broll", [])) if x.get("san_pham")}
     bs = sorted(broll, key=lambda b: b["start"])
@@ -939,6 +1066,10 @@ def chon_chuyen_canh(cfg, broll, total, hat=""):
         if d < 1.5 or t - last < cach or len(chosen) >= toi_da or t < 0.5:
             continue
         pool = bo[nhom]
+        lo = _loai_tai(nd or [], _nguon_tai(pieces, t + (0.3 if k == "vao" else -0.3)))
+        if lo in CHUYEN_NOI_DUNG and nhom != "san_pham":    # kiểu theo câu đang nói (so sánh -> trước/sau, giá -> chớp…)
+            pool = [CHUYEN_EM.get(x, x) if g == "sang" else x for x in CHUYEN_NOI_DUNG[lo]] + list(pool)
+            nhom = "nd_" + lo
         i0 = dem.get(nhom, 0) + lech
         slug = pool[i0 % len(pool)]
         if slug in list(chosen.values())[-2:] and len(pool) > 1:      # không lặp kiểu vừa dùng
@@ -1054,7 +1185,8 @@ def base_video(aroll_v, pieces, broll, punch, with_audio=True, trans=None):
     if with_audio:
         f.append(f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n)))
     for i, p in enumerate(pieces):
-        zoom = (f",scale=trunc(iw*{punch}/2)*2:trunc(ih*{punch}/2)*2,crop={W}:{H}" if i % 2 and punch > 1.001 else "")
+        z_ = punch[i] if isinstance(punch, list) else (punch if i % 2 else 1.0)
+        zoom = (f",scale=trunc(iw*{z_}/2)*2:trunc(ih*{z_}/2)*2,crop={W}:{H}" if z_ > 1.001 else "")
         f.append(f"[v{i}]trim={p['s']}:{p['e']},setpts=PTS-STARTPTS{zoom},setsar=1[vt{i}]")
         if with_audio:
             f.append(f"[a{i}]atrim={p['s']}:{p['e']},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,"
@@ -1287,7 +1419,15 @@ def main():
         # câu mở đầu đã do Mike làm (có chữ riêng) -> thumbnail chỉ còn ở khung đầu (ảnh bìa), không chồng chữ Mike
         cfg["thumb_dur"] = 0.04
         print("Điểm nhấn Mike ở câu mở đầu -> thumbnail chỉ ở khung đầu (ảnh bìa)")
-    trans = chon_chuyen_canh(cfg, broll, total, hat=P.name)
+    nd_P = _noi_dung_P(P)
+    pieces = tach_theo_cau(cfg, pieces, nd_P)
+    zs = zoom_doan(cfg, pieces, nd_P, punch)
+    trans = chon_chuyen_canh(cfg, broll, total, hat=P.name, pieces=pieces, nd=nd_P)
+    trans_a = chon_chuyen_aroll(cfg, pieces, nd_P, broll, trans, total)
+    if nd_P:
+        print("Chuyển cảnh ở vết cắt người nói (đổi phần nội dung):", ", ".join(f"a{i}->a{i + 1}:{v}" for i, v in trans_a.items()) or "(không)")
+        print("Cắt ghép theo nội dung (độ phóng từng đoạn):", " ".join(f"{z:g}" for z in zs))
+        print("Chuyển cảnh:", ", ".join(f"{r}/{k}:{v}" for (r, k), v in trans.items()) or "(không)")
     calls = []
     for i, c in enumerate(cfg["callouts"]):
         oa, ob = fr(m(c["src"][0], "start")), fr(m(c["src"][1], "end"))
@@ -1370,7 +1510,7 @@ def main():
             import bo_cuc as bc
             # gói Basic quay 1 shot, nhiều cảnh cận tay thao tác sản phẩm: mặt + sản phẩm vẫn cấm tuyệt đối, tay/thân chỉ trừ nhẹ
             bc.W_NGUOI = float(cfg.get("trong_so_nguoi", 0.4 if basic else 20))
-            inp, fv = base_video(aroll_v, pieces, broll + mike_ds, punch, with_audio=False)
+            inp, fv = base_video(aroll_v, pieces, broll + mike_ds, zs, with_audio=False)
             print("Dò mặt / sản phẩm để đặt chữ...")
             frames = bc.clean_frames(";".join(fv).replace("[base]", "[v]"), inp, total, P / "_nhap_bo_cuc.npz")
             person = bc.person_masks(frames, P / "_nguoi.npz")
@@ -1588,7 +1728,7 @@ def main():
     # ------------------------------------------------ MP4
     if "--mp4" in flags:
         out = Path(cfg["out_mp4"])
-        inp, f = base_video(aroll_v, pieces, broll + mike_ds, punch, trans=trans)
+        inp, f = base_video(aroll_v, pieces, broll + mike_ds, zs, trans=trans)
         args = ["ffmpeg", "-v", "error", "-y"] + inp
         for name, a, b in overlays:
             if name in anim:
@@ -1652,7 +1792,7 @@ def main():
             o0 = p["o"]
             o1 = pieces[i + 1]["o"] if i + 1 < len(pieces) else total
             main.append({"path": str(aroll_v), "start": fr(o0), "duration": fr(o1 - o0), "sourceStart": p["s"],
-                         "volume": vol, "ref": f"a{i}", **({"scale": punch} if i % 2 and punch > 1.001 else {})})
+                         "volume": vol, "ref": f"a{i}", **({"scale": zs[i]} if zs[i] > 1.001 else {})})
         us = [round(x["start"] * 1e6) for x in main] + [round(total * 1e6)]   # khít tuyệt đối (micro giây nguyên)
         for k_, x in enumerate(main):
             x["start"] = us[k_] / 1e6
@@ -1675,6 +1815,10 @@ def main():
                 if slug:
                     trans_ops.append({"op": "transition", "target": x["ref"], "slug": slug,
                                       "duration": min(0.5, x["duration"] / 3, y["duration"] / 3)})
+        for i, slug in trans_a.items():      # vết cắt người nói ở chỗ đổi phần nội dung (cùng track chính -> chuyển cảnh thật)
+            if i + 1 < len(main):
+                trans_ops.append({"op": "transition", "target": f"a{i}", "slug": slug,
+                                  "duration": round(min(0.35, main[i]["duration"] / 4, main[i + 1]["duration"] / 4), 3)})
         lanes = []
         for n in nhans:
             for ln in lanes:

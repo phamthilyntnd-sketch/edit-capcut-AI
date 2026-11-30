@@ -232,6 +232,8 @@ def ap_kho(draft_dir, muc, P, mau=None):
                 # hiệu ứng chữ + hoạt ảnh của kho (bỏ hoạt ảnh skill đã gắn)
                 refs = []
                 for k, r in row["refs"]:
+                    if k == "material_animations" and hit.get("bo_anim"):
+                        continue                     # chữ có chuyển động theo phong cách -> dung.py gắn hiệu ứng vào/ra riêng
                     r = copy.deepcopy(r); r["id"] = str(uuid.uuid4()).upper()
                     if k == "material_animations":
                         for an in r.get("animations", []):

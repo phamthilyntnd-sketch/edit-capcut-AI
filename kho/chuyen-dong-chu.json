@@ -1,23 +1,442 @@
 {
- "_huong_dan": "CHUYỂN ĐỘNG CHỮ (30/11/2026) — kết hợp gói TechPro Text & Motion 2026 (skill-chu-2026/tham-khao/animations.json: 10 họ chuyển động x 5 thời lượng 0,15/0,25/0,4/0,6/0,8s) với phong cách chữ theo ngành. 'nhom' = nhóm tính chất của phong cách (cong_thuc.PC_NHOM: ban, review, chuyen, sang, vui). Mỗi vai: [họ chuyển động, thời lượng vào giây]. 'capcut' = hiệu ứng vào gần nhất có trong CapCut (slug capcut-cli) — GẦN ĐÚNG, chưa nối vào lúc dựng CapCut; bản MP4 / demo vẽ đúng keyframe của gói.",
+ "_huong_dan": "CHUYỂN ĐỘNG CHỮ (30/11/2026) — kết hợp gói TechPro Text & Motion 2026 (skill-chu-2026/tham-khao/animations.json: 10 họ chuyển động x 5 thời lượng 0,15/0,25/0,4/0,6/0,8s) với phong cách chữ theo ngành. 'nhom' = nhóm tính chất của phong cách (cong_thuc.PC_NHOM: ban, review, chuyen, sang, vui). Mỗi vai: [họ chuyển động, thời lượng vào giây]. 'capcut' = các hiệu ứng vào CÓ THẬT trong CapCut (kho/capcut.json chu_vao) tương ứng họ chuyển động — dung.py gắn cho từng chữ nhấn theo vai + phong cách (xoay vòng trong danh sách). Tắt: cau-hinh 'chuyen_dong_chu': false.",
  "ho": {
-  "pop":     {"ten": "Bật lên",       "keyframes": [{"t": 0, "scale": 0.8, "opacity": 0}, {"t": 0.5, "scale": 1.1, "opacity": 1}, {"t": 1, "scale": 1}], "capcut": "pop-up",     "tieng": "pop"},
-  "bounce":  {"ten": "Nảy",           "keyframes": [{"t": 0, "scale": 0.7, "opacity": 0}, {"t": 0.5, "scale": 1.15, "opacity": 1}, {"t": 1, "scale": 1}], "capcut": "spring",     "tieng": "bubble"},
-  "fade":    {"ten": "Hiện dần",      "keyframes": [{"t": 0, "opacity": 0}, {"t": 1, "opacity": 1}], "capcut": "showing-up", "tieng": ""},
-  "slide":   {"ten": "Trượt lên",     "keyframes": [{"t": 0, "dy": 40, "opacity": 0}, {"t": 1, "dy": 0, "opacity": 1}], "capcut": "slide-up",   "tieng": "whip"},
-  "stretch": {"ten": "Giãn ngang",    "keyframes": [{"t": 0, "scale_x": 0.5, "opacity": 0}, {"t": 1, "scale_x": 1, "opacity": 1}], "capcut": "grow",       "tieng": "swipe"},
-  "zoom":    {"ten": "Phóng nhẹ",     "keyframes": [{"t": 0, "scale": 0.95, "opacity": 0}, {"t": 1, "scale": 1.05, "opacity": 1}], "capcut": "mini-zoom",  "tieng": "sparkle"},
-  "rotate":  {"ten": "Xoay nhẹ",      "keyframes": [{"t": 0, "rotation": -5, "opacity": 0}, {"t": 1, "rotation": 0, "opacity": 1}], "capcut": "flip-up",    "tieng": "whip"},
-  "blur":    {"ten": "Mờ → rõ",       "keyframes": [{"t": 0, "blur": 8, "opacity": 0}, {"t": 1, "blur": 0, "opacity": 1}], "capcut": "zoom-in",    "tieng": "whoosh"},
-  "float":   {"ten": "Trôi nhẹ",      "keyframes": [{"t": 0, "dy": 0}, {"t": 0.5, "dy": -8}, {"t": 1, "dy": 0}], "capcut": "",           "tieng": "", "lap": true},
-  "exit":    {"ten": "Tắt dần (ra)",  "keyframes": [{"t": 0, "opacity": 1}, {"t": 1, "opacity": 0}], "capcut": "fade-out",   "tieng": ""}
+  "pop": {
+   "ten": "Bật lên",
+   "keyframes": [
+    {
+     "t": 0,
+     "scale": 0.8,
+     "opacity": 0
+    },
+    {
+     "t": 0.5,
+     "scale": 1.1,
+     "opacity": 1
+    },
+    {
+     "t": 1,
+     "scale": 1
+    }
+   ],
+   "capcut": [
+    "pop-up",
+    "boing"
+   ],
+   "tieng": "pop"
+  },
+  "bounce": {
+   "ten": "Nảy",
+   "keyframes": [
+    {
+     "t": 0,
+     "scale": 0.7,
+     "opacity": 0
+    },
+    {
+     "t": 0.5,
+     "scale": 1.15,
+     "opacity": 1
+    },
+    {
+     "t": 1,
+     "scale": 1
+    }
+   ],
+   "capcut": [
+    "spring",
+    "bounce-in",
+    "wobble"
+   ],
+   "tieng": "bubble"
+  },
+  "fade": {
+   "ten": "Hiện dần",
+   "keyframes": [
+    {
+     "t": 0,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "fade-in",
+    "showing-up",
+    "dissolve"
+   ],
+   "tieng": ""
+  },
+  "slide": {
+   "ten": "Trượt lên",
+   "keyframes": [
+    {
+     "t": 0,
+     "dy": 40,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "dy": 0,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "slide-up",
+    "wipe-up",
+    "fly-in"
+   ],
+   "tieng": "whip"
+  },
+  "stretch": {
+   "ten": "Giãn ngang",
+   "keyframes": [
+    {
+     "t": 0,
+     "scale_x": 0.5,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "scale_x": 1,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "grow",
+    "squeeze"
+   ],
+   "tieng": "swipe"
+  },
+  "zoom": {
+   "ten": "Phóng nhẹ",
+   "keyframes": [
+    {
+     "t": 0,
+     "scale": 0.95,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "scale": 1.05,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "mini-zoom",
+    "zoom-in"
+   ],
+   "tieng": "sparkle"
+  },
+  "rotate": {
+   "ten": "Xoay nhẹ",
+   "keyframes": [
+    {
+     "t": 0,
+     "rotation": -5,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "rotation": 0,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "flip-up",
+    "roll-in"
+   ],
+   "tieng": "whip"
+  },
+  "blur": {
+   "ten": "Mờ → rõ",
+   "keyframes": [
+    {
+     "t": 0,
+     "blur": 8,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "blur": 0,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "blur",
+    "concentrate"
+   ],
+   "tieng": "whoosh"
+  },
+  "float": {
+   "ten": "Trôi nhẹ",
+   "keyframes": [
+    {
+     "t": 0,
+     "dy": 0
+    },
+    {
+     "t": 0.5,
+     "dy": -8
+    },
+    {
+     "t": 1,
+     "dy": 0
+    }
+   ],
+   "capcut": [],
+   "tieng": "",
+   "lap": true
+  },
+  "exit": {
+   "ten": "Tắt dần (ra)",
+   "keyframes": [
+    {
+     "t": 0,
+     "opacity": 1
+    },
+    {
+     "t": 1,
+     "opacity": 0
+    }
+   ],
+   "capcut": [
+    "fade-out"
+   ],
+   "tieng": ""
+  },
+  "go_chu": {
+   "ten": "Gõ chữ",
+   "keyframes": [
+    {
+     "t": 0,
+     "opacity": 0
+    },
+    {
+     "t": 1,
+     "opacity": 1
+    }
+   ],
+   "capcut": [
+    "typewriter",
+    "type-1"
+   ],
+   "tieng": "typing"
+  }
  },
  "nhom": {
-  "ban":     {"hook": ["pop", 0.25], "y": ["slide", 0.25], "tu_khoa": ["stretch", 0.25], "gia": ["bounce", 0.25], "uu_dai": ["bounce", 0.4], "ten_sp": ["stretch", 0.25], "cta": ["slide", 0.25], "danh_sach": ["slide", 0.15], "mo_ta": ["fade", 0.15], "ra": ["exit", 0.15]},
-  "review":  {"hook": ["pop", 0.25], "y": ["slide", 0.25], "tu_khoa": ["pop", 0.15], "gia": ["zoom", 0.25], "uu_dai": ["pop", 0.25], "ten_sp": ["slide", 0.4], "cta": ["slide", 0.4], "danh_sach": ["slide", 0.25], "mo_ta": ["fade", 0.15], "ra": ["exit", 0.15]},
-  "chuyen":  {"hook": ["slide", 0.4], "y": ["fade", 0.25], "tu_khoa": ["stretch", 0.4], "gia": ["zoom", 0.4], "uu_dai": ["slide", 0.4], "ten_sp": ["stretch", 0.4], "cta": ["slide", 0.4], "danh_sach": ["slide", 0.25], "mo_ta": ["fade", 0.25], "ra": ["exit", 0.25]},
-  "sang":    {"hook": ["blur", 0.6], "y": ["fade", 0.6], "tu_khoa": ["blur", 0.6], "gia": ["fade", 0.6], "uu_dai": ["fade", 0.4], "ten_sp": ["zoom", 0.8], "cta": ["fade", 0.6], "danh_sach": ["fade", 0.4], "mo_ta": ["fade", 0.4], "ra": ["exit", 0.4]},
-  "vui":     {"hook": ["bounce", 0.4], "y": ["rotate", 0.25], "tu_khoa": ["bounce", 0.25], "gia": ["bounce", 0.25], "uu_dai": ["bounce", 0.4], "ten_sp": ["pop", 0.25], "cta": ["pop", 0.25], "danh_sach": ["slide", 0.25], "mo_ta": ["fade", 0.15], "ra": ["exit", 0.15]}
+  "ban": {
+   "hook": [
+    "pop",
+    0.25
+   ],
+   "y": [
+    "slide",
+    0.25
+   ],
+   "tu_khoa": [
+    "stretch",
+    0.25
+   ],
+   "gia": [
+    "bounce",
+    0.25
+   ],
+   "uu_dai": [
+    "bounce",
+    0.4
+   ],
+   "ten_sp": [
+    "stretch",
+    0.25
+   ],
+   "cta": [
+    "slide",
+    0.25
+   ],
+   "danh_sach": [
+    "slide",
+    0.15
+   ],
+   "mo_ta": [
+    "fade",
+    0.15
+   ],
+   "ra": [
+    "exit",
+    0.15
+   ]
+  },
+  "review": {
+   "hook": [
+    "pop",
+    0.25
+   ],
+   "y": [
+    "slide",
+    0.25
+   ],
+   "tu_khoa": [
+    "pop",
+    0.15
+   ],
+   "gia": [
+    "zoom",
+    0.25
+   ],
+   "uu_dai": [
+    "pop",
+    0.25
+   ],
+   "ten_sp": [
+    "slide",
+    0.4
+   ],
+   "cta": [
+    "slide",
+    0.4
+   ],
+   "danh_sach": [
+    "slide",
+    0.25
+   ],
+   "mo_ta": [
+    "go_chu",
+    0.6
+   ],
+   "ra": [
+    "exit",
+    0.15
+   ]
+  },
+  "chuyen": {
+   "hook": [
+    "slide",
+    0.4
+   ],
+   "y": [
+    "fade",
+    0.25
+   ],
+   "tu_khoa": [
+    "stretch",
+    0.4
+   ],
+   "gia": [
+    "zoom",
+    0.4
+   ],
+   "uu_dai": [
+    "slide",
+    0.4
+   ],
+   "ten_sp": [
+    "stretch",
+    0.4
+   ],
+   "cta": [
+    "slide",
+    0.4
+   ],
+   "danh_sach": [
+    "slide",
+    0.25
+   ],
+   "mo_ta": [
+    "go_chu",
+    0.6
+   ],
+   "ra": [
+    "exit",
+    0.25
+   ]
+  },
+  "sang": {
+   "hook": [
+    "blur",
+    0.6
+   ],
+   "y": [
+    "fade",
+    0.6
+   ],
+   "tu_khoa": [
+    "blur",
+    0.6
+   ],
+   "gia": [
+    "fade",
+    0.6
+   ],
+   "uu_dai": [
+    "fade",
+    0.4
+   ],
+   "ten_sp": [
+    "zoom",
+    0.8
+   ],
+   "cta": [
+    "fade",
+    0.6
+   ],
+   "danh_sach": [
+    "fade",
+    0.4
+   ],
+   "mo_ta": [
+    "fade",
+    0.4
+   ],
+   "ra": [
+    "exit",
+    0.4
+   ]
+  },
+  "vui": {
+   "hook": [
+    "bounce",
+    0.4
+   ],
+   "y": [
+    "rotate",
+    0.25
+   ],
+   "tu_khoa": [
+    "bounce",
+    0.25
+   ],
+   "gia": [
+    "bounce",
+    0.25
+   ],
+   "uu_dai": [
+    "bounce",
+    0.4
+   ],
+   "ten_sp": [
+    "pop",
+    0.25
+   ],
+   "cta": [
+    "pop",
+    0.25
+   ],
+   "danh_sach": [
+    "slide",
+    0.25
+   ],
+   "mo_ta": [
+    "fade",
+    0.15
+   ],
+   "ra": [
+    "exit",
+    0.15
+   ]
+  }
  },
  "luat": [
   "Hook 0,15–0,4s; phụ đề 0,1–0,25s; từ khoá 0,15–0,35s; chữ sang 0,4–0,8s; CTA 0,2–0,5s.",

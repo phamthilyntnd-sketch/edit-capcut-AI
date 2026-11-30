@@ -111,6 +111,14 @@ PC_NHOM = {
 }
 
 
+def nhom_phong_cach(k):
+    """khoá phong cách (bo-chu-nganh.json) -> nhóm tính chất: ban | review | chuyen | sang | vui."""
+    for g, (ks, _) in PC_NHOM.items():
+        if k in ks:
+            return g
+    return "review"
+
+
 def phong_cach_chu(ng, cfg=None, P=None, nd=None, TH=None):
     """PHONG CÁCH CHỮ THEO NGÀNH (kho/bo-chu-nganh.json, 30/11): mỗi ngành 3 phong cách, mỗi video 1 phong cách.
     Thứ tự: cau-hinh "phong_cach_chu" > hồ sơ thương hiệu "phong_cach_chu" (giữ 1 giọng cho 1 khách) > chấm điểm theo NỘI
@@ -373,10 +381,13 @@ def ap(cfg, TH, P=None, in_ra=True, ghi=True):
                 n.setdefault("loai", c["loai"])
                 if c.get("vi_tri") and not n.get("vi_tri"):
                     n["vi_tri"] = c["vi_tri"]      # câu chi tiết sản phẩm / thông số / hướng dẫn: chữ TRÊN ĐẦU, không che sản phẩm
+            v = vai_chu(n, j == 0, TH)
+            if c and v in ("y", "mo_ta") and c["vai"] != "mo_ta" and c["loai"] != "ke":
+                v = c["vai"]
+            n["vai"] = v                              # vai -> chuyển động chữ theo phong cách (dung.py)
             if n.get("kho"):
                 truoc = n["kho"]
                 continue
-            v = vai_chu(n, j == 0, TH)
             # NỘI DUNG CÂU ĐANG NÓI quyết định vai khi chữ tự nó không nói rõ (ý / từ khoá / mô tả)
             if c and v in ("y", "mo_ta") and c["vai"] != "mo_ta" and c["loai"] != "ke":
                 v = c["vai"]

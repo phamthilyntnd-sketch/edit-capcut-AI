@@ -1466,6 +1466,24 @@ def main():
             n["sfx_vao"] = kc.thong_tin("chu_vao", n["vao"])["tieng"]
             n["lech"] = {"whoosh": -0.06, "sparkle": -0.04, "swipe": -0.02, "click": 0.0, "tick": 0.0}.get(n["sfx_vao"], 0.02)
             n["ra"] = ra_ds[j % len(ra_ds)] if ra_ds else None
+    # CHUYỂN ĐỘNG CHỮ THEO PHONG CÁCH (30/11, gói TechPro Text & Motion): vai của chữ + nhóm phong cách ngành -> họ chuyển
+    # động (kho/chuyen-dong-chu.json) -> hiệu ứng vào có thật của CapCut + thời lượng + tiếng. Thắng kiểu xoay vòng ở trên.
+    _cd = ROOT / "kho" / "chuyen-dong-chu.json"
+    if cfg.get("phong_cach_chu") and cfg.get("chuyen_dong_chu", True) is not False and _cd.exists():
+        MO = json.loads(_cd.read_text(encoding="utf-8"))
+        bang = MO["nhom"].get(cong_thuc.nhom_phong_cach(cfg["phong_cach_chu"]), {})
+        dem_h = {}
+        for n in nhans:
+            ho, du = bang.get(n.get("vai") or "y", bang.get("y", ["pop", 0.25]))
+            ds_ = MO["ho"].get(ho, {}).get("capcut") or []
+            if not ds_:
+                continue
+            n["vao"] = ds_[dem_h.get(ho, 0) % len(ds_)]; dem_h[ho] = dem_h.get(ho, 0) + 1
+            n["vao_dur"] = du
+            n["vao_pc"] = True
+            n["sfx_vao"] = MO["ho"][ho].get("tieng") or kc.thong_tin("chu_vao", n["vao"])["tieng"] or "pop"
+            n["lech"] = {"whoosh": -0.06, "sparkle": -0.04, "swipe": -0.02, "typing": 0.0}.get(n["sfx_vao"], 0.02)
+        print("Chuyển động chữ theo phong cách:", ", ".join(f"{n.get('vai')}:{n['vao']}" for n in nhans if n.get("vao_pc")))
     if not basic and cfg.get("hoat_anh_tram", False):   # cảnh trám: hoạt ảnh vào/ra CapCut — TẮT mặc định (góp ý 17/11: nhiều hiệu ứng -> rối)
         vv = kc.chon("video_vao", pc, so=max(1, len(broll)), hat=hat + "v", pro=pro, muot=cfg.get("kho_muot", True))
         vr = kc.chon("video_ra", pc, so=max(1, len(broll)), hat=hat + "r", pro=pro, muot=cfg.get("kho_muot", True))
@@ -1837,7 +1855,8 @@ def main():
             else:
                 print("! Chưa có font Be Vietnam Pro (chạy: font_viet.py tai be-vietnam-pro) — CapCut dùng font mặc định")
             # KHO CHỮ TEAM (kho/kho-text.md): chữ nhấn ghi "kho": "<mã>" -> nhân bản đúng kiểu (font, màu, viền, hiệu ứng, hoạt ảnh)
-            kho_muc = [{"text": "\n".join(tc.lines(n)), "start": n["a"], "kho": n["kho"]} for n in nhans if n.get("kho")]
+            kho_muc = [{"text": "\n".join(tc.lines(n)), "start": n["a"], "kho": n["kho"],
+                        "bo_anim": bool(n.get("vao_pc"))} for n in nhans if n.get("kho")]
             if kho_muc:
                 import kho_text
                 mau_ = GREEN if cfg.get("kho_doi_mau") else None
@@ -1849,8 +1868,8 @@ def main():
                       for tr in dc["tracks"] if tr["type"] == "text" for sg in tr["segments"]]
             na = 0
             for n in nhans:
-                if n.get("kho"):
-                    continue            # kiểu kho đã có hoạt ảnh riêng
+                if n.get("kho") and not n.get("vao_pc"):
+                    continue            # kiểu kho đã có hoạt ảnh riêng (trừ khi chuyển động theo phong cách đã chọn)
                 txt = "\n".join(tc.lines(n))
                 hit = [sid for sid, tx, st in segs_t if tx == txt and abs(st - n["a"]) < 0.05]
                 if not hit:
@@ -1859,6 +1878,7 @@ def main():
                 ra = n.get("ra") or ra
                 vi = tc.anim(n)[0]                   # kiểu hiện xoay vòng, khớp với tiếng nhấn
                 dur = n["b"] - n["a"]
+                vd = n.get("vao_dur") or vd
                 cmd = ["capcut", "text-anim", res["draft_path"], hit[0], "--intro", vi, "--intro-duration", f"{min(vd, dur / 3):.2f}"]
                 if dur > 1.2:
                     cmd += ["--outro", ra, "--outro-duration", f"{min(rd, dur / 4):.2f}"]

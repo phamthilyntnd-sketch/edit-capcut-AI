@@ -317,6 +317,19 @@ Việt); 30 kiểu chữ quy chuẩn TS01–TS30 ánh xạ sang TT dựng đư�
 vào 0,15–0,4s cho hook / từ khoá, 0,4–1s cho chữ sang; giá / ưu đãi chỉ từ brief; chấm điểm 100 (≥ 80 mới giao, sai
 chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù điểm cao) — ghi điểm vào `nhat-ky.md`.
 
+**Hệ chữ đã GỘP vào skill này (30/11/2026) — tự chạy khi dựng, không cần gọi skill khác:**
+1. `noi_dung.py` nhận loại từng câu → vai chữ (hook, ý, từ khoá, giá, ưu đãi, tên SP, CTA, danh sách, mô tả).
+2. `cong_thuc.phong_cach_chu`: ngành → 1 trong 3 phong cách (`kho/bo-chu-nganh.json`, 16 ngành × 3), chọn theo nội dung
+   video, đổi giữa các video; ép bằng `"phong_cach_chu"` (cau-hinh hoặc hồ sơ thương hiệu). Phong cách → kiểu TT cho
+   từng vai (45 kiểu `kho/kieu-tiktok.json`, 31 font OFL đủ dấu trong `fonts/`).
+3. **Chuyển động chữ** (`kho/chuyen-dong-chu.json`, gói TechPro Text & Motion): nhóm phong cách (bán hàng / review /
+   chuyên gia / sang / vui) + vai → họ chuyển động (bật, nảy, hiện dần, trượt, giãn, phóng, xoay, mờ → rõ, gõ chữ) →
+   hiệu ứng vào CÓ THẬT của CapCut + thời lượng + tiếng nhấn. `dung.py` bỏ hoạt ảnh mẫu của kiểu kho và gắn hiệu ứng
+   này cho từng chữ (in dòng "Chuyển động chữ theo phong cách: …"). Tắt: `"chuyen_dong_chu": false`.
+4. Demo cho khách / team: `PY -X utf8 SK/skill-chu-2026/demo_motion.py <ra.html> <thư mục khung .jpg> [dự án…]`.
+Đã thử 30/11 Kb4: phong cách Tối giản thanh lịch → hook `blur`, tên SP `mini-zoom` / `zoom-in`, ý `fade-in`, ưu đãi
+`showing-up`, từ khoá `concentrate`; CapCut gắn 6/6 chữ.
+
 ## NHẬN DIỆN NỘI DUNG TỪNG CÂU → CHỌN HIỆU ỨNG (20/11/2026)
 Người dùng: "nhận diện nội dung video để chọn hiệu ứng cho phù hợp". `scripts/noi_dung.py` đọc lời nói (chỉ phần giữ lại,
 tách câu theo dấu câu / khoảng lặng > 0,6s) và gắn LOẠI cho từng câu, khớp NGUYÊN TỪ ("đêm" không phải "êm", "như" không

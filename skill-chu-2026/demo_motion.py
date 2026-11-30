@@ -7,7 +7,10 @@ SK = Path(__file__).resolve().parents[1]   # thư mục skill edit-capcut-ai
 sys.path.insert(0, str(SK / "scripts"))
 import dung, chu, cong_thuc as ct
 
-OUT = Path(sys.argv[1]); BG = Path(sys.argv[2]).as_uri()
+OUT = Path(sys.argv[1]); NEN = Path(sys.argv[2])      # ảnh nền: 1 file .jpg, hoặc thư mục khung NN.jpg (nhiều video)
+DUAN = [Path(x) for x in sys.argv[3:]]                  # (tuỳ chọn) dự án thật: lấy đúng chữ nhấn + khung của video đó
+KHUNG = sorted(NEN.glob("*.jpg")) if NEN.is_dir() else [NEN]
+BG = KHUNG[0].as_uri()
 BO = json.loads((SK / "kho" / "bo-chu-nganh.json").read_text(encoding="utf-8"))["nganh"]
 MO = json.loads((SK / "kho" / "chuyen-dong-chu.json").read_text(encoding="utf-8"))
 PAL = json.loads((SK / "skill-chu-2026" / "tham-khao" / "palettes.json").read_text(encoding="utf-8"))
@@ -50,6 +53,24 @@ def layer(tt, chu_, top, mau, ho, dur, delay, lab):
     return (f'<div class="ly" data-ho="{ho}" data-dur="{dur}" data-delay="{delay}" title="{H.escape(lab)}">{inner}</div>')
 
 
+# khung nền gần nội dung ngành nhất trong footage có sẵn (mã khung trong thư mục nền); thiếu -> xoay vòng
+NEN_NGANH = {"my-pham": ["20", "26", "27"], "spa-tham-my": ["07", "21", "28"], "trang-suc": ["15", "17", "03"],
+             "thoi-trang": ["16", "09", "08"], "am-thuc": ["29", "22", "24"], "do-uong": ["22", "06", "21"],
+             "gia-dung": ["25", "04", "29"], "cong-nghe": ["11", "12", "18"], "me-va-be": ["21", "23", "20"],
+             "thuc-pham-chuc-nang": ["24", "26", "20"], "du-lich": ["19", "01", "06"], "bat-dong-san": ["01", "19", "09"],
+             "xe": ["19", "14", "05"], "giao-duc": ["13", "10", "05"], "tai-chinh": ["05", "10", "13"],
+             "dich-vu": ["02", "10", "12"]}
+TEN_KHUNG = {k.stem: k for k in KHUNG}
+_vong = [0]
+
+
+def nen(ma=None):
+    if ma and ma in TEN_KHUNG:
+        return TEN_KHUNG[ma].as_uri()
+    _vong[0] += 1
+    return KHUNG[_vong[0] % len(KHUNG)].as_uri()
+
+
 tiles = []
 # 1) 10 họ chuyển động trên cùng 1 chữ
 for ho, v in MO["ho"].items():
@@ -57,24 +78,55 @@ for ho, v in MO["ho"].items():
         continue
     body = layer("TT28", ["Đừng bỏ lỡ", "ưu đãi này"], 300, "#FFD600", ho, 0.6, 0.3, ho)
     body += layer("TT45", ["199K"], 1250, None, ho, 0.4, 1.0, ho)
-    tiles.append(("motion", f"{v['ten']} · {ho}", f"CapCut gần nhất: {v['capcut'] or '—'} · tiếng: {v['tieng'] or '—'}", body))
+    tiles.append(("motion", f"{v['ten']} · {ho}", f"CapCut gần nhất: {v['capcut'] or '—'} · tiếng: {v['tieng'] or '—'}", body, nen("16")))
 # 2) 16 ngành x 3 phong cách
 for ng, ds in BO.items():
     hk, sp, gia = MAU[ng]
-    for k, pc in ds.items():
+    for j, (k, pc) in enumerate(ds.items()):
         g = nhom(k); mm = MO["nhom"][g]; acc = accent(pc["mau"])
         vg = "uu_dai" if not any(c.isdigit() for c in gia[0]) or "%" in gia[0] else "gia"
         body = (layer(pc["hook"][0], hk, 260, acc, *mm["hook"], 0.3, "hook")
                 + layer(pc["ten_sp"][0], sp, 1150, acc, *mm["ten_sp"], 1.3, "ten_sp")
                 + layer(pc[vg][0], gia, 1330, acc, *mm[vg], 2.1, vg))
         sub = f"{pc['hook'][0]} {mm['hook'][0]} · {pc['ten_sp'][0]} {mm['ten_sp'][0]} · {pc[vg][0]} {mm[vg][0]}"
-        tiles.append((ng, f"{TEN[ng]} · {pc['ten']}", f"nhóm {g} · {sub}", body))
+        tiles.append((ng, f"{TEN[ng]} · {pc['ten']}", f"nhóm {g} · {sub}", body, nen((NEN_NGANH.get(ng) or [None] * 3)[j])))
+# 3) VIDEO THẬT: chữ nhấn đúng như dự án đã viết, kiểu + phong cách skill tự chọn, khung lấy đúng giây câu đó
+import subprocess, thuong_hieu as th
+for P in DUAN:
+    try:
+        cfg = json.loads((P / "cau-hinh.json").read_text(encoding="utf-8")); TH = th.tai_thuong_hieu(P)
+        for n in cfg.get("nhan", []):
+            n.pop("kho", None)
+        cfg.pop("phong_cach_chu", None)
+        cfg, _ = ct.ap(cfg, TH, P, in_ra=False, ghi=False)
+    except Exception as e:
+        print("bỏ", P.name, e); continue
+    nh = sorted([n for n in cfg.get("nhan", []) if n.get("kho") and n.get("chu")], key=lambda n: float(n.get("sau", 0)))
+    if not nh:
+        continue
+    pk = cfg.get("phong_cach_chu") or ""; g = nhom(pk); mm = MO["nhom"][g]
+    chon = [nh[0], nh[len(nh) // 2], nh[-1]] if len(nh) >= 3 else nh
+    for j, n in enumerate(chon):
+        t = float(n.get("sau", 0)) + 0.6
+        anh = OUT.parent / "nen" / f"{P.name}-{t:.1f}.jpg"
+        anh.parent.mkdir(exist_ok=True)
+        if not anh.exists():
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(P / "raw" / cfg["aroll"]), "-frames:v", "1",
+                            "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", str(anh)])
+        vai = ct.vai_chu(n, n is nh[0], TH)
+        ho, du = mm.get(vai, mm["y"])
+        top = 260 if (n.get("vi_tri") == "tren" or vai == "hook" or j == 0) else 1150
+        body = layer(n["kho"], n["chu"], top, "#FFD600", ho, du, 0.4, vai)
+        tiles.append(("video", f"{P.name} · giây {float(n.get('sau', 0)):.1f}",
+                      f"tự chọn: {pk or 'tiktok'} ({g}) · {n['kho']} · vai {vai} · {ho} {du}s"
+                      + (f" · câu {n['loai']}" if n.get("loai") else ""), body, anh.as_uri()))
 
 KF = json.dumps({k: v["keyframes"] for k, v in MO["ho"].items()})
 cards = "".join(
-    f'<figure class="card" data-ng="{ng}"><div class="ph"><div class="stage" style="background-image:url(\'{BG}\')">{b}</div></div>'
-    f'<figcaption><b>{H.escape(t)}</b><span>{H.escape(s)}</span></figcaption></figure>' for ng, t, s, b in tiles)
-nav = '<button data-f="all" class="on">Tất cả</button><button data-f="motion">10 chuyển động</button>' + "".join(
+    f'<figure class="card" data-ng="{ng}"><div class="ph"><div class="stage" style="background-image:url(\'{bg}\')">{b}</div></div>'
+    f'<figcaption><b>{H.escape(t)}</b><span>{H.escape(s)}</span></figcaption></figure>' for ng, t, s, b, bg in tiles)
+nav = ('<button data-f="all" class="on">Tất cả</button>' + ('<button data-f="video">Video thật</button>' if DUAN else '')
+       + '<button data-f="motion">10 chuyển động</button>') + "".join(
     f'<button data-f="{ng}">{TEN[ng]}</button>' for ng in BO)
 page_css = """
 body{margin:0;background:#0d0d10!important;color:#eee;font-family:'Be Vietnam Pro';overflow:auto!important;width:auto!important;height:auto!important}

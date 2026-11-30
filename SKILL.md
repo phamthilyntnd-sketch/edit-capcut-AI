@@ -1,6 +1,6 @@
 ---
 name: edit-capcut-ai
-description: Dựng video bán hàng / review / KOC dọc 9:16 từ footage thô (1 clip người nói + vài clip cảnh trám sản phẩm) thành PROJECT CAPCUT SỬA ĐƯỢC + MP4 xem thử, theo hồ sơ thương hiệu (màu, logo, nút kêu gọi, nhãn pháp lý, từ cấm). Tự cắt vấp, chọn đoạn cảnh trám đẹp, chữ nhấn là chữ CapCut thật né người & sản phẩm, chuyển cảnh + hiệu ứng + tiếng nhấn có sẵn, giữ nguyên giọng và màu gốc (V2), kiểm luật quảng cáo, cập nhật TẠI CHỖ project đang góp ý. Dùng khi nói "dựng video này trong CapCut", "edit video bán hàng", "làm video KOC/review cho <thương hiệu>", "sửa lại project <tên>", hoặc /edit-capcut-ai.
+description: Dựng video bán hàng / review / KOC dọc 9:16 từ footage thô (1 clip người nói + vài clip cảnh trám sản phẩm) thành PROJECT CAPCUT SỬA ĐƯỢC + MP4 xem thử, theo hồ sơ thương hiệu (màu, logo, nút kêu gọi, nhãn pháp lý, từ cấm). Tự cắt vấp, chọn đoạn cảnh trám đẹp, chữ nhấn là chữ CapCut thật né người & sản phẩm, nhận diện nội dung từng câu để chọn phong cách chữ theo ngành (45 kiểu, 31 font đủ dấu), chuyển động chữ, màu chữ nổi trên nền, cắt ghép đổi khung, chuyển cảnh + hiệu ứng cảnh + cảnh trám chuyển động từ thư viện CapCut, tiếng nhấn, giữ nguyên giọng và màu gốc (V2), kiểm luật quảng cáo, cập nhật TẠI CHỖ project đang góp ý. Dùng khi nói "dựng video này trong CapCut", "edit video bán hàng", "làm video KOC/review cho <thương hiệu>", "sửa lại project <tên>", hoặc /edit-capcut-ai.
 ---
 
 # Edit video bán hàng thành project CapCut (edit-capcut-ai) — PHIÊN BẢN V2
@@ -11,6 +11,28 @@ description: Dựng video bán hàng / review / KOC dọc 9:16 từ footage thô
 Đầu ra: project CapCut (chữ, chuyển cảnh, hiệu ứng, tiếng nhấn sửa được) + `<MÃ>_thumbnail.png` (+ `<MÃ>_FINAL.mp4` xem thử chỉ khi được yêu cầu).
 
 Cách làm việc với người dùng: **hỏi hết 1 lần ngay đầu, sau đó làm tới xong không hỏi nữa.** Trả lời tiếng Việt, ngắn, không thuật ngữ.
+
+## TOÀN BỘ NÂNG CẤP 20–30/11/2026 — MẶC ĐỊNH BẬT, TỰ CHẠY KHI `dung.py` DỰNG
+Không cần gọi skill khác. Mỗi lần dựng, đọc các dòng log sau để biết skill đã chọn gì (ghi vào `nhat-ky.md`):
+
+| # | Việc | Dòng log | Tắt bằng (cau-hinh) | Chi tiết |
+|---|---|---|---|---|
+| 1 | Nhận diện loại từng câu (mở đầu, giá, chi tiết SP…) → `noi-dung.md` | "Nhận diện nội dung" (cong-thuc.md) | `"nhan_dien": false` | mục NHẬN DIỆN NỘI DUNG |
+| 2 | Phong cách chữ theo ngành (16 ngành × 3, + 40 ngành gói V2 quy về) | "Phong cách chữ ngành" | `"phong_cach_chu": false` hoặc ép khoá | mục 6b skill chữ |
+| 3 | 45 kiểu chữ TT, 31 font OFL đủ dấu, kiểu theo vai | cong-thuc.md "-> vai … -> TTxx" | `"bo_kho"` | `skill-chu-2026/SKILL.md` |
+| 4 | Vị trí chữ: câu chi tiết / thông số / hướng dẫn lên trên đầu | "· trên đầu" | ghi `vi_tri` tay | — |
+| 5 | Chuyển động chữ theo vai + phong cách (hiệu ứng vào thật của CapCut) | "Chuyển động chữ theo phong cách" | `"chuyen_dong_chu": false` | `kho/chuyen-dong-chu.json` |
+| 6 | Màu chữ nổi trên nền từng chữ, giữ tông thương hiệu | "Màu chữ chỉnh cho nổi" | `"mau_noi_bat": false` | mục MÀU CHỮ NỔI |
+| 7 | Cắt ghép đổi khung theo câu (rộng ở câu sản phẩm, gần ở câu mở đầu / giá) | "Cắt ghép theo nội dung" | `"cat_da_dang": false` | mục CHUYỂN CẢNH + CẮT GHÉP |
+| 8 | Chuyển cảnh theo câu + nhịp theo phong cách; chuyển cảnh ở chỗ đổi phần | "Chuyển cảnh …" | `"chuyen_cat": false`, `"chuyen_co_dinh": true` | như trên |
+| 9 | Tài nguyên CapCut: hiệu ứng cảnh theo câu, cảnh trám chuyển động, hiệu ứng người | "Tài nguyên CapCut theo nội dung" | `capcut_hieu_ung_canh` / `capcut_cam_tram` / `capcut_hieu_ung_nguoi` | mục ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT |
+| 10 | Mike: chỉ GỌI (điểm nhấn / mượn nhịp / trọn video), không chép | "Điểm nhấn Mike" | `"mike"` | mục CHẾ ĐỘ MIKE |
+
+Luật giữ nguyên qua mọi nâng cấp: không chỉnh màu video / lọc âm (V2); chữ không che mặt, người, sản phẩm; không chớp /
+rung / nhấp nháy / hiệu ứng trong 1s đầu; giá / ưu đãi / thông số chỉ từ brief; cập nhật TẠI CHỖ project đang góp ý.
+Khi CapCut của người dùng không mở được: làm ảnh minh hoạ bằng `skill-chu-2026/cong-cu/` — `minh_hoa_cat.py` (timeline cắt
+ghép + chuyển cảnh), `bang_tai_nguyen.py` (tài nguyên CapCut từng lớp), `so_mau.py` (màu chữ trước / sau), `demo_kho.py`
+(kho kiểu chữ); trang chữ động: `skill-chu-2026/demo_motion.py`.
 
 ## BƯỚC 0 — LUÔN DÙNG BẢN MỚI NHẤT
 Trước khi làm bất cứ việc gì: `git -C SK pull --ff-only -q` (im lặng; lỗi mạng thì bỏ qua và làm tiếp). Nhờ vậy máy nào dùng
@@ -449,7 +471,7 @@ slogan / kêu gọi); câu Whisper nghe sai nặng có thể ra "câu nối" →
    - **Video HỘI THOẠI (2 người nói qua lại):** `cat_vap.py ... --hoi-thoai` (hoặc `"hoi_thoai": true` trong cấu hình) — tắt dò bắt đầu lại câu / tiếng đệm (người kia đáp "ừ", "dạ" là lời thật), chỉ bỏ câu lặp gần y hệt.
    - Phiên âm tự chạy nhiều lượt (giữ nguyên tiếng vấp → thêm lọc lặng → thường) và chọn lượt phủ đủ cả clip; vẫn thấy hở thì `chuan_bi.py nghe-lai <du-an>`.
 4. **Viết `cau-hinh.json`** (mẫu: `SK/vi-du/cau-hinh-mau.json`): `thuong_hieu`, `draft`, `aroll`, `out_mp4`, `out_thumb`, `keeps`, `skip_segments`, `fix` (sửa chữ Whisper nghe sai), `thumb`, `broll` (auto + tim_trong/tranh/san_pham), `nhan` (`{"khi": "<cụm lời như transcript thô>", "sau": <giây>, "kieu": "chinh|nen", "chu": [...], "den": ..., "vi_tri": ...}` — rút ý, ≤ 18 ký tự/dòng, 1 chữ / ~3–4s), `hieu_ung_capcut`, `cta_src`.
-5. **Dựng — MẶC ĐỊNH CHỈ LÀM PROJECT CAPCUT** (nhân sự tự xuất trong CapCut, góp ý 16/11): (CapCut đóng hẳn) `PY -I SK/scripts/dung.py projects/<du-an>` (= `--pngs --capcut`; lần đầu thêm `--moi`) → lint phải "no issues", có ảnh thumbnail `out_thumb`. XEM `bang-tram.jpg` (từng dòng: đẹp + khớp lời), `bang-bo-cuc.jpg`, ảnh thumbnail. Bố cục dò mặt của MỌI người trong khung (cảnh 2 người); giữa khung bị đè thì chữ tự lệch trái/phải vào chỗ trống. Chữ nhấn rơi vào cảnh cận sản phẩm bị bỏ → lùi đầu cảnh trám (`broll.src`) ra sau câu đó và đặt `den` cho chữ, để chữ hiện lúc người đang nói (≥ 1,8s). Sửa cấu hình → chạy lại (cập nhật tại chỗ).
+5. **Dựng — MẶC ĐỊNH CHỈ LÀM PROJECT CAPCUT** (nhân sự tự xuất trong CapCut, góp ý 16/11): (CapCut đóng hẳn) `PY -I SK/scripts/dung.py projects/<du-an>` (= `--pngs --capcut`; lần đầu thêm `--moi`) → lint phải "no issues", có ảnh thumbnail `out_thumb`. XEM `bang-tram.jpg` (từng dòng: đẹp + khớp lời), `bang-bo-cuc.jpg`, ảnh thumbnail. Bố cục dò mặt của MỌI người trong khung (cảnh 2 người); giữa khung bị đè thì chữ tự lệch trái/phải vào chỗ trống. Chữ nhấn rơi vào cảnh cận sản phẩm bị bỏ → lùi đầu cảnh trám (`broll.src`) ra sau câu đó và đặt `den` cho chữ, để chữ hiện lúc người đang nói (≥ 1,8s). Sửa cấu hình → chạy lại (cập nhật tại chỗ). ĐỌC các dòng log của bảng "TOÀN BỘ NÂNG CẤP" (phong cách chữ, chuyển động chữ, màu chữ, cắt ghép, chuyển cảnh, tài nguyên CapCut) và báo người dùng 1–2 dòng skill đã chọn gì cho video này.
 6. **MP4 xem thử + kiểm bản ra (chỉ khi được yêu cầu, hoặc `"xuat_mp4": true`):** `... dung.py projects/<du-an> --pngs --mp4 --qa` (chạy nền) → trích khung ở từng chữ + thumbnail + CTA; đọc `kiem-tra.md`.
 7. **Báo kết quả:** tên project, ảnh thumbnail (+ MP4 nếu có), chỗ đoán (nghe không rõ), việc người dùng tự làm (chọn nhạc thương mại trong CapCut, xuất bản cuối từ CapCut).
 

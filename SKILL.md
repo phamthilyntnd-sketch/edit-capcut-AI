@@ -474,6 +474,16 @@ slogan / kêu gọi); câu Whisper nghe sai nặng có thể ra "câu nối" →
    e. `cat_sach.py projects/<du-an> --chot` → ghi `keeps` + `cat_tieng` vào cau-hinh.json (sao lưu `cau-hinh.truoc-cat.json`).
    f. `cat_sach.py projects/<du-an> --kiem` → dựng tiếng bản đã cắt (đúng điểm cắt thật của dung.py), NGHE LẠI, tự bỏ chỗ
       còn lặp / tiếng đệm, báo khoảng lặng > 0,45s → `cat/kiem.md` (≈30s / video 1 phút).
+   **f2. SOÁT CẮT — BẮT BUỘC, không bỏ qua (30/11/2026, người dùng: "diễn viên nói sai, nói lại rồi mà vẫn để"):**
+      `PY -I -X utf8 SK/scripts/soat_cat.py projects/<du-an> --tu-sua` → nghe lại ĐÚNG bản đã cắt, tự cắt chỗ chắc chắn,
+      nghe lại tối đa 3 vòng → `cat/soat.md`. Bộ dò: nói lại cả đoạn (cụm ≥ 4 từ lặp trong 25s — kể cả khi Whisper gộp
+      câu), bắt đầu lại câu, nói lại câu (trùng ≥ 60%), nói sai rồi sửa ("à không", "nhầm", "lộn", "xin lỗi"), lặp
+      từ / cụm ngay sát, tiếng đệm, có tiếng mà không thành chữ (vấp bị Whisper giấu), từ kéo dài, chỗ Whisper không chắc,
+      câu ngoài kịch bản. Sau đó **AI ĐỌC TỪNG CÂU trong soat.md như người dựng** — câu nói sai, bỏ dở, lời thừa, chữ vô
+      nghĩa, lặp ý mà máy chưa cắt → `soat_cat.py projects/<du-an> --bo "a-b,…"` (giây NGUỒN in trong [ ]) → soát lại tới
+      khi đọc trơn tru như kịch bản. Chỉ dựng (`dung.py`) khi soát xong. Ghi số chỗ đã cắt vào `nhat-ky.md`.
+      Đã thử 30/11 trên bản CHƯA cắt của Kb4: bắt được câu ưu đãi nói dở rồi nói lại (39,7–43,1s) và slogan + địa chỉ
+      nói 2 lần (47,8–61,3s) — bộ cũ (--kiem) bỏ sót cả hai.
    g. `noi_dung.py projects/<du-an>` rồi (máy có Mike, mặc định) `mike_tu_dong.py chuan_bi projects/<du-an>` — chạy nền,
       làm tiếp các bước dưới trong lúc chờ; xem mục CHẾ ĐỘ MIKE.
    Đo 19/11 so với bản cắt tay đã duyệt: O-5 đúng 86% → **100%** (đủ 99%), T-5 98% → **99%** (đủ 100%), C-6 hội thoại giữ 100%.

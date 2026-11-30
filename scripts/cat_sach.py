@@ -472,6 +472,9 @@ def chot(P, dx=None, W=None, bo=None, cat_tieng=None, im=False):
         (P / "cau-hinh.truoc-cat.json").write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
     cfg["keeps"] = keeps
     cfg["cat_tieng"] = [[v["a"], v["b"]] for v in cat_tieng]
+    sc_ = P / "cat" / "soat-cat.json"            # chỗ soat_cat.py đã cắt thêm: giữ lại khi chốt lại
+    if sc_.exists():
+        cfg["cat_tieng"] += [[v["a"], v["b"]] for v in json.loads(sc_.read_text(encoding="utf-8"))]
     p.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
     if not im:
         print(f"Đã chốt vào cau-hinh.json: {len(keeps)} đoạn giữ, {len(cat_tieng)} chỗ cắt bằng tiếng")

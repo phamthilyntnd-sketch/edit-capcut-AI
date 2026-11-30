@@ -26,7 +26,7 @@ Không cần gọi skill khác. Mỗi lần dựng, đọc các dòng log sau đ
 | 7 | Cắt ghép đổi khung theo câu (rộng ở câu sản phẩm, gần ở câu mở đầu / giá) | "Cắt ghép theo nội dung" | `"cat_da_dang": false` | mục CHUYỂN CẢNH + CẮT GHÉP |
 | 8 | Chuyển cảnh theo câu + nhịp theo phong cách; chuyển cảnh ở chỗ đổi phần | "Chuyển cảnh …" | `"chuyen_cat": false`, `"chuyen_co_dinh": true` | như trên |
 | 9 | Tài nguyên CapCut: hiệu ứng cảnh theo câu, cảnh trám chuyển động, hiệu ứng người | "Tài nguyên CapCut theo nội dung" | `capcut_hieu_ung_canh` / `capcut_cam_tram` / `capcut_hieu_ung_nguoi` | mục ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT |
-| 10 | Mike: chỉ GỌI (điểm nhấn / mượn nhịp / trọn video), không chép | "Điểm nhấn Mike" | `"mike"` | mục CHẾ ĐỘ MIKE |
+| 10 | Mike TỰ GỌI (điểm nhấn) khi máy có Mike: `mike_tu_dong.py chuan_bi` → các bước Mike → `ghep`; không chép Mike | "MIKE điểm nhấn", "Điểm nhấn Mike" | `"mike": false` | mục CHẾ ĐỘ MIKE |
 
 Luật giữ nguyên qua mọi nâng cấp: không chỉnh màu video / lọc âm (V2); chữ không che mặt, người, sản phẩm; không chớp /
 rung / nhấp nháy / hiệu ứng trong 1s đầu; giá / ưu đãi / thông số chỉ từ brief; cập nhật TẠI CHỖ project đang góp ý.
@@ -142,7 +142,17 @@ cấm chia sẻ / đăng tải file Mike và cấm dùng mã / thiết kế Mike
 nào của Mike, không viết lại hiệu ứng Mike; chỉ GỌI Mike đã cài trên máy (`~/.claude/skills/edit-video-mike-2`, có
 `LICENSE-INFO.txt`) và ĐỌC kết quả Mike xuất ra. Máy chưa có Mike → bỏ qua mọi bước Mike, dựng CapCut như thường, báo 1 dòng.
 Bộ cài (bước 6b) hỏi file ZIP Mike của CHÍNH người dùng máy đó; mỗi người dùng cần bản quyền Mike riêng.
-Chọn chế độ trong cau-hinh `"mike"` (hoặc theo lời người dùng; mặc định TẮT — Mike nặng máy, ~1–1,5 GB / video):
+**MẶC ĐỊNH TỰ GỌI MIKE (30/11/2026, người dùng: "tự gọi Mike, không cần chỉnh gì")**: máy CÓ Mike thì mọi video tự
+làm chế độ **điểm nhấn**, Claude làm hết, KHÔNG hỏi người dùng:
+1. Sau `cat_sach --chot` + `noi_dung.py`: `PY -I -X utf8 SK/scripts/mike_tu_dong.py chuan_bi projects/<du-an>` → tự chọn
+   2–3 câu (mở đầu > thương hiệu > lợi ích, không câu chi tiết sản phẩm), ghi mike-edl.json, tạo dự án Mike nhỏ
+   `projects/<du-an>/mike-tu-dong` (template của Mike ĐÃ CÀI), chạy takes.py, đặt edl.json. Máy không có Mike → in
+   "MIKE: không có trên máy" và dựng CapCut như thường.
+2. Làm các bước script in ra theo SKILL.md của Mike: run.py aroll (nền) → lines.json chỉ các câu đó → storyboard → build.py
+   (luật điểm nhấn bên dưới) → run.py final (nền).
+3. `mike_tu_dong.py ghep projects/<du-an>` → ghi `mike_diem_nhan` (sao lưu cau-hinh) → dựng lại `dung.py`.
+Trong lúc Mike chạy nền (vài phút, nặng máy) vẫn dựng CapCut bản không Mike trước; ghép Mike vào khi xong.
+Tắt cho 1 video: `"mike": false`. Các chế độ khác chỉ khi người dùng nói:
 - **`"diem_nhan"` (khuyên dùng cho video chủ lực)**: dựng CapCut như thường, Mike chỉ làm 2–4 câu đắt giá (câu mở đầu với chữ
   sau đầu, 1–2 cảnh đồ hoạ, câu chốt). Quy trình:
   1. Sau `cat_sach --chot` + viết `nhan`: chọn câu (giây nguồn), `PY -I SK/scripts/dung.py projects/<du-an> --mike-edl
@@ -464,6 +474,8 @@ slogan / kêu gọi); câu Whisper nghe sai nặng có thể ra "câu nối" →
    e. `cat_sach.py projects/<du-an> --chot` → ghi `keeps` + `cat_tieng` vào cau-hinh.json (sao lưu `cau-hinh.truoc-cat.json`).
    f. `cat_sach.py projects/<du-an> --kiem` → dựng tiếng bản đã cắt (đúng điểm cắt thật của dung.py), NGHE LẠI, tự bỏ chỗ
       còn lặp / tiếng đệm, báo khoảng lặng > 0,45s → `cat/kiem.md` (≈30s / video 1 phút).
+   g. `noi_dung.py projects/<du-an>` rồi (máy có Mike, mặc định) `mike_tu_dong.py chuan_bi projects/<du-an>` — chạy nền,
+      làm tiếp các bước dưới trong lúc chờ; xem mục CHẾ ĐỘ MIKE.
    Đo 19/11 so với bản cắt tay đã duyệt: O-5 đúng 86% → **100%** (đủ 99%), T-5 98% → **99%** (đủ 100%), C-6 hội thoại giữ 100%.
    `dung.py`: khoảng chừa ở vết cắt tự theo nhịp người nói (0,14–0,24s), cắt cứng `cat_tieng`, mỗi đoạn thoại trên track
    chính CapCut được làm mờ tiếng vào 15 ms / ra 20 ms (không nghe "tách").

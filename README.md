@@ -60,4 +60,6 @@ Tóm tắt:
 **Bảo mật:** không đưa footage, brief, logo của khách lên repo này — để trên máy và trỏ đường dẫn trong hồ sơ / cấu hình dự án.
 
 Font kèm skill (thư mục `fonts/`, giấy phép SIL Open Font License — tự do dùng & phân phối kèm phần mềm): Be Vietnam Pro, Montserrat,
-Anton, Coiny, Sigmar One, Amatic SC, Dancing Script, Lobster, Playfair Display, Baloo 2, Paytone One, Chakra Petch.
+Anton, Coiny, Sigmar One, Amatic SC, Dancing Script, Lobster, Playfair Display, Baloo 2, Paytone One, Chakra Petch,
+Oswald, Barlow Condensed, Lexend, Nunito, Quicksand, Comfortaa, Pacifico, Patrick Hand, Lora, Cormorant Garamond, Prata,
+Bungee, Exo 2, Josefin Sans, Fraunces, Pangolin (tải từ Google Fonts 30/11/2026, bản quyền thuộc tác giả từng font).

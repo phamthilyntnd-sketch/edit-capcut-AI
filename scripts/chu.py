@@ -224,6 +224,24 @@ FONT_KHO = {"anton.ttf": ("'Anton'", 400), "coiny.ttf": ("'Coiny'", 400), "sigma
             "baloo2-extrabold.ttf": ("'Baloo 2'", 800), "paytone-one.ttf": ("'Paytone One'", 400),
             "chakra-petch.ttf": ("'Chakra Petch'", 400)}
 
+# 16 font OFL thêm 30/11/2026 (đã kiểm đủ dấu tiếng Việt)
+FONT_KHO["oswald-bold.ttf"] = ("'Oswald K'", 700)
+FONT_KHO["barlow-condensed-extrabold.ttf"] = ("'Barlow Condensed K'", 800)
+FONT_KHO["lexend-extrabold.ttf"] = ("'Lexend K'", 800)
+FONT_KHO["nunito-black.ttf"] = ("'Nunito K'", 900)
+FONT_KHO["quicksand-bold.ttf"] = ("'Quicksand K'", 700)
+FONT_KHO["comfortaa-bold.ttf"] = ("'Comfortaa K'", 700)
+FONT_KHO["pacifico.ttf"] = ("'Pacifico'", 400)
+FONT_KHO["patrick-hand.ttf"] = ("'Patrick Hand'", 400)
+FONT_KHO["lora-bold.ttf"] = ("'Lora K'", 700)
+FONT_KHO["cormorant-garamond-bold.ttf"] = ("'Cormorant Garamond K'", 700)
+FONT_KHO["prata.ttf"] = ("'Prata'", 400)
+FONT_KHO["bungee.ttf"] = ("'Bungee'", 400)
+FONT_KHO["exo2-extrabold.ttf"] = ("'Exo 2 K'", 800)
+FONT_KHO["josefin-sans-bold.ttf"] = ("'Josefin Sans K'", 700)
+FONT_KHO["fraunces-extrabold.ttf"] = ("'Fraunces K'", 800)
+FONT_KHO["pangolin.ttf"] = ("'Pangolin'", 400)
+
 
 def html_kho(n, mau=None):
     """Bản MP4 xem thử cho chữ theo KHO CHỮ TEAM (n["kho"] = mã): vẽ lại đúng font / màu / viền / bóng / nền của kiểu kho

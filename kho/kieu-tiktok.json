@@ -377,6 +377,277 @@
    "anim": "T01",
    "dung": "đồ handmade, quán vintage",
    "nhom": 0
+  },
+  "TT28": {
+   "ten": "Tiêu đề cao hẹp Oswald",
+   "font": "oswald-bold.ttf",
+   "size": 15,
+   "fill": "#FFFFFF",
+   "upper": true,
+   "shadow": true,
+   "stroke": [
+    "#111111",
+    0.03
+   ],
+   "anim": "H02",
+   "dung": "thể thao, streetwear, xe, tin nhanh"
+  },
+  "TT29": {
+   "ten": "Băng rôn hẹp",
+   "font": "barlow-condensed-extrabold.ttf",
+   "size": 13,
+   "fill": "#FFD600",
+   "upper": true,
+   "bg": [
+    "#111111",
+    0.88,
+    0.08
+   ],
+   "anim": "N01",
+   "dung": "tin nhanh, bán hàng, thông báo",
+   "giu_mau": true
+  },
+  "TT30": {
+   "ten": "Hiện đại tròn đậm",
+   "font": "lexend-extrabold.ttf",
+   "size": 11,
+   "fill": "BRAND",
+   "shadow": true,
+   "stroke": [
+    "#FFFFFF",
+    0.07
+   ],
+   "anim": "H03",
+   "dung": "công nghệ, giáo dục, app"
+  },
+  "TT31": {
+   "ten": "Viên thuốc mềm",
+   "font": "nunito-black.ttf",
+   "size": 10,
+   "fill": "#FFFFFF",
+   "bg": [
+    "BRAND",
+    1,
+    0.5
+   ],
+   "anim": "N01",
+   "dung": "mẹ và bé, TP chức năng, nhãn lợi ích"
+  },
+  "TT32": {
+   "ten": "Mềm nhẹ chữ thường",
+   "font": "quicksand-bold.ttf",
+   "size": 11,
+   "fill": "#FFFFFF",
+   "shadow": true,
+   "gian_chu": 0.04,
+   "anim": "T01",
+   "dung": "spa, lifestyle, vlog nhẹ nhàng"
+  },
+  "TT33": {
+   "ten": "Tròn dễ thương",
+   "font": "comfortaa-bold.ttf",
+   "size": 12,
+   "fill": "BRAND",
+   "shadow": true,
+   "stroke": [
+    "#FFFFFF",
+    0.08
+   ],
+   "anim": "H03",
+   "dung": "đồ uống, mẹ và bé, Gen Z"
+  },
+  "TT34": {
+   "ten": "Chữ ký Pacifico",
+   "font": "nunito-black.ttf",
+   "size": 11,
+   "fill": "#FFFFFF",
+   "shadow": true,
+   "dong1": {
+    "fill": "BRAND",
+    "font": "pacifico.ttf",
+    "size": 15
+   },
+   "stroke": [
+    "#FFFFFF",
+    0.05
+   ],
+   "anim": "H03",
+   "dung": "quán ăn, đồ ngọt, tên món"
+  },
+  "TT35": {
+   "ten": "Ghi chú viết tay",
+   "font": "patrick-hand.ttf",
+   "size": 13,
+   "fill": "#FFFFFF",
+   "bg": [
+    "#000000",
+    0.55,
+    0.15
+   ],
+   "anim": "T01",
+   "dung": "review, mẹo, ghi chú nhanh"
+  },
+  "TT36": {
+   "ten": "Serif đọc truyện",
+   "font": "lora-bold.ttf",
+   "size": 12,
+   "fill": "#FFFFFF",
+   "shadow": true,
+   "anim": "T01",
+   "dung": "kể chuyện, câu chuyện khách hàng, trải nghiệm"
+  },
+  "TT37": {
+   "ten": "Luxury giãn chữ",
+   "font": "cormorant-garamond-bold.ttf",
+   "size": 15,
+   "fill": "#F6F0E6",
+   "upper": true,
+   "shadow": true,
+   "gian_chu": 0.12,
+   "giu_mau": true,
+   "anim": "T01",
+   "dung": "trang sức, BĐS cao cấp, spa sang"
+  },
+  "TT38": {
+   "ten": "Tạp chí Prata",
+   "font": "prata.ttf",
+   "size": 14,
+   "fill": "#FFFFFF",
+   "shadow": true,
+   "dong1": {
+    "fill": "BRAND",
+    "font": "josefin-sans-bold.ttf",
+    "size": 11
+   },
+   "anim": "T01",
+   "dung": "thời trang, mỹ phẩm, nội thất"
+  },
+  "TT39": {
+   "ten": "Biển hiệu Bungee",
+   "font": "bungee.ttf",
+   "size": 12,
+   "fill": "BRAND",
+   "upper": true,
+   "shadow": true,
+   "stroke": [
+    "#111111",
+    0.06
+   ],
+   "anim": "H02",
+   "dung": "ẩm thực, xe, đồ chơi, street"
+  },
+  "TT40": {
+   "ten": "Tốc độ Exo",
+   "font": "exo2-extrabold.ttf",
+   "size": 13,
+   "fill": "BRAND",
+   "upper": true,
+   "shadow": true,
+   "stroke": [
+    "#111111",
+    0.05
+   ],
+   "anim": "H02",
+   "dung": "xe, công nghệ, thể thao"
+  },
+  "TT41": {
+   "ten": "Hình học tối giản",
+   "font": "josefin-sans-bold.ttf",
+   "size": 11,
+   "fill": "#FFFFFF",
+   "upper": true,
+   "shadow": true,
+   "gian_chu": 0.18,
+   "anim": "T01",
+   "dung": "thời trang, nội thất, kính mắt"
+  },
+  "TT42": {
+   "ten": "Serif béo vui",
+   "font": "fraunces-extrabold.ttf",
+   "size": 14,
+   "fill": "BRAND",
+   "shadow": true,
+   "stroke": [
+    "#FFFFFF",
+    0.07
+   ],
+   "anim": "H03",
+   "dung": "ẩm thực, quán, Gen Z"
+  },
+  "TT43": {
+   "ten": "Viết tay tròn",
+   "font": "pangolin.ttf",
+   "size": 13,
+   "fill": "#FFFFFF",
+   "shadow": true,
+   "stroke": [
+    "#111111",
+    0.06
+   ],
+   "anim": "H03",
+   "dung": "mẹ và bé, đồ chơi, vlog"
+  },
+  "TT44": {
+   "ten": "Giá cao hẹp",
+   "font": "oswald-bold.ttf",
+   "size": 20,
+   "fill": "BRAND",
+   "upper": true,
+   "shadow": true,
+   "stroke": [
+    "#111111",
+    0.04
+   ],
+   "dong1": {
+    "fill": "#FFFFFF",
+    "font": "barlow-condensed-extrabold.ttf",
+    "size": 9
+   },
+   "anim": "H02",
+   "dung": "giá, con số"
+  },
+  "TT45": {
+   "ten": "Tem giá tròn",
+   "font": "nunito-black.ttf",
+   "size": 17,
+   "fill": "#111111",
+   "bg": [
+    "#FFD600",
+    1,
+    0.5
+   ],
+   "giu_mau": true,
+   "anim": "H02",
+   "dung": "giá, ưu đãi, combo"
+  },
+  "TT46": {
+   "ten": "Thẻ hiện đại",
+   "font": "lexend-extrabold.ttf",
+   "size": 12,
+   "fill": "#FFFFFF",
+   "bg": [
+    "#111111",
+    0.85,
+    0.2
+   ],
+   "anim": "N01",
+   "dung": "công nghệ, tài chính, thông tin"
+  },
+  "TT47": {
+   "ten": "Serif + sans thanh lịch",
+   "font": "josefin-sans-bold.ttf",
+   "size": 9,
+   "fill": "BRAND",
+   "upper": true,
+   "shadow": true,
+   "gian_chu": 0.08,
+   "dong1": {
+    "fill": "#FFFFFF",
+    "font": "cormorant-garamond-bold.ttf",
+    "size": 17
+   },
+   "anim": "T01",
+   "dung": "mỹ phẩm sang, trang sức, thương hiệu"
   }
  }
 }

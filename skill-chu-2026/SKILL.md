@@ -81,6 +81,29 @@ Không dùng cùng cỡ / font / hiệu ứng cho mọi loại. Cấp chính to 
 | `paytone-one` | Đậm tròn, hợp neon | Neon / Y2K | Poppins Black |
 | `chakra-petch` | Chữ vuông kỹ thuật | Công nghệ, xe, AI | Roboto Mono, Orbitron |
 
+**16 font thêm 30/11/2026** (Google Fonts, OFL, đã kiểm đủ dấu) và 20 kiểu mới dùng chúng:
+
+| Kiểu | Font | Dùng cho |
+|---|---|---|
+| TT28 Tiêu đề cao hẹp · TT44 Giá cao hẹp | `oswald-bold` | thể thao, street, xe, giá |
+| TT29 Băng rôn hẹp (chữ vàng nền đen) | `barlow-condensed-extrabold` | tin nhanh, bán hàng |
+| TT30 Hiện đại tròn đậm · TT46 Thẻ hiện đại | `lexend-extrabold` | công nghệ, giáo dục, tài chính |
+| TT31 Viên thuốc mềm · TT45 Tem giá tròn | `nunito-black` | mẹ và bé, TPCN, giá / combo |
+| TT32 Mềm nhẹ chữ thường | `quicksand-bold` | spa, lifestyle, vlog |
+| TT33 Tròn dễ thương | `comfortaa-bold` | đồ uống, mẹ và bé, Gen Z |
+| TT34 Chữ ký Pacifico | `pacifico` + Nunito | quán, đồ ngọt, tên món |
+| TT35 Ghi chú viết tay | `patrick-hand` | review, mẹo |
+| TT36 Serif đọc truyện | `lora-bold` | kể chuyện, trải nghiệm |
+| TT37 Luxury giãn chữ · TT47 Serif + sans | `cormorant-garamond-bold` (+ Josefin) | trang sức, BĐS, mỹ phẩm sang |
+| TT38 Tạp chí Prata | `prata` (+ Josefin) | thời trang, nội thất |
+| TT39 Biển hiệu Bungee | `bungee` | ẩm thực, xe, đồ chơi |
+| TT40 Tốc độ Exo | `exo2-extrabold` | xe, công nghệ, thể thao |
+| TT41 Hình học tối giản | `josefin-sans-bold` | thời trang, kính mắt, nội thất |
+| TT42 Serif béo vui | `fraunces-extrabold` | ẩm thực, Gen Z |
+| TT43 Viết tay tròn | `pangolin` | mẹ và bé, đồ chơi, vlog |
+
+48 phong cách ngành (mục 6b) đã xếp lại để 3 phong cách của cùng 1 ngành dùng font chính KHÁC NHAU (không chỉ khác màu).
+
 Không dùng: Bebas Neue, Permanent Marker, Orbitron, Poppins, Lato (bản Google Fonts) vì thiếu hoặc không chắc đủ
 dấu tiếng Việt. Muốn thêm font mới: chỉ font OFL, chép vào `SK/fonts/`, chạy lệnh kiểm ở mục 12 trước khi dùng.
 

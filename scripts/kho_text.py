@@ -219,6 +219,16 @@ def ap_kho(draft_dir, muc, P, mau=None):
                     for key in ("background_color", "border_color"):
                         if isinstance(nm.get(key), str) and nm[key].startswith("#") and _nhan(_rgb(nm[key])):
                             nm[key] = mau_th.lower()
+                # CHỮ TẦNG (02/12): từ khoá nổi + phân tầng + bóng khối, vẫn 1 chữ CapCut (nhiều khoảng kiểu)
+                import chu_tang as ct
+                if ct.BAT and hit.get("chu"):
+                    acc = _rgb(mau_th) if (mau_th and not row.get("giu_mau")) else next(
+                        (col for s_ in c["styles"] for col in [s_.get("fill", {}).get("content", {}).get("solid", {}).get("color")] +
+                         [x.get("content", {}).get("solid", {}).get("color") for x in s_.get("strokes", [])] if col and _nhan(col)),
+                        _rgb(BRAND_GIA))
+                    kq = ct.dung(text, hit["chu"], c["styles"], row, acc, _rgb(mau_th) if mau_th else None)
+                    if kq:
+                        c["styles"] = kq[0]
                 c["text"] = text
                 nm["content"] = json.dumps(c, ensure_ascii=False)
                 if nm.get("font_path") and not os.path.exists(nm["font_path"]) and not co_ma_font:

@@ -342,6 +342,18 @@ Chép `_mau.json` → `<ma>.json`, điền: `mau_chinh` / `mau_dam` / `mau_vien`
 11. **Nguyên tắc TikTok:** chữ trong vùng an toàn (y 220–1520, không sát mép phải); hook 3s đầu; nhãn "Hợp tác quảng cáo"; không từ cấm/claim y tế; số liệu chỉ từ `facts`; 9:16 1080×1920; -14 LUFS.
 12. **Sửa TẠI CHỖ project đang góp ý, không tạo v2/v3:** `--capcut` mặc định cập nhật project ghi trong `du-an.json` (`cap_nhat.py`: dựng vào `<tên>__moi`, chuyển bản cũ — không xoá — sang `projects/<du-an>/_draft-cu/`, giữ draft_id, sửa danh sách CapCut). Chỉ giữ 1 bản sao lưu gần nhất. `--moi` = tạo project mới (lần đầu). CapCut phải ĐÓNG HẲN (kể cả khay) — nhờ người dùng, không tự tắt. Ổ đĩa phải còn ≥ 2 GB; thiếu thì báo, không tự xoá project khác.
 
+## CHỮ TẦNG — chữ nhấn có thiết kế, không còn "cơ bản" (02/12/2026, mặc định bật)
+Người dùng: "text edit cho video vẫn cơ bản lắm". Mỗi chữ nhấn kiểu kho (TTxx / kho team) giờ là 1 thiết kế nhiều tầng, VẪN là
+1 chữ CapCut thật sửa được (nhiều khoảng kiểu trong cùng chữ) — `scripts/chu_tang.py`, dùng chung cho CapCut (`kho_text.ap_kho`) và
+bản MP4 xem thử (`chu.html_kho`):
+- **Từ khoá nổi**: cụm đắt nhất (số, giá, %, "siêu / cực …", tặng / giảm / miễn phí / hời / chính hãng…) đổi màu nhấn + to hơn.
+  AI viết `nhan` nên ĐÁNH DẤU từ khoá bằng sao: `"chu": ["Đổi sang", "GỌNG *SIÊU NHẸ*"]` (tối đa 2 cụm / chữ). Không đánh dấu thì tự tìm.
+- **Phân tầng**: chữ 2 dòng -> dòng có từ khoá TO (x1,1), dòng kia nhỏ (x0,72) làm nhãn dẫn. Viết chữ nhấn thành 2 dòng: 1 dòng
+  ngắn dẫn + 1 dòng ý chính.
+- **Chiều sâu**: chữ không hộp -> bóng khối sắc + viền tối mảnh; từ khoá màu tối -> viền trắng. Chữ có hộp: từ khoá màu nhấn /
+  vàng / đen tuỳ tương phản với hộp. Từ khoá không bao giờ trùng màu viền.
+- Tắt: `"chu_tang": false`. Ảnh so sánh: `demo-chu-2026/CHU-TANG-TRUOC-SAU.jpg`, 45 kiểu: `demo-chu-2026/chu-tang/KHO-TEXT-*.jpg`.
+
 ## QUY CHUẨN THIẾT KẾ CHỮ 2026 (30/11/2026)
 Trước khi viết `nhan` của mỗi video: ĐỌC `SK/skill-chu-2026/SKILL.md` (cũng là skill riêng `/video-text-design-2026`,
 bộ cài tự liên kết). Tóm tắt luật: tối đa 2 font + 3 màu chữ / video; chỉ font trong `SK/fonts/` (đã kiểm đủ dấu tiếng

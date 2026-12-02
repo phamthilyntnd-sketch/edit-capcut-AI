@@ -263,19 +263,20 @@ def html_kho(n, mau=None):
     mau_goc = c.get("text", "") or text
     sc = row["seg"]["clip"]["scale"]["x"] * min(1.0, max(0.72, kt._rong(mau_goc) / max(kt._rong(text), 1)))
 
-    def rgba(col, a=1.0):
-        if mau and kt._nhan(col):
+    def rgba(col, a=1.0, doi=True):
+        if doi and mau and kt._nhan(col):
             col = kt._rgb(mau)
         r, g, b = [round(x * 255) for x in col[:3]]
         return f"rgba({r},{g},{b},{a})"
 
-    def css(s):
+    def css(s, doi=True):
+        rgba_ = lambda col, a=1.0: rgba(col, a, doi)
         f = kt.font_thay(_os.path.basename(s.get("font", {}).get("path", "") or "x-Bold"))
         fam, w = (FONT_KHO[f] if f in FONT_KHO else ("'Montserrat K'", 700) if f.startswith("montserrat") else
                   ("'Be Vietnam Pro K'", 900) if "900" in f else ("'Be Vietnam Pro'", int(f.split("-")[-1][:3])))
         px = s.get("size", 15) * sc * PX_PER_SIZE
         sol = s.get("fill", {}).get("content", {}).get("solid")
-        out = f"font-family:{fam};font-weight:{w};font-size:{px:.0f}px;color:{rgba(sol['color'], s['fill'].get('alpha', 1)) if sol else '#fff'};"
+        out = f"font-family:{fam};font-weight:{w};font-size:{px:.0f}px;color:{rgba_(sol['color'], s['fill'].get('alpha', 1)) if sol else '#fff'};"
         if s.get("italic") or "italic" in (s.get("font", {}).get("path", "").lower()):
             out += "font-style:italic;"
         sh = []
@@ -285,12 +286,12 @@ def html_kho(n, mau=None):
                 r = max(1, round(st["width"] * px * 1.1))
                 for rr in sorted({r, max(1, round(r * .6))}):
                     k_ = max(12, int(2 * _m.pi * rr / 2))
-                    sh += [f"{rr*_m.cos(2*_m.pi*i/k_):.1f}px {rr*_m.sin(2*_m.pi*i/k_):.1f}px 0 {rgba(so['color'])}" for i in range(k_)]
+                    sh += [f"{rr*_m.cos(2*_m.pi*i/k_):.1f}px {rr*_m.sin(2*_m.pi*i/k_):.1f}px 0 {rgba_(so['color'])}" for i in range(k_)]
         for sd in s.get("shadows", []):
             so = sd.get("content", {}).get("solid")
             if so:
                 d, a = sd.get("distance", 5) * .8, _m.radians(sd.get("angle", -45))
-                sh.append(f"{d*_m.cos(a):.1f}px {-d*_m.sin(a):.1f}px {sd.get('feather', sd.get('diffuse', .3))*14:.0f}px {rgba(so['color'], sd.get('alpha', .6))}")
+                sh.append(f"{d*_m.cos(a):.1f}px {-d*_m.sin(a):.1f}px {sd.get('feather', sd.get('diffuse', .3))*14:.0f}px {rgba_(so['color'], sd.get('alpha', .6))}")
         return out + ("text-shadow:" + ",".join(sh) + ";" if sh else "")
 
     # chữ 2 màu: dòng 1 kiểu đầu, các dòng sau kiểu cuối (như ap_kho)
@@ -299,8 +300,37 @@ def html_kho(n, mau=None):
     st = [css(old[0])] + [css(old[-1] if len(old) > 1 else old[0])] * (len(ls) - 1)
     if mat.get("letter_spacing"):
         st = [x + f"letter-spacing:{mat['letter_spacing']:.2f}em;" for x in st]
-    body = "".join(f'<span class="l" style="display:block;line-height:1.15"><span class="fg" style="{st[i]}">{l}</span></span>'
-                   for i, l in enumerate(ls))
+    import chu_tang as ct
+    kq = None
+    if ct.BAT and n.get("chu"):             # CHỮ TẦNG: cùng cách kho_text.ap_kho dựng chữ CapCut
+        if row.get("dong1_rieng") and len(ls) > 1:
+            base_st = [old[0], old[-1]]
+        elif row.get("dong1_rieng"):
+            base_st = old[-1:]
+        else:
+            base_st = [old[0], old[-1]] if (len(old) > 1 and len(ls) > 1) else old[:1]
+        base_st = _j.loads(_j.dumps(base_st))
+        acc = kt._rgb(mau) if mau else next((s_["fill"]["content"]["solid"]["color"] for s_ in base_st
+                                             if s_.get("fill", {}).get("content", {}).get("solid") and
+                                             kt._nhan(s_["fill"]["content"]["solid"]["color"])), kt._hex_rgb("BRAND"))
+        if mau:                            # đổi màu nhấn của kiểu sang màu video trước (như ap_kho)
+            for s_ in base_st:
+                for sol in ([s_.get("fill", {}).get("content", {}).get("solid", {})] +
+                            [x.get("content", {}).get("solid", {}) for x in s_.get("strokes", []) + s_.get("shadows", [])]):
+                    if sol.get("color") and kt._nhan(sol["color"]):
+                        sol["color"] = kt._rgb(mau)
+        kq = ct.dung(chr(10).join(ls), n["chu"], base_st, row, acc, kt._rgb(mau) if mau else None)
+    if kq:
+        ls_ = {}
+        for i, t, s_ in kq[1]:
+            ls_.setdefault(i, []).append(f'<span class="fg" style="{css(s_, False)}' +
+                                         (f"letter-spacing:{mat['letter_spacing']:.2f}em;" if mat.get("letter_spacing") else "") +
+                                         f'">{t}</span>')
+        body = "".join(f'<span class="l" style="display:block;line-height:1.12">{"".join(ls_.get(i, []))}</span>'
+                       for i in range(len(ls)))
+    else:
+        body = "".join(f'<span class="l" style="display:block;line-height:1.15"><span class="fg" style="{st[i]}">{l}</span></span>'
+                       for i, l in enumerate(ls))
     box = ""
     if mat.get("background_style") and mat.get("background_alpha", 0) > 0 and str(mat.get("background_color", "")).startswith("#"):
         bc = kt._rgb(mat["background_color"])

@@ -104,8 +104,8 @@ skill cũng tự nhận bản sửa mới nhất trên GitHub. (Bộ cài cũng 
   1s đầu, không 2 cảnh mặt nạ liền nhau; cảnh có mặt nạ tự thêm hoạt ảnh vào (lộ dần).
   **Thêm 03/12/2026 (đủ 9 loại mặt nạ của capcut-cli):** sao (ngôi sao) · dai_phim (dải ngang điện ảnh) · cheo (chia chéo 12°) ·
   the_doc (thẻ dọc bên phải) · doc_doi (chia đôi dọc, cảnh trám nửa phải) · net_co (vệt cọ — CHỈ khi ép tay, chưa kiểm hiển thị
-  trong CapCut). Theo phong cách: sang_trong +dai_phim, the_doc · nang_dong +the_doc, cheo, doc_doi · de_thuong +sao · cong_nghe
-  +cheo, doc_doi · co_dien +dai_phim. Đã ghi thử cả 6 lên bản sao draft Kb4 (capcut mask OK); chưa xem trong CapCut. Tắt: `"mat_na": false`; chọn kiểu:
+  trong CapCut). Các kiểu mới này CHỈ dùng khi người dùng yêu cầu (`"mat_na_kieu"` / `broll[i].mat_na`); tự động chỉ dùng kiểu quen (bo_goc, tron,
+  chia_doi, tim) — 03/12 người dùng chê tự gắn kiểu lạ. Đa dạng "cao" không tăng số mặt nạ nữa. Tắt: `"mat_na": false`; chọn kiểu:
   `"mat_na_kieu": ["tron"]`; 1 cảnh: `broll[i]["mat_na"]: "tron" | false`. Yêu cầu "chia đôi màn hình", "khung tròn", "không
   mặt nạ" tự đổi. CHƯA làm mặt nạ có keyframe: cấu trúc chưa ai bắt được từ draft thật (capcut-cli #44) — ghi sai thì CapCut im
   lặng bỏ qua.
@@ -402,11 +402,12 @@ cta · moi · hoi · dung · tim · lap_lanh · wow · vui · qua; bỏ lễ h�
 (69 chuyển cảnh thư viện chia 5 phong cách). capcut-cli `add-sticker` ghi thiếu ~40 trường -> KHÔNG dùng; module chép KHUÔN material
 + segment thật, chỉ đổi mã / tên / đường dẫn, ghi vào MỌI bản nội dung (draft_content.json + template-2.tmp — ghi 1 bản thì bước
 sau chép đè mất).
-- Nhãn dán theo câu (`ke_hoach_nhan_dan`): giá / ưu đãi -> SALE, tiền · kêu gọi -> mũi tên, bấm, theo dõi · câu hỏi -> suy nghĩ ·
-  cảm nhận -> tim, lấp lánh · lợi ích / chi tiết -> lấp lánh, like. Tối đa: bán hàng 4, vui 5, review 3, chuyên gia 2, sang 1 (sang
-  chỉ lấp lánh / mới / đúng). Cách nhau ≥ 4s, không trong 1s đầu / lúc thumbnail, KHÔNG lúc cảnh trám (cận SP) đang phủ, đặt 2 bên
-  vai (x ±0,58), cỡ 0,32 (`"nhan_dan_co"`), 2,2s. Track "Nhan dan". Tắt: `"nhan_dan": false`; số lượng: `"nhan_dan_toi_da"`.
-- Chuyển cảnh thư viện (`doi_chuyen_canh`): xen kẽ 1/2 chuyển cảnh đã chọn đổi sang chuyển cảnh thư viện CÙNG phong cách
+- Nhãn dán theo câu (`ke_hoach_nhan_dan`) — **ÍT, chỉ câu mạnh** (03/12 người dùng: "chưa phù hợp, hơi nhiều"): giá / ưu đãi ->
+  SALE, tiền · kêu gọi -> mũi tên, bấm · câu hỏi -> suy nghĩ. KHÔNG dán câu kể, chi tiết, lợi ích, cảm nhận, mở đầu. Tối đa: bán hàng 2,
+  vui 3, review 1, chuyên gia 0, sang 0. Bỏ nhãn chữ Nhật/Hàn, kawaii, subscribe/follow/youtube (lọc cả lúc dùng). Cách nhau ≥ 8s,
+  không trong 1s đầu / lúc thumbnail, KHÔNG lúc cảnh trám (cận SP) đang phủ, đặt 2 bên vai (x ±0,58), cỡ 0,32 (`"nhan_dan_co"`), 2,2s.
+  Track "Nhan dan". Tắt: `"nhan_dan": false`; số lượng: `"nhan_dan_toi_da"`.
+- Chuyển cảnh thư viện (`doi_chuyen_canh`): TỐI ĐA 1 / video (`"chuyen_canh_thu_vien_toi_da"`) — chuyển cảnh đầu tiên đổi sang chuyển cảnh thư viện CÙNG phong cách
   (sang_trong: Light Pass, Soft Focus, Gold Frame Wipe… · nang_dong: Slam Merge, Panel Scale, Line Swipe… · cong_nghe: Rgb Shift,
   Pixel Flick… · de_thuong: Bubble Diffusion, Flower Portal… · co_dien: Torn Paper Up, Polaroid Fold…). Tắt:
   `"chuyen_canh_thu_vien": false`. Lint báo INFO "unknown-effect-slug" cho các mã này là BÌNH THƯỜNG (mã thư viện).

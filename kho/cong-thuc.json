@@ -9,7 +9,7 @@
   "_huong_dan": "ĐA DẠNG HIỆU ỨNG (20/11/2026): 'da_dang' = thap | thuong | cao. Ngành đặt mức nền; yêu cầu 'nhiều hiệu ứng', 'sôi động', 'đa dạng' -> cao; 'tối giản' -> thap. Cao = xoay vòng cả kho tiếng / chuyển cảnh của phong cách, thêm 1 mặt nạ.",
   "thap":   {"chuyen_toi_da": "+0", "mat_na_toi_da": 0},
   "thuong": {},
-  "cao":    {"chuyen_toi_da": "+1", "mat_na_toi_da": "+1"}
+  "cao":    {"chuyen_toi_da": "+1", "mat_na_toi_da": "+0"}
  },
  "tieng": {
   "_huong_dan": "Tiếng nhấn theo VAI x PHONG CÁCH. 'thu_vien' = tiếng THƯ VIỆN CAPCUT (kho/tieng-capcut.json, quét bằng kho_tieng.py thu) được ưu tiên; thiếu thì dùng 'tu_tao' (file trong sfx/, tao_sfx.py). Mỗi vai xoay vòng trong danh sách, không lặp liền nhau. '_' = mọi phong cách. '_ho' = biến thể cùng họ của tiếng đi theo kiểu chữ hiện.",
@@ -55,7 +55,7 @@
    "doc_doi": {"ten": "Chia đôi dọc (cảnh trám nửa phải)", "slug": "rectangle", "size": 1.0, "rect_width": 0.5, "round_corner": 0, "feather": 0, "center_x": 0.5, "center_y": 0, "vao": "slide-left"},
    "net_co": {"ten": "Vệt cọ (trẻ trung, làm đẹp)", "slug": "brush", "size": 0.6, "feather": 0, "center_y": 0.08, "vao": "fade-in"}
   },
-  "theo_phong_cach": {"sang_trong": ["bo_goc", "tron", "dai_phim", "the_doc"], "nang_dong": ["bo_goc", "chia_doi", "tron", "the_doc", "cheo", "doc_doi"], "de_thuong": ["tron", "bo_goc", "tim", "sao"], "cong_nghe": ["bo_goc", "chia_doi", "cheo", "doc_doi"], "co_dien": ["bo_goc", "dai_phim"]}
+  "theo_phong_cach": {"sang_trong": ["bo_goc", "tron"], "nang_dong": ["bo_goc", "chia_doi", "tron"], "de_thuong": ["tron", "bo_goc", "tim"], "cong_nghe": ["bo_goc", "chia_doi"], "co_dien": ["bo_goc"]}, "_kieu_moi": "sao, dai_phim, cheo, the_doc, doc_doi, net_co: CHỈ khi người dùng yêu cầu (mat_na_kieu hoặc broll[i].mat_na) — 03/12 người dùng chê tự gắn nhiều kiểu lạ"
  },
  "vai_kho_mac_dinh": {"hook": "H03", "y": "T07", "tu_khoa": "K02", "danh_sach": "T04", "mo_ta": "M07", "ten_sp": "N11", "gia": "K01", "cta": "N12", "uu_dai": "N02"},
  "nganh": {

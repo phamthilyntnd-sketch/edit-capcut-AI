@@ -40,14 +40,12 @@ NHOM_ND = [
 # không dùng cho video bán hàng tiếng Việt quanh năm
 CAM_ND = r"halloween|trick or treat|pumpkin|christmas|xmas|santa|easter|ramadan|diwali|thanksgiving|new.?year|lunar|firework|" \
          r"skull|blood|ghost|zombie|\bgun|weapon|beer|wine|cigar|smok|sexy|bikini|carnival|brazil|japan|activism|censor|" \
-         r"birthday|graduat|wedding|funeral|\bsad\b|\bcry|angry|middle finger|troll|spider|grunge|[\u3040-\u30ff\u4e00-\u9fff]"
+         r"subscribe|\bfollow|youtube|\bjp\b|korea|\bkr\b|anime|kawaii|birthday|graduat|wedding|funeral|\bsad\b|\bcry|angry|middle finger|troll|spider|grunge|[\u3040-\u30ff\u4e00-\u9fff]"
 # loại câu (noi_dung.py) -> nhóm nhãn dán (ưu tiên trước)
-CAU_ND = {"gia": ["gia", "wow"], "uu_dai": ["gia", "qua", "wow"], "cta": ["cta"], "cau_hoi": ["hoi"],
-          "cam_nhan": ["tim", "lap_lanh", "wow"], "loi_ich": ["dung", "lap_lanh"], "chi_tiet": ["lap_lanh", "dung"],
-          "so_sanh": ["dung"], "danh_sach": ["dung"], "thuong_hieu": ["moi", "lap_lanh"], "mo_dau": ["wow", "moi"],
-          "ten_sp": ["moi", "lap_lanh"]}
+CAU_ND = {"gia": ["gia", "wow"], "uu_dai": ["gia", "qua"], "cta": ["cta"], "cau_hoi": ["hoi"]}
+# (03/12 người dùng: "chưa phù hợp, hơi nhiều" -> chỉ dán ở câu mạnh: giá, ưu đãi, kêu gọi, câu hỏi; không dán câu kể/chi tiết)
 # nhóm phong cách video -> số nhãn dán tối đa + nhóm được dùng
-SO_ND = {"ban": 4, "vui": 5, "review": 3, "chuyen": 2, "sang": 1}
+SO_ND = {"ban": 2, "vui": 3, "review": 1, "chuyen": 0, "sang": 0}
 NHOM_OK = {"sang": {"lap_lanh", "moi", "dung"}, "chuyen": {"dung", "hoi", "cta", "moi"}}
 
 # ---- chuyển cảnh thư viện -> phong cách (theo tên)
@@ -203,10 +201,12 @@ def ke_hoach_nhan_dan(cfg, nhom, nd, m, broll, total, hat, pro=True, thumb_end=0
     """nd: câu đã nhận loại [{loai, a, ...}]; m(a, 'start') -> giây trên video. -> [{id, at, dur, x, y, scale, ly_do, ten}]"""
     if cfg.get("nhan_dan") is False or not nhom or not nd:
         return []
-    kho = _kho(KHO_ND).get("ds", [])
+    kho = [e for e in _kho(KHO_ND).get("ds", []) if not re.search(CAM_ND, e.get("ten", "").lower())]   # lọc lại lúc dùng (kho cũ)
     if not kho:
         return []
-    toi_da = int(cfg.get("nhan_dan_toi_da", SO_ND.get(nhom, 3)))
+    toi_da = int(cfg.get("nhan_dan_toi_da", SO_ND.get(nhom, 1)))
+    if toi_da <= 0:
+        return []
     ok = NHOM_OK.get(nhom)
     out, da, dung = [], [], set()
     vt = [(0.58, 0.30), (-0.58, 0.30), (0.58, -0.25), (-0.58, -0.25)]       # 2 bên vai / ngang ngực, không giữa khung (mặt, SP)
@@ -218,7 +218,7 @@ def ke_hoach_nhan_dan(cfg, nhom, nd, m, broll, total, hat, pro=True, thumb_end=0
             t = float(m(c["a"], "start"))
         except Exception:
             continue
-        if t < max(1.0, thumb_end) or t > total - 1.5 or any(abs(t - u) < 4.0 for u in da):
+        if t < max(1.0, thumb_end) or t > total - 1.5 or any(abs(t - u) < 8.0 for u in da):
             continue
         if any(b["start"] - 0.1 <= t <= b["start"] + b["duration"] for b in broll):
             continue                                  # cảnh trám (cận sản phẩm) đang phủ: không dán
@@ -285,7 +285,7 @@ def gan_nhan_dan(draft_path, items, track_name="Nhan dan"):
 
 # ======================= CHUYỂN CẢNH THƯ VIỆN =======================
 def doi_chuyen_canh(cfg, trans_ops, phong_cach, hat, pro=True):
-    """Thay một phần chuyển cảnh CLI (op 'transition') bằng chuyển cảnh thư viện CÙNG phong cách (xen kẽ: 1 thay / 2).
+    """Thay một phần chuyển cảnh CLI (op 'transition') bằng chuyển cảnh thư viện CÙNG phong cách (tối đa 1 / video, "chuyen_canh_thu_vien_toi_da").
     -> (trans_ops còn lại cho CLI, [op thư viện {target, id, ten, duration}])"""
     if cfg.get("chuyen_canh_thu_vien") is False:
         return trans_ops, []
@@ -294,9 +294,9 @@ def doi_chuyen_canh(cfg, trans_ops, phong_cach, hat, pro=True):
     if not ds or not kho.get("mau_material"):
         return trans_ops, []
     giu, tv = [], []
-    lech = int(hashlib.md5(hat.encode()).hexdigest(), 16) % 2
-    for k, op in enumerate(trans_ops):
-        if op.get("op") == "transition" and (k + lech) % 2 == 0:
+    toi_da = int(cfg.get("chuyen_canh_thu_vien_toi_da", 1))      # 03/12: tối đa 1 chuyển cảnh thư viện / video
+    for op in trans_ops:
+        if op.get("op") == "transition" and len(tv) < toi_da:
             e = ds[len(tv) % len(ds)]
             tv.append({"target": op["target"], "id": e["id"], "ten": e["ten"], "duration": op.get("duration", 0.4)})
         else:

@@ -395,6 +395,26 @@ chính tả / sai thông tin / mất dấu / che nội dung thì KHÔNG giao dù
 Đã thử 30/11 Kb4: phong cách Tối giản thanh lịch → hook `blur`, tên SP `mini-zoom` / `zoom-in`, ý `fade-in`, ưu đãi
 `showing-up`, từ khoá `concentrate`; CapCut gắn 6/6 chữ.
 
+## KHO THƯ VIỆN CAPCUT: NHÃN DÁN + CHUYỂN CẢNH (03/12/2026, mặc định bật)
+`scripts/tai_nguyen_capcut.py` — nguồn THẬT: project người dùng thả sẵn tài nguyên trong CapCut ("-KHO TAI NGUYEN") + bộ nhớ đệm
+danh mục của CapCut (`Cache/ressdk_db/*/rp.db`, các mục người dùng đã cuộn qua). Kho: `kho/nhan-dan.json` (357 nhãn dán, nhóm gia ·
+cta · moi · hoi · dung · tim · lap_lanh · wow · vui · qua; bỏ lễ hội / bạo lực / chữ Nhật-Trung) và `kho/chuyen-canh-capcut.json`
+(69 chuyển cảnh thư viện chia 5 phong cách). capcut-cli `add-sticker` ghi thiếu ~40 trường -> KHÔNG dùng; module chép KHUÔN material
++ segment thật, chỉ đổi mã / tên / đường dẫn, ghi vào MỌI bản nội dung (draft_content.json + template-2.tmp — ghi 1 bản thì bước
+sau chép đè mất).
+- Nhãn dán theo câu (`ke_hoach_nhan_dan`): giá / ưu đãi -> SALE, tiền · kêu gọi -> mũi tên, bấm, theo dõi · câu hỏi -> suy nghĩ ·
+  cảm nhận -> tim, lấp lánh · lợi ích / chi tiết -> lấp lánh, like. Tối đa: bán hàng 4, vui 5, review 3, chuyên gia 2, sang 1 (sang
+  chỉ lấp lánh / mới / đúng). Cách nhau ≥ 4s, không trong 1s đầu / lúc thumbnail, KHÔNG lúc cảnh trám (cận SP) đang phủ, đặt 2 bên
+  vai (x ±0,58), cỡ 0,32 (`"nhan_dan_co"`), 2,2s. Track "Nhan dan". Tắt: `"nhan_dan": false`; số lượng: `"nhan_dan_toi_da"`.
+- Chuyển cảnh thư viện (`doi_chuyen_canh`): xen kẽ 1/2 chuyển cảnh đã chọn đổi sang chuyển cảnh thư viện CÙNG phong cách
+  (sang_trong: Light Pass, Soft Focus, Gold Frame Wipe… · nang_dong: Slam Merge, Panel Scale, Line Swipe… · cong_nghe: Rgb Shift,
+  Pixel Flick… · de_thuong: Bubble Diffusion, Flower Portal… · co_dien: Torn Paper Up, Polaroid Fold…). Tắt:
+  `"chuyen_canh_thu_vien": false`. Lint báo INFO "unknown-effect-slug" cho các mã này là BÌNH THƯỜNG (mã thư viện).
+- Thêm tài nguyên: người dùng mở CapCut, thả thêm nhãn dán / chuyển cảnh vào project "-KHO TAI NGUYEN" (hoặc cuộn qua các danh
+  mục), lưu, ĐÓNG CapCut -> `PY -X utf8 SK/scripts/tai_nguyen_capcut.py thu` rồi commit 2 file kho. Xem: `… xem`.
+- Đã dựng thử 03/12 Kb4 (project mới "EYEMEDI KB4 (MIKE V2) v7"): 1 nhãn dán (nhóm sang) + 1 chuyển cảnh Line Swipe có trong cả 2
+  bản nội dung, lint 0 lỗi. CHƯA kiểm: mở trong CapCut xem hiển thị; máy khác CapCut tự tải theo mã (giả định như tiếng thư viện).
+
 ## ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT (30/11/2026)
 Người dùng: "chưa thấy khác biệt, dùng nguồn tài nguyên của CapCut để đẩy đa dạng". Trước đó skill khoá 9 hiệu ứng cảnh
 "mượt", tối đa 2, cảnh trám không chuyển động. `scripts/da_dang_capcut.py` lập kế hoạch từ kho CapCut thật

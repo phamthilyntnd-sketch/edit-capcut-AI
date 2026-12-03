@@ -1970,11 +1970,21 @@ def main():
             while os.path.exists(os.path.join(drafts, name)):
                 v += 1
                 name = f"{cfg['draft']} v{v}"
+        # KHO THƯ VIỆN CAPCUT (03/12, tai_nguyen_capcut.py): một nửa chuyển cảnh dùng chuyển cảnh thư viện cùng phong cách,
+        # nhãn dán theo nội dung câu — ghi bằng khuôn thật sau khi tạo draft
+        import tai_nguyen_capcut as tnc
+        trans_ops, tv_chuyen = (trans_ops, []) if basic else tnc.doi_chuyen_canh(cfg, trans_ops, pc, P.name, pro=pro)
+        ref_moc = {x["ref"]: ("Hinh chinh", x["start"]) for x in main}
+        ref_moc.update({x["ref"]: ("Canh tram", x["start"]) for x in phu})
         ops = list(text_style_ops) + trans_ops
         # ĐA DẠNG BẰNG TÀI NGUYÊN CAPCUT (30/11, da_dang_capcut.py): hiệu ứng cảnh theo câu, cảnh trám chuyển động suốt
         # cảnh, chữ quan trọng có hiệu ứng lặp, hiệu ứng người — theo nhóm phong cách chữ
         import da_dang_capcut as ddc
         kh_dd = ddc.ke_hoach(cfg, None if basic else nhom_video(cfg), nd_P, m, nhans, broll, total, hat=P.name)
+        kh_nd = tnc.ke_hoach_nhan_dan(cfg, None if basic else nhom_video(cfg), nd_P, m, broll, total, P.name, pro=pro,
+                                      thumb_end=float(cfg.get("thumb_dur", 0) or 0))
+        print("Thư viện CapCut: nhãn dán " + (", ".join(f"{e['ten'][:24]}@{e['at']:.1f}s({e['ly_do']})" for e in kh_nd) or "-")
+              + " | chuyển cảnh thư viện " + (", ".join(f"{e['ten']}" for e in tv_chuyen) or "-"))
         if kh_dd["hieu_ung"] and "hieu_ung_capcut" not in cfg:
             cfg["hieu_ung_capcut"] = [{"slug": e["slug"], "at": e["at"], "dur": e["dur"]} for e in kh_dd["hieu_ung"]]
             cfg["hieu_ung_toi_da"] = max(int(cfg.get("hieu_ung_toi_da", 2)), len(kh_dd["hieu_ung"]))
@@ -2072,6 +2082,9 @@ def main():
                 import kho_text
                 mau_ = GREEN if cfg.get("kho_doi_mau") else None
                 print(f"Kho chữ team: {kho_text.ap_kho(res['draft_path'], kho_muc, P, mau=mau_)}/{len(kho_muc)} chữ theo kiểu kho")
+            if kh_nd or tv_chuyen:
+                print(f"Thư viện CapCut đã gắn: {tnc.gan_nhan_dan(res['draft_path'], kh_nd)} nhãn dán, "
+                      f"{tnc.gan_chuyen_canh(res['draft_path'], tv_chuyen, ref_moc)}/{len(tv_chuyen)} chuyển cảnh")
             # hiệu ứng chữ vào/ra có sẵn của CapCut cho từng chữ nhấn
             dc = json.loads((Path(res["draft_path"]) / "draft_content.json").read_text(encoding="utf-8"))
             mat = {t["id"]: json.loads(t["content"]).get("text", "") for t in dc["materials"].get("texts", [])}

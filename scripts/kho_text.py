@@ -351,8 +351,8 @@ def ap_kho(draft_dir, muc, P, mau=None):
                        if not any(r == x["id"] for k in ("material_animations", "effects") for x in mats.get(k, []))]
                 sg["extra_material_refs"] = giu + refs
                 # cỡ: theo mẫu của kho, thu nhỏ khi chữ dài hơn mẫu (giữ vị trí bố cục đã chọn)
-                mau = json.loads(row["mat"]["content"]).get("text", "") or text
-                sc = row["seg"]["clip"]["scale"]["x"] * min(1.0, max(0.72, _rong(mau) / max(_rong(text), 1)))   # không co quá 72% (chữ nhỏ quá khó đọc)
+                mau_goc = json.loads(row["mat"]["content"]).get("text", "") or text
+                sc = row["seg"]["clip"]["scale"]["x"] * min(1.0, max(0.72, _rong(mau_goc) / max(_rong(text), 1)))   # không co quá 72% (chữ nhỏ quá khó đọc)
                 sg["clip"]["scale"] = {"x": round(sc, 4), "y": round(sc, 4)}
                 dem += 1
         f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")

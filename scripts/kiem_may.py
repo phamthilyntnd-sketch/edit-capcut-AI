@@ -27,13 +27,10 @@ for m in ("numpy", "PIL", "faster_whisper", "onnxruntime"):
         dong(m != "onnxruntime", f"Python: {m}", "pip install -r requirements.txt" if m != "onnxruntime"
              else "không có: bố cục chữ không né được NGƯỜI (vẫn né sản phẩm)", bat_buoc=m != "onnxruntime")
 for exe in ("ffmpeg", "ffprobe"):
-    dong(bool(shutil.which(exe)), exe, "cài ffmpeg (winget install Gyan.FFmpeg) rồi mở lại terminal")
+    dong(bool(shutil.which(exe)), exe, "cài ffmpeg (Windows: winget install Gyan.FFmpeg · Mac: brew install ffmpeg) rồi mở lại terminal")
 cc = shutil.which("capcut") or shutil.which("capcut.cmd")
 dong(bool(cc), "capcut-cli", "npm i -g capcut-cli (cần Node.js)")
-chrome = next((p for b in (os.environ.get("PROGRAMFILES", ""), os.environ.get("PROGRAMFILES(X86)", ""),
-                          os.environ.get("LOCALAPPDATA", ""))
-               for p in (Path(b, "Google/Chrome/Application/chrome.exe"), Path(b, "Microsoft/Edge/Application/msedge.exe"))
-               if b and p.exists()), None)
+chrome = __import__("nen_tang").tim_chrome()
 dong(bool(chrome), "Chrome / Edge (vẽ chữ PNG)", "cài Google Chrome")
 M = th.MAY
 dong(Path(M["capcut_drafts"]).exists(), "Thư mục project CapCut: " + M["capcut_drafts"], M["capcut_drafts"] + " (mở CapCut 1 lần, hoặc ghi may.json)")

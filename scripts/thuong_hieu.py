@@ -72,12 +72,11 @@ def tai_thuong_hieu(project_dir=None, ma=None):
 
 def tai_may():
     m = _doc(SKILL / "may.json")
-    la = os.environ.get("LOCALAPPDATA", "")
     goi_y = {
         "eng": next((d for d in ("D:/bo-skill-video/shared", str(Path.home() / "bo-skill-video/shared"))
                      if Path(d, "scripts").exists()), ""),
         "u2net": str(Path.home() / ".cache/hyperframes/background-removal/models/u2net_human_seg.onnx"),
-        "capcut_drafts": str(Path(la) / "CapCut" / "User Data" / "Projects" / "com.lveditor.draft"),
+        "capcut_drafts": str(__import__("nen_tang").capcut_drafts()),
         "chu_capcut": True,
         "techpro": str(Path.home() / ".claude/skills/techpro-video-master/scripts"),
     }

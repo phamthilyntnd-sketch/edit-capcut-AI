@@ -21,8 +21,9 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[1]
 KHO_ND = SK / "kho" / "nhan-dan.json"
 KHO_CC = SK / "kho" / "chuyen-canh-capcut.json"
-DRAFTS = Path(os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft"))
-CACHE = Path(os.path.expandvars(r"%LOCALAPPDATA%\CapCut\User Data\Cache"))
+import nen_tang
+DRAFTS = nen_tang.capcut_drafts()
+CACHE = nen_tang.capcut_cache()
 
 # ---- nhóm nhãn dán theo tên / mô tả (tiếng Anh của CapCut) -> loại câu dùng
 NHOM_ND = [

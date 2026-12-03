@@ -14,6 +14,7 @@ CHƯA làm "lộ dần bằng keyframe mặt nạ": cấu trúc keyframe mặt n
 CapCut im lặng bỏ qua) -> 'lộ dần' = mặt nạ + hoạt ảnh vào CapCut (phóng nhẹ / trượt / mờ dần) trên cùng cảnh trám.
 """
 import hashlib, json, subprocess
+import os
 from pathlib import Path
 
 SK = Path(__file__).resolve().parent.parent
@@ -83,6 +84,6 @@ def ap(draft_path, items, track="Canh tram"):
         if ts["slug"] == "rectangle":
             cmd += ["--rect-width", str(ts.get("rect_width", ts.get("size", 0.5))),
                     "--round-corner", str(ts.get("round_corner", 0))]
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=True)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=os.name == "nt")
         kq.append((it["start"], it["kieu"], r.returncode == 0, (r.stdout + r.stderr)[-200:] if r.returncode else ""))
     return kq

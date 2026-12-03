@@ -27,7 +27,7 @@ def py_mike():
     try:
         return json.loads((MIKE / "machine.json").read_text(encoding="utf-8"))["python"]
     except Exception:
-        return str(MIKE / ".venv" / "Scripts" / "python.exe")
+        return str(__import__("nen_tang").venv_py(MIKE))
 
 
 def chon_cau(nd, toi_da=3):

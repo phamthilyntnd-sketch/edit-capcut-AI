@@ -95,8 +95,7 @@ def drafts_dir():
 
 
 def capcut_running():
-    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"], capture_output=True, text=True).stdout
-    return "CapCut.exe" in out
+    return __import__("nen_tang").capcut_dang_mo()
 
 
 def parse_html(index_html):
@@ -156,7 +155,7 @@ def find_chrome():
     for c in cands:
         if c and os.path.isfile(c):
             return c
-    return r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+    return __import__("nen_tang").tim_chrome() or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 
 CHROME = find_chrome()
@@ -385,7 +384,7 @@ def main():
     cmd = ["capcut", "compile", str(spec_path), "--drafts", drafts_dir(), "--template", "auto"]
     if a.check:
         cmd.append("--check")
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", shell=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", shell=os.name == "nt")
     if r.returncode != 0:
         print(r.stdout[-2000:], r.stderr[-2000:])
         die("capcut compile thất bại")
@@ -399,10 +398,10 @@ def main():
     for t in tracks:
         for x in t["items"]:
             if "speed" in x and x["ref"] in refs:
-                subprocess.run(["capcut", "speed", draft, refs[x["ref"]], str(x["speed"]), "-q"], shell=True)
+                subprocess.run(["capcut", "speed", draft, refs[x["ref"]], str(x["speed"]), "-q"], shell=os.name == "nt")
     looks = {refs[r]: v for r, v in text_look.items() if r in refs}
     print(f"Font chữ: đã gắn Be Vietnam Pro cho {patch_fonts(draft, looks)} chữ (mọi bản sao timeline)")
-    lint = subprocess.run(["capcut", "lint", draft, "-H"], capture_output=True, text=True, encoding="utf-8", shell=True)
+    lint = subprocess.run(["capcut", "lint", draft, "-H"], capture_output=True, text=True, encoding="utf-8", shell=os.name == "nt")
     print(lint.stdout.strip() or "lint: sạch")
     print("XONG. Mở CapCut, chọn project:", name)
 

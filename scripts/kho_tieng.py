@@ -45,7 +45,7 @@ PC_TEN = {"sang_trong": r"chime|bell|sparkle|shine|soft|swoosh|swish|twinkle|mag
 
 def _ds_draft(goc=None):
     goc = goc or os.environ.get("CAPCUT_DRAFT_DIR") or \
-        str(Path.home() / "AppData/Local/CapCut/User Data/Projects/com.lveditor.draft")
+        str(__import__("nen_tang").capcut_drafts())
     return glob.glob(os.path.join(goc, "*", "draft_content.json")) + \
         glob.glob(os.path.join(goc, "*", "Timelines", "*", "draft_content.json"))
 

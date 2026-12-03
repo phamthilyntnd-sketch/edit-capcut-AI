@@ -317,6 +317,7 @@ hoạt chất in nghiêng) → tạo `thuong-hieu/<ma>.json` từ `_mau.json` r�
 
 ## Chung
 - `SK` = thư mục skill này. `PY` = Python có faster-whisper, numpy, pillow, onnxruntime (`SK/.venv/Scripts/python.exe` nếu cài theo README). Luôn chạy `PY -I`.
+- **Mac (03/12/2026):** `bash SK/cai-dat/cai-dat-mac.sh` (cài/cập nhật qua Homebrew). PY trên Mac = `SK/.venv/bin/python`. Khác biệt máy gom ở `scripts/nen_tang.py`: thư mục CapCut Mac `~/Movies/CapCut/User Data` (bản App Store: `~/Library/Containers/com.lemon.lvoverseas/...`; ghi đè: biến `CAPCUT_USER_DATA` hoặc `capcut_drafts` trong may.json), CapCut đang mở = `pgrep -x CapCut`, Chrome trong /Applications, capcut-cli gọi không qua shell. CHƯA dựng thử trên Mac thật.
 - Cài máy mới: bấm đúp `SK/cai-dat/CAI-DAT.cmd` (tự cài + tải mọi thứ theo `cai-dat/lien-ket.json`). Kiểm: `PY -I SK/scripts/kiem_may.py` phải in SẴN SÀNG. Tiếng nhấn: `PY -I SK/scripts/tao_sfx.py` (tự tổng hợp, không bản quyền).
 - Mỗi video = 1 thư mục dự án `<nơi làm việc>/projects/<du-an>/` (raw/, transcript.json, cau-hinh.json, du-an.json…).
 

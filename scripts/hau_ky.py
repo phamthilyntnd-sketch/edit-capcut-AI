@@ -1,11 +1,12 @@
 """Hậu kỳ trên draft CapCut đã dựng (dùng chung cho dung.py và ghep_du_an.py):
 hoạt ảnh VÀO / RA có sẵn của CapCut cho từng cảnh trám trên lớp phủ (V4 — dùng kho hiệu ứng CapCut)."""
 import json, subprocess
+import os
 from pathlib import Path
 
 
 def _run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=True)
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", shell=os.name == "nt")
 
 
 def ap_video_anim(dp, items, track="Canh tram"):

@@ -52,7 +52,7 @@ Tóm tắt:
 | `scripts/tram.py` · `bo_cuc.py` · `chu.py` · `cap_nhat.py` | Chọn cảnh trám đẹp · bố cục chữ né người/sản phẩm · chữ CapCut thật · cập nhật tại chỗ |
 | `scripts/tao_sfx.py` · `kiem_may.py` | Tạo bộ tiếng nhấn · kiểm máy |
 | `scripts/kho_tieng.py` · `mat_na.py` | Kho tiếng nhấn theo vai (học tiếng thư viện CapCut từ draft thật, dự phòng tiếng tự tạo) · mặt nạ CapCut cho cảnh trám (bo góc / tròn / chia đôi) |
-| `cai-dat/` | Bộ cài tự động (`CAI-DAT.cmd`, `cai-dat.ps1`) + danh sách link tải (`lien-ket.json`) |
+| `cai-dat/` | Bộ cài tự động Windows (`CAI-DAT.cmd`, `cai-dat.ps1`), Mac (`cai-dat-mac.sh`) + danh sách link tải (`lien-ket.json`) |
 | `thuong-hieu/` | Hồ sơ thương hiệu (mẫu + ví dụ) |
 | `fonts/` | Be Vietnam Pro (SIL Open Font License — xem `fonts/OFL.txt`) |
 | `vi-du/cau-hinh-mau.json` | Cấu hình 1 video mẫu |

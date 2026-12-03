@@ -22,7 +22,7 @@ W, H, FPS = 1080, 1920, 30
 # Bộ công cụ dùng chung (bo-skill-video): chỉnh màu/mịn da (edit-video-cao-cap), kiểm bản ra, an toàn nội dung, hồ sơ ngành,
 # tiếng SFX tự tổng hợp (edit-video-sub-va-hieu-ung). Không dùng Remotion (cần giấy phép công ty cho video khách).
 ENG = Path(MAY["eng"]) if MAY.get("eng") else Path("__khong_co_eng__")
-ENG_PY = ENG / ".venv" / "Scripts" / "python.exe"
+ENG_PY = __import__("nen_tang").venv_py(ENG)
 TECHPRO = Path(MAY.get("techpro", ""))
 CAM = TH["tu_cam"]                       # từ cấm (hồ sơ thương hiệu + luật QC)
 GREEN, DARK, VIEN = TH["mau_chinh"], TH["mau_dam"], TH["mau_vien"]
@@ -33,11 +33,9 @@ def run(cmd, **kw):
 
 
 def find_chrome():
-    for base in (os.environ.get("PROGRAMFILES", ""), os.environ.get("PROGRAMFILES(X86)", ""), os.environ.get("LOCALAPPDATA", "")):
-        for c in (os.path.join(base, "Google", "Chrome", "Application", "chrome.exe"),
-                  os.path.join(base, "Microsoft", "Edge", "Application", "msedge.exe")):
-            if base and os.path.isfile(c):
-                return c
+    c = os.environ.get("CHROME_PATH") or __import__("nen_tang").tim_chrome()
+    if c:
+        return c
     raise SystemExit("Không tìm thấy Chrome/Edge")
 
 
@@ -2048,10 +2046,9 @@ def main():
         if "--chi-spec" in flags:
             print("Đã ghi spec.json + hau-ky.json (ghép dự án bằng ghep_du_an.py)")
             return
-        tl = run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"])
-        if "CapCut.exe" in tl.stdout:
+        if __import__("nen_tang").capcut_dang_mo():
             raise SystemExit("CapCut đang mở -> đóng CapCut rồi chạy lại với --capcut")
-        r = run(["capcut", "compile", str(sp), "--drafts", drafts, "--template", "auto"], shell=True)
+        r = run(["capcut", "compile", str(sp), "--drafts", drafts, "--template", "auto"], shell=os.name == "nt")
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
             raise SystemExit("capcut compile lỗi")
@@ -2108,7 +2105,7 @@ def main():
                     cmd = ["capcut", "text-anim", res["draft_path"], hit[0], "--combo", n["lap"], "--combo-duration", f"{min(1.0, dur):.2f}"]
                 elif dur > 1.2:
                     cmd += ["--outro", ra, "--outro-duration", f"{min(rd, dur / 4):.2f}"]
-                rr = run(cmd, shell=True)
+                rr = run(cmd, shell=os.name == "nt")
                 na += rr.returncode == 0
                 if rr.returncode:
                     print("  ! hiệu ứng chữ lỗi:", (rr.stdout + rr.stderr)[-300:])
@@ -2118,7 +2115,7 @@ def main():
             if nv:
                 print(f"Hoạt ảnh cảnh trám CapCut: {nv}/{len(broll)}")
             # sửa lệch làm tròn (chồng 1µs / hở 0ms trên track chính) trước khi CapCut tự dồn đoạn
-            run(["capcut", "lint", res["draft_path"], "--fix"], shell=True)
+            run(["capcut", "lint", res["draft_path"], "--fix"], shell=os.name == "nt")
             # MỜ TIẾNG Ở VẾT CẮT (19/11): mỗi mảnh thoại trên track chính làm mờ vào 15 ms / ra 20 ms -> không nghe "tách"
             try:
                 print(f"Mờ tiếng ở vết cắt (CapCut): {mo_tieng_vet_cat(res['draft_path'])} mảnh")
@@ -2145,7 +2142,7 @@ def main():
             (P / "du-an.json").write_text(json.dumps({"draft": name, "draft_path": res["draft_path"]}, ensure_ascii=False,
                                                      indent=2), encoding="utf-8")
             print(f"Đã cập nhật TẠI CHỖ project \"{name}\" (không tạo bản mới)")
-        lint = run(["capcut", "lint", res["draft_path"], "-H"], shell=True)
+        lint = run(["capcut", "lint", res["draft_path"], "-H"], shell=os.name == "nt")
         print("Draft CapCut:", name, "· chữ:", "CHỮ THẬT (sửa được)" if chu_capcut else "ảnh PNG (máy lỗi chữ)")
         print(lint.stdout.strip()[-1500:] or "lint sạch")
 

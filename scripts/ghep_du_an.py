@@ -102,7 +102,7 @@ def cmd_ghep(goc, du_an, lam, moi=False):
     spec = {"name": ten + "__moi", "width": 1080, "height": 1920, "fps": 30, "tracks": ds, "operations": ops}
     sp = lam / f"spec-du-an.json"
     sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
-    if "CapCut.exe" in run(["tasklist", "/FI", "IMAGENAME eq CapCut.exe"]).stdout:
+    if __import__("nen_tang").capcut_dang_mo():
         raise SystemExit("CapCut đang mở -> đóng hẳn CapCut rồi chạy lại")
     dang = (Path(drafts) / ten).is_dir() and not moi
     if not dang:
@@ -110,7 +110,7 @@ def cmd_ghep(goc, du_an, lam, moi=False):
         sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     elif (Path(drafts) / (ten + "__moi")).exists():
         shutil.move(str(Path(drafts) / (ten + "__moi")), str(lam / f"_draft-cu-{ten}__moi-sot"))
-    r = run(["capcut", "compile", str(sp), "--drafts", drafts, "--template", "auto"], shell=True)
+    r = run(["capcut", "compile", str(sp), "--drafts", drafts, "--template", "auto"], shell=os.name == "nt")
     if r.returncode:
         print(r.stdout[-1500:], r.stderr[-1500:])
         raise SystemExit("capcut compile lỗi")
@@ -137,22 +137,22 @@ def cmd_ghep(goc, du_an, lam, moi=False):
         cmd = ["capcut", "text-anim", dp, hit[0], "--intro", n["vao"], "--intro-duration", f"{min(n['vd'], n['dur'] / 3):.2f}"]
         if n["dur"] > 1.2:
             cmd += ["--outro", n["ra"], "--outro-duration", f"{min(n['rd'], n['dur'] / 4):.2f}"]
-        na += run(cmd, shell=True).returncode == 0
+        na += run(cmd, shell=os.name == "nt").returncode == 0
     import hau_ky
     nv = hau_ky.ap_video_anim(dp, vids)
-    run(["capcut", "lint", dp, "--fix"], shell=True)
+    run(["capcut", "lint", dp, "--fix"], shell=os.name == "nt")
     if fp:
         tc.patch_fonts(dp, fp, by_text)
     # điểm đánh dấu + ổn định âm thanh (chép cấu trúc từ project mẫu CapCut)
     import cap_nhat_am as ca
     so_mark = ca.diem_danh_dau(dp, marks)
     so_doan = ca.on_dinh_am(dp, track_name="Hinh chinh")
-    run(["capcut", "sync-timelines", dp, "--apply"], shell=True)   # đồng bộ các bản sao timeline CapCut đọc
+    run(["capcut", "sync-timelines", dp, "--apply"], shell=os.name == "nt")   # đồng bộ các bản sao timeline CapCut đọc
     if dang:
         import cap_nhat as cn
         dp = str(cn.replace_draft(drafts, ten + "__moi", ten, lam / "_draft-cu"))
         print(f"Đã cập nhật TẠI CHỖ project \"{ten}\"")
-    lint = run(["capcut", "lint", dp, "-H"], shell=True)
+    lint = run(["capcut", "lint", dp, "-H"], shell=os.name == "nt")
     print(f"Project CapCut: {ten} · {len(du_an)} video · tổng {t0:.1f}s · hiệu ứng chữ {na} · hoạt ảnh cảnh trám {nv}/{len(vids)} · điểm đánh dấu {so_mark}/{len(marks)}"
           f" · ổn định âm thanh {so_doan} đoạn")
     for m in marks:

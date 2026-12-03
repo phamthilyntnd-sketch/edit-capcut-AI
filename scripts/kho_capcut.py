@@ -12,6 +12,7 @@ Chạy:  kho_capcut.py tao      -> đọc capcut enums, ghi kho/capcut.json (ch�
 Dùng trong code:  chon(loai, phong_cach, so, vai=None, hat=..., tranh=()) -> [slug...]   ·   tieng_cho(ten) -> tên SFX
 """
 import hashlib, json, re, subprocess, sys
+import os
 from pathlib import Path
 
 SK = Path(__file__).resolve().parent.parent
@@ -80,7 +81,7 @@ MUOT = {
 def tao():
     kho = {}
     for k, opt in LOAI.items():
-        out = subprocess.run(["capcut", "enums", opt], capture_output=True, text=True, encoding="utf-8", shell=True).stdout
+        out = subprocess.run(["capcut", "enums", opt], capture_output=True, text=True, encoding="utf-8", shell=os.name == "nt").stdout
         items = json.loads(out.split("\n")[0])
         seen, ds = set(), []
         for x in items:

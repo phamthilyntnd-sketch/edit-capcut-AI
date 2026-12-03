@@ -2066,7 +2066,8 @@ def main():
                 print("! Chưa có font Be Vietnam Pro (chạy: font_viet.py tai be-vietnam-pro) — CapCut dùng font mặc định")
             # KHO CHỮ TEAM (kho/kho-text.md): chữ nhấn ghi "kho": "<mã>" -> nhân bản đúng kiểu (font, màu, viền, hiệu ứng, hoạt ảnh)
             kho_muc = [{"text": "\n".join(tc.lines(n)), "start": n["a"], "kho": n["kho"],
-                        "bo_anim": bool(n.get("vao_pc") or n.get("lap")), "mau": n.get("mau"), "chu": n.get("chu")} for n in nhans if n.get("kho")]
+                        "bo_anim": bool(n.get("vao_pc") or n.get("lap")), "mau": n.get("mau"), "chu": n.get("chu"),
+                        "font": n.get("font") or cfg.get("font_chu")} for n in nhans if n.get("kho")]
             if kho_muc:
                 import kho_text
                 mau_ = GREEN if cfg.get("kho_doi_mau") else None

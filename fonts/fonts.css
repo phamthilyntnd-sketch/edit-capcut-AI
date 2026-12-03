@@ -33,3 +33,200 @@
 @font-face{font-family:'Josefin Sans K';font-weight:700;src:url('josefin-sans-bold.ttf') format('truetype')}
 @font-face{font-family:'Fraunces K';font-weight:800;src:url('fraunces-extrabold.ttf') format('truetype')}
 @font-face{font-family:'Pangolin';font-weight:400;src:url('pangolin.ttf') format('truetype')}
+
+/* 195 font UTM (03/12/2026): ho 'U <ten file bo dau nhay>' */
+@font-face{font-family:'U UTM A&S Graceland';src:url("utm/UTM A&S Graceland.ttf") format("truetype")}
+@font-face{font-family:'U UTM A&S Heartbeat';src:url("utm/UTM A&S Heartbeat.ttf") format("truetype")}
+@font-face{font-family:'U UTM A&S Signwriter';src:url("utm/UTM A&S Signwriter.ttf") format("truetype")}
+@font-face{font-family:'U UTM Agin';src:url("utm/UTM Agin.ttf") format("truetype")}
+@font-face{font-family:'U UTM Aircona';src:url("utm/UTM Aircona.ttf") format("truetype")}
+@font-face{font-family:'U UTM Akashi';src:url("utm/UTM Akashi.ttf") format("truetype")}
+@font-face{font-family:'U UTM Alba Matter';src:url("utm/UTM Alba Matter.ttf") format("truetype")}
+@font-face{font-family:'U UTM Alberta Heavy';src:url("utm/UTM Alberta Heavy.ttf") format("truetype")}
+@font-face{font-family:'U UTM Alexander';src:url("utm/UTM Alexander.ttf") format("truetype")}
+@font-face{font-family:'U UTM Alpine KT';src:url("utm/UTM Alpine KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Alter Gothic';src:url("utm/UTM Alter Gothic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Ambrose';src:url("utm/UTM Ambrose.ttf") format("truetype")}
+@font-face{font-family:'U UTM Ambrosia';src:url("utm/UTM Ambrosia.ttf") format("truetype")}
+@font-face{font-family:'U UTM American Sans';src:url("utm/UTM American Sans.ttf") format("truetype")}
+@font-face{font-family:'U UTM Americana';src:url("utm/UTM Americana.ttf") format("truetype")}
+@font-face{font-family:'U UTM AmericanaB';src:url("utm/UTM AmericanaB.ttf") format("truetype")}
+@font-face{font-family:'U UTM AmericanaBEx';src:url("utm/UTM AmericanaBEx.ttf") format("truetype")}
+@font-face{font-family:'U UTM AmericanaItalic';src:url("utm/UTM AmericanaItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Amerika Sans';src:url("utm/UTM Amerika Sans.ttf") format("truetype")}
+@font-face{font-family:'U UTM Amherst';src:url("utm/UTM Amherst.ttf") format("truetype")}
+@font-face{font-family:'U UTM Androgyne';src:url("utm/UTM Androgyne.ttf") format("truetype")}
+@font-face{font-family:'U UTM Aptima';src:url("utm/UTM Aptima.ttf") format("truetype")}
+@font-face{font-family:'U UTM AptimaBold';src:url("utm/UTM AptimaBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM AptimaBoldItalic';src:url("utm/UTM AptimaBoldItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM AptimaItalic';src:url("utm/UTM AptimaItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Aquarelle';src:url("utm/UTM Aquarelle.ttf") format("truetype")}
+@font-face{font-family:'U UTM Aristote';src:url("utm/UTM Aristote.ttf") format("truetype")}
+@font-face{font-family:'U UTM Arruba';src:url("utm/UTM Arruba.ttf") format("truetype")}
+@font-face{font-family:'U UTM Atlas';src:url("utm/UTM Atlas.ttf") format("truetype")}
+@font-face{font-family:'U UTM Atlas_Solid';src:url("utm/UTM Atlas_Solid.ttf") format("truetype")}
+@font-face{font-family:'U UTM Aurora';src:url("utm/UTM Aurora.ttf") format("truetype")}
+@font-face{font-family:'U UTM Avenida';src:url("utm/UTM Avenida.ttf") format("truetype")}
+@font-face{font-family:'U UTM Avo';src:url("utm/UTM Avo.ttf") format("truetype")}
+@font-face{font-family:'U UTM AvoBold';src:url("utm/UTM AvoBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM AvoBold_Italic';src:url("utm/UTM AvoBold_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM AvoItalic';src:url("utm/UTM AvoItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Azuki';src:url("utm/UTM Azuki.ttf") format("truetype")}
+@font-face{font-family:'U UTM BanqueB';src:url("utm/UTM BanqueB.ttf") format("truetype")}
+@font-face{font-family:'U UTM BanqueR';src:url("utm/UTM BanqueR.ttf") format("truetype")}
+@font-face{font-family:'U UTM Beautiful Caps';src:url("utm/UTM Beautiful Caps.ttf") format("truetype")}
+@font-face{font-family:'U UTM Bebas';src:url("utm/UTM Bebas.ttf") format("truetype")}
+@font-face{font-family:'U UTM Bell';src:url("utm/UTM Bell.ttf") format("truetype")}
+@font-face{font-family:'U UTM Bienvenue';src:url("utm/UTM Bienvenue.ttf") format("truetype")}
+@font-face{font-family:'U UTM Billhead 1910';src:url("utm/UTM Billhead 1910.ttf") format("truetype")}
+@font-face{font-family:'U UTM Bitsumishi Pro';src:url("utm/UTM Bitsumishi Pro.ttf") format("truetype")}
+@font-face{font-family:'U UTM Brewers KT';src:url("utm/UTM Brewers KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Brushtip-C';src:url("utm/UTM Brushtip-C.ttf") format("truetype")}
+@font-face{font-family:'U UTM BryantLG';src:url("utm/UTM BryantLG.ttf") format("truetype")}
+@font-face{font-family:'U UTM BryantLG_B';src:url("utm/UTM BryantLG_B.ttf") format("truetype")}
+@font-face{font-family:'U UTM Bustamalaka';src:url("utm/UTM Bustamalaka.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cabaret';src:url("utm/UTM Cabaret.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cafeta';src:url("utm/UTM Cafeta.ttf") format("truetype")}
+@font-face{font-family:'U UTM Camellia F';src:url("utm/UTM Camellia F.ttf") format("truetype")}
+@font-face{font-family:'U UTM Camellia';src:url("utm/UTM Camellia.ttf") format("truetype")}
+@font-face{font-family:'U UTM Candombe';src:url("utm/UTM Candombe.ttf") format("truetype")}
+@font-face{font-family:'U UTM Caviar';src:url("utm/UTM Caviar.ttf") format("truetype")}
+@font-face{font-family:'U UTM Centur';src:url("utm/UTM Centur.ttf") format("truetype")}
+@font-face{font-family:'U UTM CenturBold';src:url("utm/UTM CenturBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM CenturBoldItalic';src:url("utm/UTM CenturBoldItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM CenturItalic';src:url("utm/UTM CenturItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Charlemagne';src:url("utm/UTM Charlemagne.ttf") format("truetype")}
+@font-face{font-family:'U UTM Charlotte';src:url("utm/UTM Charlotte.ttf") format("truetype")}
+@font-face{font-family:'U UTM Chickenhawk';src:url("utm/UTM Chickenhawk.ttf") format("truetype")}
+@font-face{font-family:'U UTM ClassizismAntiqua';src:url("utm/UTM ClassizismAntiqua.ttf") format("truetype")}
+@font-face{font-family:'U UTM Colossalis';src:url("utm/UTM Colossalis.ttf") format("truetype")}
+@font-face{font-family:'U UTM Conestoga';src:url("utm/UTM Conestoga.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cookies';src:url("utm/UTM Cookies.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cool Blue';src:url("utm/UTM Cool Blue.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cooper Black';src:url("utm/UTM Cooper Black.ttf") format("truetype")}
+@font-face{font-family:'U UTM Cooper BlackItalic';src:url("utm/UTM Cooper BlackItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Copperplate';src:url("utm/UTM Copperplate.ttf") format("truetype")}
+@font-face{font-family:'U UTM CopperplateB';src:url("utm/UTM CopperplateB.ttf") format("truetype")}
+@font-face{font-family:'U UTM Dai Co Viet';src:url("utm/UTM Dai Co Viet.ttf") format("truetype")}
+@font-face{font-family:'U UTM Davida';src:url("utm/UTM Davida.ttf") format("truetype")}
+@font-face{font-family:'U UTM Dax';src:url("utm/UTM Dax.ttf") format("truetype")}
+@font-face{font-family:'U UTM DaxBold';src:url("utm/UTM DaxBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM DaxMedium';src:url("utm/UTM DaxMedium.ttf") format("truetype")}
+@font-face{font-family:'U UTM Demian KT';src:url("utm/UTM Demian KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Deutsch Gothic';src:url("utm/UTM Deutsch Gothic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Diana';src:url("utm/UTM Diana.ttf") format("truetype")}
+@font-face{font-family:'U UTM Dinh Tran';src:url("utm/UTM Dinh Tran.ttf") format("truetype")}
+@font-face{font-family:'U UTM Duepuntozero';src:url("utm/UTM Duepuntozero.ttf") format("truetype")}
+@font-face{font-family:'U UTM DuepuntozeroBold';src:url("utm/UTM DuepuntozeroBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM EdwardianB';src:url("utm/UTM EdwardianB.ttf") format("truetype")}
+@font-face{font-family:'U UTM EdwardianKT';src:url("utm/UTM EdwardianKT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Eremitage';src:url("utm/UTM Eremitage.ttf") format("truetype")}
+@font-face{font-family:'U UTM Ericsson Capital';src:url("utm/UTM Ericsson Capital.ttf") format("truetype")}
+@font-face{font-family:'U UTM Erie Black';src:url("utm/UTM Erie Black.ttf") format("truetype")}
+@font-face{font-family:'U UTM Essendine Caps';src:url("utm/UTM Essendine Caps.ttf") format("truetype")}
+@font-face{font-family:'U UTM Essendine CapsBold';src:url("utm/UTM Essendine CapsBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Facebook';src:url("utm/UTM Facebook.ttf") format("truetype")}
+@font-face{font-family:'U UTM FacebookB K&T';src:url("utm/UTM FacebookB K&T.ttf") format("truetype")}
+@font-face{font-family:'U UTM FacebookK&TBoldItalic';src:url("utm/UTM FacebookK&TBoldItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM FacebookR K&T';src:url("utm/UTM FacebookR K&T.ttf") format("truetype")}
+@font-face{font-family:'U UTM Faltura';src:url("utm/UTM Faltura.ttf") format("truetype")}
+@font-face{font-family:'U UTM Fancy Full';src:url("utm/UTM Fancy Full.ttf") format("truetype")}
+@font-face{font-family:'U UTM Fire House';src:url("utm/UTM Fire House.ttf") format("truetype")}
+@font-face{font-family:'U UTM Flamenco';src:url("utm/UTM Flamenco.ttf") format("truetype")}
+@font-face{font-family:'U UTM Flavour';src:url("utm/UTM Flavour.ttf") format("truetype")}
+@font-face{font-family:'U UTM Fleur';src:url("utm/UTM Fleur.ttf") format("truetype")}
+@font-face{font-family:'U UTM French Vanilla';src:url("utm/UTM French Vanilla.ttf") format("truetype")}
+@font-face{font-family:'U UTM Futura Extra';src:url("utm/UTM Futura Extra.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gill Sans_Con';src:url("utm/UTM Gill Sans_Con.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gille Classic';src:url("utm/UTM Gille Classic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gloria';src:url("utm/UTM Gloria.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gods WordBold';src:url("utm/UTM God's WordBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gods WordBoldItalic';src:url("utm/UTM God's WordBoldItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gods WordR';src:url("utm/UTM God's WordR.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gods WordRItalic';src:url("utm/UTM God's WordRItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Gradoo';src:url("utm/UTM Gradoo.ttf") format("truetype")}
+@font-face{font-family:'U UTM Guanine';src:url("utm/UTM Guanine.ttf") format("truetype")}
+@font-face{font-family:'U UTM Habano';src:url("utm/UTM Habano.ttf") format("truetype")}
+@font-face{font-family:'U UTM Hanzel';src:url("utm/UTM Hanzel.ttf") format("truetype")}
+@font-face{font-family:'U UTM Helve';src:url("utm/UTM Helve.ttf") format("truetype")}
+@font-face{font-family:'U UTM Helve_Italic';src:url("utm/UTM Helve_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM HelveBold';src:url("utm/UTM HelveBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM HelveBold_Italic';src:url("utm/UTM HelveBold_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM HelvetIns';src:url("utm/UTM HelvetIns.ttf") format("truetype")}
+@font-face{font-family:'U UTM Impact';src:url("utm/UTM Impact.ttf") format("truetype")}
+@font-face{font-family:'U UTM Iron Gothic';src:url("utm/UTM Iron Gothic.ttf") format("truetype")}
+@font-face{font-family:'U UTM IsadoraBold';src:url("utm/UTM IsadoraBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM IsadoraR';src:url("utm/UTM IsadoraR.ttf") format("truetype")}
+@font-face{font-family:'U UTM Kabel KT';src:url("utm/UTM Kabel KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Karate';src:url("utm/UTM Karate.ttf") format("truetype")}
+@font-face{font-family:'U UTM Khuccamta';src:url("utm/UTM Khuccamta.ttf") format("truetype")}
+@font-face{font-family:'U UTM Kona KT';src:url("utm/UTM Kona KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Libel KT';src:url("utm/UTM Libel KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM LinotypeZapfino KT';src:url("utm/UTM LinotypeZapfino KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Loko';src:url("utm/UTM Loko.ttf") format("truetype")}
+@font-face{font-family:'U UTM Mabella';src:url("utm/UTM Mabella.ttf") format("truetype")}
+@font-face{font-family:'U UTM Magnesium';src:url("utm/UTM Magnesium.ttf") format("truetype")}
+@font-face{font-family:'U UTM Marlboro';src:url("utm/UTM Marlboro.ttf") format("truetype")}
+@font-face{font-family:'U UTM Micra';src:url("utm/UTM Micra.ttf") format("truetype")}
+@font-face{font-family:'U UTM Mobifone KT';src:url("utm/UTM Mobifone KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Mother';src:url("utm/UTM Mother.ttf") format("truetype")}
+@font-face{font-family:'U UTM Neo Sans Intel';src:url("utm/UTM Neo Sans Intel.ttf") format("truetype")}
+@font-face{font-family:'U UTM Neo Sans Intel_Italic';src:url("utm/UTM Neo Sans Intel_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Neo Sans IntelBold';src:url("utm/UTM Neo Sans IntelBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Neo Sans IntelBold_Italic';src:url("utm/UTM Neo Sans IntelBold_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Netmuc KT';src:url("utm/UTM Netmuc KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Neutra';src:url("utm/UTM Neutra.ttf") format("truetype")}
+@font-face{font-family:'U UTM NGHA 01';src:url("utm/UTM NGHA 01.ttf") format("truetype")}
+@font-face{font-family:'U UTM NguyenHa 02';src:url("utm/UTM NguyenHa 02.ttf") format("truetype")}
+@font-face{font-family:'U UTM Niagara';src:url("utm/UTM Niagara.ttf") format("truetype")}
+@font-face{font-family:'U UTM Nokia Standard';src:url("utm/UTM Nokia Standard.ttf") format("truetype")}
+@font-face{font-family:'U UTM Nokia StandardB';src:url("utm/UTM Nokia StandardB.ttf") format("truetype")}
+@font-face{font-family:'U UTM Nokia';src:url("utm/UTM Nokia.ttf") format("truetype")}
+@font-face{font-family:'U UTM Novido';src:url("utm/UTM Novido.ttf") format("truetype")}
+@font-face{font-family:'U UTM Nyala';src:url("utm/UTM Nyala.ttf") format("truetype")}
+@font-face{font-family:'U UTM Omni';src:url("utm/UTM Omni.ttf") format("truetype")}
+@font-face{font-family:'U UTM Ong Do Gia';src:url("utm/UTM Ong Do Gia.ttf") format("truetype")}
+@font-face{font-family:'U UTM Ong Do Tre';src:url("utm/UTM Ong Do Tre.ttf") format("truetype")}
+@font-face{font-family:'U UTM Pacific Standard';src:url("utm/UTM Pacific Standard.ttf") format("truetype")}
+@font-face{font-family:'U UTM Penumbra';src:url("utm/UTM Penumbra.ttf") format("truetype")}
+@font-face{font-family:'U UTM PenumbraBold';src:url("utm/UTM PenumbraBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Pierre';src:url("utm/UTM Pierre.ttf") format("truetype")}
+@font-face{font-family:'U UTM Raven';src:url("utm/UTM Raven.ttf") format("truetype")}
+@font-face{font-family:'U UTM Rockwell';src:url("utm/UTM Rockwell.ttf") format("truetype")}
+@font-face{font-family:'U UTM Roman Classic';src:url("utm/UTM Roman Classic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Sarah';src:url("utm/UTM Sarah.ttf") format("truetype")}
+@font-face{font-family:'U UTM Scriptina KT';src:url("utm/UTM Scriptina KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM SeagullBold';src:url("utm/UTM SeagullBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM SeagullBoldItalic';src:url("utm/UTM SeagullBoldItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Sharnay';src:url("utm/UTM Sharnay.ttf") format("truetype")}
+@font-face{font-family:'U UTM Showcard';src:url("utm/UTM Showcard.ttf") format("truetype")}
+@font-face{font-family:'U UTM Silk Script';src:url("utm/UTM Silk Script.ttf") format("truetype")}
+@font-face{font-family:'U UTM Sloop 1';src:url("utm/UTM Sloop 1.ttf") format("truetype")}
+@font-face{font-family:'U UTM Soraya';src:url("utm/UTM Soraya.ttf") format("truetype")}
+@font-face{font-family:'U UTM Spring';src:url("utm/UTM Spring.ttf") format("truetype")}
+@font-face{font-family:'U UTM Staccato';src:url("utm/UTM Staccato.ttf") format("truetype")}
+@font-face{font-family:'U UTM Swashes';src:url("utm/UTM Swashes.ttf") format("truetype")}
+@font-face{font-family:'U UTM Swiss 721 Black Condensed';src:url("utm/UTM Swiss 721 Black Condensed.ttf") format("truetype")}
+@font-face{font-family:'U UTM Swiss Condensed';src:url("utm/UTM Swiss Condensed.ttf") format("truetype")}
+@font-face{font-family:'U UTM Swiss CondensedBold';src:url("utm/UTM Swiss CondensedBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Talling';src:url("utm/UTM Talling.ttf") format("truetype")}
+@font-face{font-family:'U UTM TallingBold';src:url("utm/UTM TallingBold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Tam Le';src:url("utm/UTM Tam Le.ttf") format("truetype")}
+@font-face{font-family:'U UTM ThanChienTranh';src:url("utm/UTM ThanChienTranh.ttf") format("truetype")}
+@font-face{font-family:'U UTM Thanh Nhac TL';src:url("utm/UTM Thanh Nhac TL.ttf") format("truetype")}
+@font-face{font-family:'U UTM ThuPhap Thien An';src:url("utm/UTM ThuPhap Thien An.ttf") format("truetype")}
+@font-face{font-family:'U UTM Times';src:url("utm/UTM Times.ttf") format("truetype")}
+@font-face{font-family:'U UTM TimesItalic';src:url("utm/UTM TimesItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Trajan Pro Bold';src:url("utm/UTM Trajan Pro Bold.ttf") format("truetype")}
+@font-face{font-family:'U UTM ViceroyJF';src:url("utm/UTM ViceroyJF.ttf") format("truetype")}
+@font-face{font-family:'U UTM Wedding K&T';src:url("utm/UTM Wedding K&T.ttf") format("truetype")}
+@font-face{font-family:'U UTM Windsor BT';src:url("utm/UTM Windsor BT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Yen Tu';src:url("utm/UTM Yen Tu.ttf") format("truetype")}
+@font-face{font-family:'U UTM Yves KT';src:url("utm/UTM Yves KT.ttf") format("truetype")}
+@font-face{font-family:'U UTM Yves KT_Bold';src:url("utm/UTM Yves KT_Bold.ttf") format("truetype")}
+@font-face{font-family:'U UTM Yves KT_Bold_Italic';src:url("utm/UTM Yves KT_Bold_Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTM Zebrawood';src:url("utm/UTM Zebrawood.ttf") format("truetype")}
+@font-face{font-family:'U UTM Zirkon';src:url("utm/UTM Zirkon.ttf") format("truetype")}
+@font-face{font-family:'U UTMFacebookK&TItalic';src:url("utm/UTMFacebookK&TItalic.ttf") format("truetype")}
+@font-face{font-family:'U UTMTimesBold Italic';src:url("utm/UTMTimesBold Italic.ttf") format("truetype")}
+@font-face{font-family:'U UTMTimesBold';src:url("utm/UTMTimesBold.ttf") format("truetype")}

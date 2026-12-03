@@ -255,6 +255,8 @@ def html_kho(n, mau=None):
     c = _j.loads(mat["content"])
     old = sorted(c["styles"], key=lambda s: s["range"][0])
     ls = lines(n)
+    if kt.la_utm(kt.tim_font(n.get("font"))) or kt.la_utm(kt.font_thay(_os.path.basename(old[0].get("font", {}).get("path", "") or "x"))):
+        ls = [x.translate(kt.UTM_DAU) for x in ls]
     if row.get("upper"):
         ls = [x.upper() for x in ls]
     if row.get("giu_mau"):
@@ -271,8 +273,8 @@ def html_kho(n, mau=None):
 
     def css(s, doi=True):
         rgba_ = lambda col, a=1.0: rgba(col, a, doi)
-        f = kt.font_thay(_os.path.basename(s.get("font", {}).get("path", "") or "x-Bold"))
-        fam, w = (FONT_KHO[f] if f in FONT_KHO else ("'Montserrat K'", 700) if f.startswith("montserrat") else
+        f = kt.tim_font(n.get("font")) or kt.font_thay(_os.path.basename(s.get("font", {}).get("path", "") or "x-Bold"))
+        fam, w = (("'U " + f[4:].rsplit(".", 1)[0].replace("'", "") + "'", 400) if f.startswith("utm/") else FONT_KHO[f] if f in FONT_KHO else ("'Montserrat K'", 700) if f.startswith("montserrat") else
                   ("'Be Vietnam Pro K'", 900) if "900" in f else ("'Be Vietnam Pro'", int(f.split("-")[-1][:3])))
         px = s.get("size", 15) * sc * PX_PER_SIZE
         sol = s.get("fill", {}).get("content", {}).get("solid")

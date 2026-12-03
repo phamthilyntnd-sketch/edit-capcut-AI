@@ -101,10 +101,36 @@ def _bang():
     return out
 
 
+def tim_font(ten):
+    """Tên font người dùng gọi ("UTM Avo", "utm avo.ttf", "anton") -> tên file trong fonts/ (font UTM: "utm/<file>") hoặc None."""
+    if not ten:
+        return None
+    b = os.path.basename(str(ten)).strip()
+    for d, pre in ((FONTS, ""), (FONTS / "utm", "utm/")):
+        if (d / b).exists():
+            return pre + b
+    k = os.path.splitext(b)[0].lower().replace("_", " ").strip()
+    for d, pre in ((FONTS, ""), (FONTS / "utm", "utm/")):
+        for f in d.glob("*.[ot]tf"):
+            if f.stem.lower().replace("_", " ") == k:
+                return pre + f.name
+    return None
+
+
+# font UTM thiếu vài dấu câu: ký tự thiếu hiện thành dòng quảng cáo "Font chữ UTM sử dụng bảng mã Unicode…" -> đổi sang dấu thường
+# (cùng độ dài utf-16 để giữ nguyên khoảng kiểu)
+UTM_DAU = str.maketrans({"–": "-", "—": "-", "“": '"', "”": '"', "‘": "'", "’": "'", "•": "·", " ": " "})
+
+
+def la_utm(path):
+    return os.path.basename(str(path or "")).upper().startswith("UTM")
+
+
 def font_thay(ten):
-    """Tên file font gốc -> file font kèm skill (đủ dấu tiếng Việt)."""
-    if (FONTS / os.path.basename(ten)).exists():      # font kèm skill (Anton, Playfair, Dancing Script...)
-        return os.path.basename(ten)
+    """Tên file font gốc -> file font kèm skill (đủ dấu tiếng Việt). Có cả 195 font UTM (fonts/utm/, 03/12/2026)."""
+    f = tim_font(os.path.basename(ten))                # font kèm skill (Anton, Playfair, UTM Flavour...)
+    if f:
+        return f
     n = ten.lower()
     if "montserrat" in n:
         return "montserrat-bold.otf"
@@ -119,9 +145,9 @@ def font_thay(ten):
 
 def _font_du_an(P, ten):
     src = FONTS / ten
-    dst = Path(P) / "font" / ten
+    dst = Path(P) / "font" / Path(ten).name
     if not dst.exists() and src.exists():
-        dst.parent.mkdir(exist_ok=True)
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
     return dst.as_posix() if dst.exists() else src.as_posix()
 
@@ -204,6 +230,19 @@ def ap_kho(draft_dir, muc, P, mau=None):
                     p = s_.get("font", {}).get("path", "")
                     if p and not os.path.exists(p) and not co_ma_font:
                         s_["font"] = {"path": _font_du_an(P, font_thay(os.path.basename(p))), "id": ""}
+                f_ep = tim_font(hit.get("font"))          # chữ nhấn ghi "font": "UTM Avo" -> mọi khoảng kiểu dùng font đó
+                if hit.get("font") and not f_ep:
+                    print(f"! Không có font '{hit['font']}' trong fonts/ — giữ font của kiểu")
+                if f_ep:
+                    for s_ in c["styles"]:
+                        s_["font"] = {"path": _font_du_an(P, f_ep), "id": ""}
+                    nm["font_path"] = _font_du_an(P, f_ep)
+                    for k_ in ("font_resource_id", "font_id", "font_third_resource_id", "font_url"):
+                        if k_ in nm:
+                            nm[k_] = ""
+                    nm["fonts"] = []
+                if any(la_utm(s_.get("font", {}).get("path")) for s_ in c["styles"]) or la_utm(nm.get("font_path")):
+                    text = text.translate(UTM_DAU)
                 if mau_th and not row.get("giu_mau"):    # đổi màu nhấn (không phải trắng / đen) sang màu thương hiệu đang dựng
                     for s_ in c["styles"]:
                         for sol in ([s_.get("fill", {}).get("content", {}).get("solid", {})] +

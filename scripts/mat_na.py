@@ -8,7 +8,7 @@ Dùng THƯA (mặc định 1 cảnh / video, theo ngành trong kho/cong-thuc.jso
 ("san_pham": true) và cảnh >= 2,5s, không đặt ở 1s đầu, không 2 cảnh mặt nạ liền nhau.
 Cấu hình:  "mat_na": false            tắt hẳn
            "mat_na_toi_da": 2          số cảnh có mặt nạ
-           "mat_na_kieu": ["tron"]     chỉ dùng các kiểu này (bo_goc | tron | chia_doi | tim)
+           "mat_na_kieu": ["tron"]     chỉ dùng các kiểu này (bo_goc | tron | chia_doi | tim | sao | dai_phim | cheo | the_doc | doc_doi | net_co)
            broll[i]["mat_na"]: "tron" | false   ép / cấm cho 1 cảnh trám
 CHƯA làm "lộ dần bằng keyframe mặt nạ": cấu trúc keyframe mặt nạ chưa ai bắt được từ draft thật (capcut-cli #44, ghi sai thì
 CapCut im lặng bỏ qua) -> 'lộ dần' = mặt nạ + hoạt ảnh vào CapCut (phóng nhẹ / trượt / mờ dần) trên cùng cảnh trám.
@@ -78,6 +78,8 @@ def ap(draft_path, items, track="Canh tram"):
         cmd = ["capcut", "mask", str(draft_path), hit[0], ts["slug"], "--size", str(ts.get("size", 0.5)),
                "--center-x", str(ts.get("center_x", 0)), "--center-y", str(ts.get("center_y", 0)),
                "--feather", str(ts.get("feather", 0))]
+        if ts.get("rotation"):
+            cmd += ["--rotation", str(ts["rotation"])]
         if ts["slug"] == "rectangle":
             cmd += ["--rect-width", str(ts.get("rect_width", ts.get("size", 0.5))),
                     "--round-corner", str(ts.get("round_corner", 0))]

@@ -44,12 +44,18 @@
  "mat_na": {
   "_huong_dan": "MẶT NẠ CapCut cho CẢNH TRÁM (ghi bằng `capcut mask`, mã mặt nạ có trong capcut enums --masks). Dùng THƯA: tối đa mat_na_toi_da cảnh / video (ngành đặt; 0 = tắt), ưu tiên cảnh cận sản phẩm, cảnh >= 2,5s. Tắt hẳn: \"mat_na\": false trong cau-hinh. Mặt nạ có keyframe (lộ dần) CHƯA dùng: cấu trúc chưa ai bắt được từ draft thật (capcut-cli #44) -> 'lộ dần' = mặt nạ + hoạt ảnh vào CapCut (phóng nhẹ / mờ dần).",
   "kieu": {
-   "bo_goc":   {"ten": "Khung bo góc (thẻ sản phẩm, người nói lộ viền quanh)", "slug": "rectangle", "size": 0.74, "rect_width": 0.88, "round_corner": 18, "feather": 2, "center_y": 0.05, "vao": "mini-zoom"},
-   "tron":     {"ten": "Khung tròn giữa màn (cận sản phẩm)", "slug": "circle", "size": 0.5, "feather": 3, "center_y": 0.08, "vao": "zoom-in"},
+   "bo_goc": {"ten": "Khung bo góc (thẻ sản phẩm, người nói lộ viền quanh)", "slug": "rectangle", "size": 0.74, "rect_width": 0.88, "round_corner": 18, "feather": 2, "center_y": 0.05, "vao": "mini-zoom"},
+   "tron": {"ten": "Khung tròn giữa màn (cận sản phẩm)", "slug": "circle", "size": 0.5, "feather": 3, "center_y": 0.08, "vao": "zoom-in"},
    "chia_doi": {"ten": "Chia đôi màn hình (cảnh trám nửa trên, người nói nửa dưới)", "slug": "rectangle", "size": 0.5, "rect_width": 1.0, "round_corner": 0, "feather": 0, "center_y": 0.5, "vao": "slide-left"},
-   "tim":      {"ten": "Khung trái tim (dễ thương)", "slug": "heart", "size": 0.42, "feather": 3, "center_y": 0.08, "vao": "mini-zoom"}
+   "tim": {"ten": "Khung trái tim (dễ thương)", "slug": "heart", "size": 0.42, "feather": 3, "center_y": 0.08, "vao": "mini-zoom"},
+   "sao": {"ten": "Khung ngôi sao (dễ thương, quà tặng)", "slug": "stars", "size": 0.46, "feather": 3, "center_y": 0.08, "vao": "mini-zoom"},
+   "dai_phim": {"ten": "Dải ngang điện ảnh (cảnh trám là dải giữa, người nói lộ trên/dưới)", "slug": "filmstrip", "size": 0.42, "feather": 1, "center_y": 0.1, "vao": "fade-in"},
+   "cheo": {"ten": "Chia chéo (cảnh trám nửa trên lệch chéo)", "slug": "split", "rotation": 12, "feather": 1, "center_y": 0.1, "vao": "slide-left"},
+   "the_doc": {"ten": "Thẻ dọc bên phải (sản phẩm cạnh người nói)", "slug": "rectangle", "size": 0.6, "rect_width": 0.5, "round_corner": 22, "feather": 1, "center_x": 0.42, "center_y": 0.12, "vao": "slide-left"},
+   "doc_doi": {"ten": "Chia đôi dọc (cảnh trám nửa phải)", "slug": "rectangle", "size": 1.0, "rect_width": 0.5, "round_corner": 0, "feather": 0, "center_x": 0.5, "center_y": 0, "vao": "slide-left"},
+   "net_co": {"ten": "Vệt cọ (trẻ trung, làm đẹp)", "slug": "brush", "size": 0.6, "feather": 0, "center_y": 0.08, "vao": "fade-in"}
   },
-  "theo_phong_cach": {"sang_trong": ["bo_goc", "tron"], "nang_dong": ["bo_goc", "chia_doi", "tron"], "de_thuong": ["tron", "bo_goc", "tim"], "cong_nghe": ["bo_goc", "chia_doi"], "co_dien": ["bo_goc"]}
+  "theo_phong_cach": {"sang_trong": ["bo_goc", "tron", "dai_phim", "the_doc"], "nang_dong": ["bo_goc", "chia_doi", "tron", "the_doc", "cheo", "doc_doi"], "de_thuong": ["tron", "bo_goc", "tim", "sao"], "cong_nghe": ["bo_goc", "chia_doi", "cheo", "doc_doi"], "co_dien": ["bo_goc", "dai_phim"]}
  },
  "vai_kho_mac_dinh": {"hook": "H03", "y": "T07", "tu_khoa": "K02", "danh_sach": "T04", "mo_ta": "M07", "ten_sp": "N11", "gia": "K01", "cta": "N12", "uu_dai": "N02"},
  "nganh": {

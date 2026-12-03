@@ -101,7 +101,11 @@ skill cũng tự nhận bản sửa mới nhất trên GitHub. (Bộ cài cũng 
 - **Mặt nạ CapCut cho cảnh trám** (`scripts/mat_na.py`, ghi bằng `capcut mask`, mã từ `capcut enums --masks`): bo_goc (thẻ bo
   góc, người nói lộ viền) · tron (khung tròn, cận sản phẩm) · chia_doi (cảnh trám nửa khung, người nói nửa kia) · tim (dễ
   thương). THƯA: `mat_na_toi_da` (mặc định 1, giáo dục / tài chính 0, tối đa 2), ưu tiên cảnh `san_pham`, cảnh ≥ 2,5s, không ở
-  1s đầu, không 2 cảnh mặt nạ liền nhau; cảnh có mặt nạ tự thêm hoạt ảnh vào (lộ dần). Tắt: `"mat_na": false`; chọn kiểu:
+  1s đầu, không 2 cảnh mặt nạ liền nhau; cảnh có mặt nạ tự thêm hoạt ảnh vào (lộ dần).
+  **Thêm 03/12/2026 (đủ 9 loại mặt nạ của capcut-cli):** sao (ngôi sao) · dai_phim (dải ngang điện ảnh) · cheo (chia chéo 12°) ·
+  the_doc (thẻ dọc bên phải) · doc_doi (chia đôi dọc, cảnh trám nửa phải) · net_co (vệt cọ — CHỈ khi ép tay, chưa kiểm hiển thị
+  trong CapCut). Theo phong cách: sang_trong +dai_phim, the_doc · nang_dong +the_doc, cheo, doc_doi · de_thuong +sao · cong_nghe
+  +cheo, doc_doi · co_dien +dai_phim. Đã ghi thử cả 6 lên bản sao draft Kb4 (capcut mask OK); chưa xem trong CapCut. Tắt: `"mat_na": false`; chọn kiểu:
   `"mat_na_kieu": ["tron"]`; 1 cảnh: `broll[i]["mat_na"]: "tron" | false`. Yêu cầu "chia đôi màn hình", "khung tròn", "không
   mặt nạ" tự đổi. CHƯA làm mặt nạ có keyframe: cấu trúc chưa ai bắt được từ draft thật (capcut-cli #44) — ghi sai thì CapCut im
   lặng bỏ qua.

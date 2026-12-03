@@ -1,6 +1,6 @@
 ---
 name: edit-capcut-ai
-description: Dựng video bán hàng / review / KOC dọc 9:16 từ footage thô (1 clip người nói + vài clip cảnh trám sản phẩm) thành PROJECT CAPCUT SỬA ĐƯỢC + MP4 xem thử, theo hồ sơ thương hiệu (màu, logo, nút kêu gọi, nhãn pháp lý, từ cấm). Tự cắt vấp, chọn đoạn cảnh trám đẹp, chữ nhấn là chữ CapCut thật né người & sản phẩm, nhận diện nội dung từng câu để chọn phong cách chữ theo ngành (45 kiểu, 31 font OFL + 195 font UTM đủ dấu, kèm sẵn trong skill), chuyển động chữ, màu chữ nổi trên nền, cắt ghép đổi khung, chuyển cảnh + hiệu ứng cảnh + cảnh trám chuyển động từ thư viện CapCut, tiếng nhấn, giữ nguyên giọng và màu gốc (V2), kiểm luật quảng cáo, cập nhật TẠI CHỖ project đang góp ý. Dùng khi nói "dựng video này trong CapCut", "edit video bán hàng", "làm video KOC/review cho <thương hiệu>", "sửa lại project <tên>", hoặc /edit-capcut-ai.
+description: Dựng video bán hàng / review / KOC dọc 9:16 từ footage thô (1 clip người nói + vài clip cảnh trám sản phẩm) thành PROJECT CAPCUT SỬA ĐƯỢC + MP4 xem thử, theo hồ sơ thương hiệu (màu, logo, nút kêu gọi, nhãn pháp lý, từ cấm). Tự cắt vấp, chọn đoạn cảnh trám đẹp, chữ nhấn là chữ CapCut thật né người & sản phẩm, nhận diện nội dung từng câu để chọn phong cách chữ theo ngành (45 kiểu, 1.200 font đủ dấu kèm sẵn trong skill: Google OFL + UTM), chuyển động chữ, màu chữ nổi trên nền, cắt ghép đổi khung, chuyển cảnh + hiệu ứng cảnh + cảnh trám chuyển động từ thư viện CapCut, tiếng nhấn, giữ nguyên giọng và màu gốc (V2), kiểm luật quảng cáo, cập nhật TẠI CHỖ project đang góp ý. Dùng khi nói "dựng video này trong CapCut", "edit video bán hàng", "làm video KOC/review cho <thương hiệu>", "sửa lại project <tên>", hoặc /edit-capcut-ai.
 ---
 
 # Edit video bán hàng thành project CapCut (edit-capcut-ai) — PHIÊN BẢN V2
@@ -342,17 +342,22 @@ Chép `_mau.json` → `<ma>.json`, điền: `mau_chinh` / `mau_dam` / `mau_vien`
 11. **Nguyên tắc TikTok:** chữ trong vùng an toàn (y 220–1520, không sát mép phải); hook 3s đầu; nhãn "Hợp tác quảng cáo"; không từ cấm/claim y tế; số liệu chỉ từ `facts`; 9:16 1080×1920; -14 LUFS.
 12. **Sửa TẠI CHỖ project đang góp ý, không tạo v2/v3:** `--capcut` mặc định cập nhật project ghi trong `du-an.json` (`cap_nhat.py`: dựng vào `<tên>__moi`, chuyển bản cũ — không xoá — sang `projects/<du-an>/_draft-cu/`, giữ draft_id, sửa danh sách CapCut). Chỉ giữ 1 bản sao lưu gần nhất. `--moi` = tạo project mới (lần đầu). CapCut phải ĐÓNG HẲN (kể cả khay) — nhờ người dùng, không tự tắt. Ổ đĩa phải còn ≥ 2 GB; thiếu thì báo, không tự xoá project khác.
 
-## FONT KÈM SKILL — KHÔNG CẦN CÀI FONT VÀO CAPCUT (03/12/2026)
-Mọi font nằm trong `fonts/` của skill: 34 font OFL + **195 font UTM** (`fonts/utm/`, bảng mẫu `fonts/utm/bang-font-utm.jpg` — XEM
-bảng này khi chọn font). Khi dựng, font được chép vào `projects/<dự án>/font/` và draft trỏ thẳng tới file đó -> máy nào có skill mở
-project là đúng font, không cài gì vào CapCut / Windows.
-- Đổi font 1 chữ nhấn (kiểu kho TTxx / kho team): `"font": "UTM Avo"` trong mục `nhan`. Cả video: `"font_chu": "UTM Bebas"` trong
-  `cau-hinh.json`. Gọi theo tên file không đuôi, không phân biệt hoa thường (`kho_text.tim_font`). Sai tên -> in "! Không có font" và giữ font của kiểu.
-- Kiểu kho team từng dùng font UTM (vd UTM Flavour) nay giữ đúng font gốc thay vì đổi sang Be Vietnam Pro.
+## FONT KÈM SKILL — 1.200 FONT, KHÔNG CẦN CÀI FONT VÀO CAPCUT (03/12/2026)
+Mọi font nằm trong `fonts/`: 34 font OFL gốc + **972 font Google Fonts** (OFL, 507 họ có tiếng Việt, mỗi họ tối đa 3 độ đậm, bỏ font
+Trung/Nhật/Hàn nặng) xếp nhóm `fonts/google/{khong-chan,co-chan,viet-tay,trang-tri,go-may}/` + **195 font UTM** (`fonts/utm/`).
+Danh sách + tên gọi: `fonts/DANH-SACH-FONT.md`; bảng mẫu mỗi nhóm `fonts/<nhóm>/bang-font*.jpg` — XEM bảng khi chọn font.
+Khi dựng, font được chép vào `projects/<dự án>/font/` và draft trỏ thẳng tới file đó -> máy nào có skill mở project là đúng font.
+- Đổi font 1 chữ nhấn (kiểu kho TTxx / kho team): `"font": "<tên>"` trong mục `nhan`; cả video: `"font_chu": "<tên>"` trong `cau-hinh.json`.
+  Tên: "Dancing Script", "Phudu 900" (số = độ đậm; không ghi lấy 700 hoặc đậm nhất), "UTM Avo"; không phân biệt hoa thường
+  (`kho_text.tim_font`). Sai tên -> in "! Không có font" và giữ font của kiểu.
+- Kiểu kho team dùng font không kèm skill (Phudu-Black, LexendDeca-SemiBold, Inter, Montserrat-ExtraBold, UTM Flavour…) nay tự lấy đúng họ
+  + độ đậm gần nhất trong kho, chỉ đổi sang Be Vietnam Pro khi không có họ đó (vd SVN-Gilroy).
+- Thêm font: chép .ttf vào `fonts/<nhóm>/` rồi chạy `PY -X utf8 scripts/font_kho.py` (kiểm đủ dấu — thiếu thì chuyển sang
+  `fonts/_thieu-dau/`, viết lại fonts.css, bảng mẫu, danh sách).
 - Font UTM THIẾU vài dấu câu (– — “ ” ‘ ’ •): ký tự thiếu hiện thành dòng quảng cáo "Font chữ UTM sử dụng bảng mã Unicode…". Skill tự đổi
   sang dấu thường (`kho_text.UTM_DAU`) cả trong CapCut lẫn bản xem thử. Không dùng "…" với font UTM — viết "...".
-- Bản quyền: font UTM KHÔNG phải OFL (nhiều font là bản Việt hoá font thương mại). Người dùng chọn đưa vào repo riêng tư 03/12/2026, tự chịu
-  rủi ro. KHÔNG đưa font UTM vào bản thương mại TechPro Edit AI khi chưa có giấy phép.
+- Bản quyền: font Google là OFL (dùng thương mại được). Font UTM KHÔNG phải OFL — người dùng chọn đưa vào repo riêng tư 03/12/2026, tự chịu
+  rủi ro; KHÔNG dùng font UTM trong bản thương mại TechPro Edit AI khi chưa có giấy phép.
 
 ## CHỮ TẦNG — chữ nhấn có thiết kế, không còn "cơ bản" (02/12/2026, mặc định bật)
 Người dùng: "text edit cho video vẫn cơ bản lắm". Mỗi chữ nhấn kiểu kho (TTxx / kho team) giờ là 1 thiết kế nhiều tầng, VẪN là

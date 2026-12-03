@@ -11,3 +11,5 @@ projects/
 *.npz
 thuong-hieu/*.local.json
 models/
+# font thiếu dấu tiếng Việt (font_kho.py)
+fonts/_thieu-dau/

@@ -101,20 +101,77 @@ def _bang():
     return out
 
 
+_KHOA = lambda s: re.sub(r"[^0-9a-zà-ỹđ]+", "", s.lower())
+_IDX = None
+
+
+def _chi_muc():
+    """{khoá tên: [đường dẫn tương đối trong fonts/]}: font gốc + mọi thư mục con (utm/, google/<nhóm>/)."""
+    global _IDX
+    if _IDX is None:
+        _IDX = {}
+        for f in sorted(FONTS.rglob("*.[ot]tf")):
+            rel = f.relative_to(FONTS).as_posix()
+            ks = {_KHOA(f.stem), _KHOA(f.name)}
+            m = re.match(r"(.+)-(\d{3})$", f.stem)            # google: <họ>-<độ đậm>.ttf -> gọi được bằng tên họ
+            if m:
+                ks.add(_KHOA(m.group(1)))
+            for k in ks:
+                _IDX.setdefault(k, []).append(rel)
+    return _IDX
+
+
 def tim_font(ten):
-    """Tên font người dùng gọi ("UTM Avo", "utm avo.ttf", "anton") -> tên file trong fonts/ (font UTM: "utm/<file>") hoặc None."""
+    """Tên font người dùng gọi ("UTM Avo", "Dancing Script", "Montserrat 900", "anton.ttf") -> đường dẫn tương đối trong fonts/
+    (font gốc: "anton.ttf", UTM: "utm/UTM Avo.ttf", Google: "google/viet-tay/dancing-script-700.ttf") hoặc None.
+    Tên họ có nhiều độ đậm: lấy 700 (chữ nhấn), không có thì đậm nhất; ghi số ("Montserrat 900") để chọn độ đậm."""
     if not ten:
         return None
     b = os.path.basename(str(ten)).strip()
-    for d, pre in ((FONTS, ""), (FONTS / "utm", "utm/")):
-        if (d / b).exists():
-            return pre + b
-    k = os.path.splitext(b)[0].lower().replace("_", " ").strip()
-    for d, pre in ((FONTS, ""), (FONTS / "utm", "utm/")):
-        for f in d.glob("*.[ot]tf"):
-            if f.stem.lower().replace("_", " ") == k:
-                return pre + f.name
-    return None
+    if (FONTS / b).exists():
+        return b
+    idx = _chi_muc()
+    k = _KHOA(os.path.splitext(b)[0] if b.lower().endswith((".ttf", ".otf")) else b)
+    ds = idx.get(k)
+    if not ds:
+        m = re.match(r"(.+?)(\d{3})$", k)
+        if m and idx.get(m.group(1)):
+            ds = [x for x in idx[m.group(1)] if x.rsplit(".", 1)[0].endswith("-" + m.group(2))] or idx[m.group(1)]
+    w_muon = None
+    if not ds:                                          # "Phudu-Black.ttf", "LexendDeca-SemiBold" (font kho team) -> họ + độ đậm gần nhất
+        st = os.path.splitext(b)[0] if b.lower().endswith((".ttf", ".otf")) else b
+        m = re.match(r"(.+?)[-_ ]?(thin|extralight|light|regular|medium|semibold|extrabold|bold|black|heavy)(?:[-_ ]?italic)?$", st, re.I)
+        if m and idx.get(_KHOA(m.group(1))):
+            ds = idx[_KHOA(m.group(1))]
+            w_muon = {"thin": 100, "extralight": 200, "light": 300, "regular": 400, "medium": 500, "semibold": 600,
+                      "bold": 700, "extrabold": 800, "black": 900, "heavy": 900}[m.group(2).lower()]
+    if not ds:
+        return None
+    goc = [x for x in ds if "/" not in x]                # font gốc của skill trước
+    if goc and w_muon is None:
+        return goc[0]
+    if len(ds) == 1:
+        return ds[0]
+    def _w(x):
+        m = re.search(r"-(\d{3})\.[ot]tf$", x)
+        return int(m.group(1)) if m else 400
+    if w_muon:
+        return min(ds, key=lambda x: (abs(_w(x) - w_muon), "/" not in x))
+    return next((x for x in ds if _w(x) == 700), max(ds, key=_w))
+
+
+def ten_goi(rel):
+    """Tên ngắn để gọi font (hiện trên bảng mẫu): UTM giữ tên file; Google: "Dancing Script 700"."""
+    st = Path(rel).stem
+    m = re.match(r"(.+)-(\d{3})$", st)
+    if "google/" in rel and m:
+        return m.group(1).replace("-", " ").title() + " " + m.group(2)
+    return st
+
+
+def ho_css(rel):
+    """Họ font trong fonts.css (bản xem thử) cho font ở thư mục con."""
+    return "F " + Path(rel).stem.replace("'", "")
 
 
 # font UTM thiếu vài dấu câu: ký tự thiếu hiện thành dòng quảng cáo "Font chữ UTM sử dụng bảng mã Unicode…" -> đổi sang dấu thường

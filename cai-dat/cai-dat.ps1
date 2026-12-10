@@ -41,9 +41,23 @@ if ($coClaude) { Ok "Claude (desktop / Claude Code)" } else {
     if (-not $KiemTra) { Canh "Mở app Claude, đăng nhập tài khoản công ty, rồi vào tab Code" }
 }
 if (CoLenh git) { Ok "Git" } else { CaiWinget "Git.Git" "Git" }
-$py = $null
-foreach ($c in @("py", "python")) { if (CoLenh $c) { $py = $c; break } }
-if ($py) { Ok "Python ($py)" } else { CaiWinget "Python.Python.3.12" "Python 3.12"; $py = "py" }
+# Python THẬT: bỏ qua lối tắt "python" của Microsoft Store (WindowsApps) — nó không chạy được, chỉ mở Store.
+function TimPython {
+    $ds = @("py", "python", (Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"),
+            (Join-Path $env:ProgramFiles "Python312\python.exe"))
+    foreach ($c in $ds) {
+        $g = Get-Command $c -ErrorAction SilentlyContinue
+        if (-not $g -or $g.Source -like "*WindowsApps*") { continue }
+        try { $v = if ($c -eq "py") { & py -3 -c "import sys;print(sys.version_info[0])" 2>$null } else { & $g.Source -c "import sys;print(sys.version_info[0])" 2>$null } } catch { $v = $null }
+        if ("$v".Trim() -eq "3") { if ($c -eq "py") { return "py" } else { return $g.Source } }
+    }
+    return $null
+}
+$py = TimPython
+if ($py) { Ok "Python ($py)" } else {
+    CaiWinget "Python.Python.3.12" "Python 3.12"; LamMoiPath; $py = TimPython
+    if ($py) { Ok "Python ($py)" } else { throw "Đã cài Python nhưng chưa dùng được. Đóng cửa sổ này, mở lại rồi chạy lại bộ cài." }
+}
 if (CoLenh node) { Ok "Node.js" } else { CaiWinget "OpenJS.NodeJS.LTS" "Node.js" }
 if (CoLenh ffmpeg) { Ok "ffmpeg" } else { CaiWinget "Gyan.FFmpeg" "ffmpeg" }
 $coChrome = (Test-Path "$env:ProgramFiles\Google\Chrome\Application\chrome.exe") -or (Test-Path "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") -or (Test-Path "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe")
@@ -76,8 +90,9 @@ Buoc "3. Thư viện Python (môi trường riêng .venv)"
 $venvPy = Join-Path $ThuMuc ".venv\Scripts\python.exe"
 if (-not $KiemTra) {
     if (-not (Test-Path $venvPy)) {
-        if ($py -eq "py") { & py -3 -m venv (Join-Path $ThuMuc ".venv") } else { & python -m venv (Join-Path $ThuMuc ".venv") }
+        if ($py -eq "py") { & py -3 -m venv (Join-Path $ThuMuc ".venv") } else { & $py -m venv (Join-Path $ThuMuc ".venv") }
     }
+    if (-not (Test-Path $venvPy)) { throw "Không tạo được môi trường Python (.venv). Chụp màn hình gửi quản lý." }
     & $venvPy -m pip install --upgrade pip -q
     & $venvPy -m pip install -r (Join-Path $ThuMuc "requirements.txt") -q
 }

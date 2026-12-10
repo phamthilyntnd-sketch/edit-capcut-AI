@@ -387,6 +387,13 @@ def phan_tich(P, argv):
         print("(hội thoại: không khớp kịch bản từng câu — chỉ dùng luật cat_vap)")
     else:
         print("! Chưa có kịch bản (kich-ban.txt / cau-hinh \"kich_ban\") — bỏ qua phần khớp kịch bản")
+    # NÓI LẠI kiểu biên tập viên (noi_lai.py, 10/12/2026): bắt đầu lại cùng câu trong 20s -> bỏ trọn lần hỏng, giữ lần sau
+    import noi_lai
+    nl = noi_lai.tim(W, bo, ly_do)
+    if nl:
+        print(f"== Nói lại: {len(nl)} chỗ")
+        for a_, b_, x_, y_ in nl:
+            print(f"  {a_:.1f}-{b_:.1f}s bỏ «{x_[:70]}» -> giữ «{y_[:40]}…»")
     cat_tieng = do_tieng(W, bo, db, thr, tu, den)
     if not U:
         U, cur = [], 0

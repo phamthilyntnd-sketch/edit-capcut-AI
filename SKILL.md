@@ -520,7 +520,10 @@ slogan / kêu gọi); câu Whisper nghe sai nặng có thể ra "câu nối" →
    b. `PY -I SK/scripts/cat_sach.py projects/<du-an> [--tu <giây>] [--hoi-thoai]` → (1) nghe lại riêng các câu có từ dài bất
       thường (Whisper nuốt chỗ vấp) và siết mốc từng từ theo tiếng thật; (2) mọi luật của `cat_vap.py`; (3) **khớp kịch bản**:
       mỗi câu kịch bản giữ LẦN NÓI ĐẦY ĐỦ CUỐI CÙNG, bỏ các lần khác (kể cả nói lại bằng câu chữ khác) + lời ngoài lề ngắn,
-      kéo lại chữ đầu câu bị gán lệch; (4) **dò bằng tiếng thật**: vùng có tiếng mà không thành chữ, 1 từ bị lắp ("sả… sản"),
+      kéo lại chữ đầu câu bị gán lệch; (3b) **NÓI LẠI kiểu biên tập viên** (`noi_lai.py`, 10/12/2026 — người dùng "còn
+      vấp, nói lại"): ở mỗi chỗ bắt đầu cụm lời, tìm lùi 20s lần nói trước mở đầu gần như cùng câu (đúng thứ tự ≥ 75% từ,
+      ≥ 3 từ, có từ nội dung; bỏ dấu + gộp lỗi nghe x/s, tr/ch, gi/d/r) → bỏ TRỌN lần hỏng, giữ lần sau; chạy cả khi không
+      có kịch bản; luật cũ "câu trùng ý" bám vào lần nói đã bỏ thì được gỡ. Đo bằng `danh_gia_cat.py` trên 5 video đã duyệt tay (ĐỦ / SẠCH, trước → sau): Túi 84,9/89,1 → 100/96,3 · KB4 87,8/83,8 → 100/100 · KB5, T5 giữ 100/100 · O5 giữ 99,2/96,4; (4) **dò bằng tiếng thật**: vùng có tiếng mà không thành chữ, 1 từ bị lắp ("sả… sản"),
       từ kéo dài / ậm ừ ("em… ờờ") → cắt cứng (`cat_tieng`). Ra `cat/bang-cat.md` + `cat/de-xuat.json`.
    c. **AI ĐỌC `cat/bang-cat.md`** như người dựng: câu kịch bản THIẾU, câu bỏ dở, lời ngoài lề có đáng giữ (dòng ⚠xem),
       chỗ cắt làm mất nghĩa → sửa `don_vi[].giu` (`giu` / `bo` / `mot_phan`) trong `cat/de-xuat.json`.

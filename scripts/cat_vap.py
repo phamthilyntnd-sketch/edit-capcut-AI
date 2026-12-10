@@ -184,6 +184,8 @@ def main(argv=None, segs=None, tra_ve=False):
             danh(i0, i1 + 1, "câu lẻ ngắn giữa 2 khoảng lặng (nói ngoài kịch bản?)")
     trung, lan_sau = [], set()
     for k, (i0, i1, tx) in enumerate(SG):
+        if all(bo[x] for x in range(i0, i1 + 1)):
+            continue                     # câu đã bỏ (lần nói hỏng) -> không dùng nó để bỏ câu khác
         for k2 in range(k + 1, len(SG)):
             j0, j1, tx2 = SG[k2]
             a_, b_ = [W[x]["n"] for x in range(i0, i1 + 1)], [W[x]["n"] for x in range(j0, j1 + 1)]

@@ -34,6 +34,27 @@ Khi CapCut của người dùng không mở được: làm ảnh minh hoạ bằ
 ghép + chuyển cảnh), `bang_tai_nguyen.py` (tài nguyên CapCut từng lớp), `so_mau.py` (màu chữ trước / sau), `demo_kho.py`
 (kho kiểu chữ); trang chữ động: `skill-chu-2026/demo_motion.py`.
 
+## GÓI HIỆU ỨNG ĐỘNG — bản riêng kiểu video người nói hiện đại, TRONG CAPCUT (10/12/2026)
+Người dùng: "cần các hiệu ứng video của Mike, tạo 1 bản riêng" → chọn: ra project CapCut sửa được; cả 4 phần. Mã TỰ VIẾT
+(`scripts/hieu_ung_dong.py`), KHÔNG chép mã / thiết kế / tài nguyên Mike. Bật: `"hieu_ung_dong": true` trong cau-hinh.json
+(hoặc `{"sau_dau": true, "phu_de": true, "the": true, "chia_khung": true}` bật từng phần). Mỗi phần là track riêng để sửa / tắt:
+- **Chữ sau đầu** (`Chu sau dau` + `Nguoi tach nen`): lấy từ chữ nhấn AI đã viết (≤ 2 dòng, ≤ 13 ký tự/dòng, không "?"),
+  tối đa 3, cách ≥ 6s, sau thumbnail, không khi có cảnh trám; chữ đó rời track chữ nhấn. Đầu người che ~15–20% chân chữ.
+  Người nói tách nền bằng u2net trên máy → clip nền màu khoá (xanh lá / hồng / xanh dương, màu ít gặp nhất) đặt TRÊN chữ,
+  khoá màu bằng Chroma key CapCut. AI tự chọn: `"sau_dau": [{"khi": "<cụm lời>", "chu": "CHỮ"}]`.
+- **Phụ đề động ở ngực** (`Phu de dong`): nhóm 1–2 dòng theo nhịp nói, 1 từ nhấn màu thương hiệu to hơn, hiện kiểu xoay
+  vòng, giữ tới nhóm sau. Mặc định ở ngực; dời đi khi đè mặt (cấm) hoặc đè chữ khác đang hiện. `"phu_de_y": -0.32`.
+- **Thẻ đồ hoạ** (`The do hoa…`): "so" (nhãn + số lớn, nền trắng bo góc, bật lên) cho câu có số + đơn vị; "ds" (danh sách,
+  từng viên màu trượt vào đúng lúc nói) cho câu liệt kê ≥ 3 mục. Số chỉ lấy từ lời nói. AI viết tay được: `"the": [...]`
+  (xem đầu file hieu_ung_dong.py).
+- **Chia khung + chuyển cảnh**: cảnh trám QUAY NGANG → thẻ cảnh trám nửa trên, bản sao người nói dời xuống nửa dưới, nền
+  màu đậm thương hiệu (`broll[i]["chia_khung"]: true/false` để ép). Cảnh trám dọc: xen kẽ phóng vào (1.15→1) / thu nhỏ rời đi
+  (→0.6 + mờ) bằng keyframe, kèm whoosh / whip (track `SFX dong`). Cảnh chia khung không nhận mặt nạ.
+- Bản MP4 xem thử của dung.py CHƯA vẽ các lớp này — xem trong CapCut. Đã thử 10/12 trên bản sao Túi và KB4 (draft
+  "TUI HIEU UNG DONG (thu)", "KB4 HIEU UNG DONG (thu)"): lint 0 lỗi, khoá màu 3/3, hoạt ảnh chữ đủ. CHƯA xem trong CapCut
+  (khoá màu + cỡ chữ thật cần người dùng mở kiểm). Chia khung chưa thử được (chưa có video có cảnh trám ngang).
+- Sửa kèm: `may.json` có BOM (bộ cài Windows ghi) làm skill không đọc được → không tách người cho bố cục chữ; nay đọc utf-8-sig.
+
 ## BƯỚC 0 — LUÔN DÙNG BẢN MỚI NHẤT
 Trước khi làm bất cứ việc gì: `git -C SK pull --ff-only -q` (im lặng; lỗi mạng thì bỏ qua và làm tiếp). Nhờ vậy máy nào dùng
 skill cũng tự nhận bản sửa mới nhất trên GitHub. (Bộ cài cũng đặt lịch tự cập nhật khi mở máy + mỗi 2 giờ.)

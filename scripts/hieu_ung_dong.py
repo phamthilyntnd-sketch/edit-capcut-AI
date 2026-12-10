@@ -1,0 +1,713 @@
+"""HIỆU ỨNG ĐỘNG (10/12/2026) — gói hiệu ứng kiểu video người nói hiện đại, TỰ VIẾT cho edit-capcut-ai, ghi thẳng vào
+project CapCut (mọi chữ là chữ CapCut thật, sửa được). Lấy cảm hứng từ các kiểu dựng phổ biến (chữ sau đầu, phụ đề động,
+thẻ đồ hoạ, chia khung) — KHÔNG chứa mã, thiết kế hay tài nguyên của skill Mike (giấy phép Mike cấm chép / phát tán).
+
+Bật trong cau-hinh.json:  "hieu_ung_dong": true            (cả 4 phần)
+                          "hieu_ung_dong": {"sau_dau": true, "phu_de": true, "the": true, "chia_khung": true}
+Tuỳ chỉnh (AI đọc noi-dung.md rồi viết, thiếu thì máy tự chọn):
+  "sau_dau": [{"khi": "<cụm lời>", "chu": "CHỮ TO"}]            chữ to nằm SAU đầu người nói (2–3 lần / video)
+  "the":     [{"khi": "<cụm lời>", "kieu": "so", "nhan": "KÍCH THƯỚC", "so": "20×15×7 cm"},
+              {"khi": "<cụm lời>", "kieu": "ds", "tieu_de": "3 MÀU", "muc": [["đen","đen"], ["trắng","trắng"], ["hồng","hồng"]]}]
+              (ds: mỗi mục = [chữ hiện, từ trong lời để hiện đúng lúc nói])
+  "phu_de_y": -0.32                                              vị trí phụ đề (âm = nửa dưới)
+  broll[i]["chia_khung"]: true | false                          ép / cấm chia khung cho 1 cảnh trám
+
+1. CHỮ SAU ĐẦU: chữ rất to, 1 dòng, đặt sao cho đầu người che 10–20% phần dưới chữ. Người nói được tách nền bằng u2net
+   (trên máy) thành clip nền màu khoá (xanh lá / hồng / xanh dương — màu ít gặp nhất trong khung) đặt ở lớp
+   "Nguoi tach nen" TRÊN lớp chữ, khoá màu bằng Chroma key của CapCut. Không đặt khi đang có cảnh trám.
+2. PHỤ ĐỀ ĐỘNG Ở NGỰC: nhóm 1–2 dòng theo nhịp nói (ngắt ở dấu câu / chỗ ngừng), mỗi nhóm 1 TỪ NHẤN màu thương hiệu
+   to hơn, hiện kiểu khác nhau xoay vòng, giữ tới nhóm sau (không trống giữa câu). Ẩn khi chữ nhấn đang ở nửa dưới.
+3. THẺ ĐỒ HOẠ: "so" = nhãn nhỏ + con số lớn trên nền trắng bo góc, bật lên; "ds" = danh sách, mỗi mục là 1 viên màu
+   trượt vào ĐÚNG LÚC nói tới. Tự tìm: câu có số + đơn vị, câu liệt kê >= 3 mục. Số chỉ lấy từ lời nói.
+4. CHIA KHUNG + CHUYỂN CẢNH: cảnh trám NGANG -> thẻ cảnh trám nửa trên, người nói dời xuống nửa dưới (bản sao người nói ở
+   lớp riêng, nền màu đậm thương hiệu). Cảnh trám dọc phủ kín: xen kẽ "phóng vào" (1.15 -> 1) và "thu nhỏ rời đi"
+   (1 -> 0.6 + mờ) bằng keyframe CapCut, kèm tiếng whoosh.
+"""
+import json
+import os
+import re
+import subprocess
+import unicodedata
+import wave
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+W, H = 1080, 1920
+FPS = 30
+PX = 5.2                      # px / cỡ chữ CapCut (giống chu.PX_PER_SIZE)
+PHO = set("""và với cho của là thì mà nhé nha nhá này đấy đây đó ạ ơi luôn rồi cũng các những một cái chiếc rất lắm quá
+cực kỳ khi nên vì nếu như thế nào em anh chị mình bạn mọi người các bà chúng ta có được không đã đang sẽ vẫn còn ra vào
+lên xuống đi về tới để trong ngoài trên dưới hơn nhất hay hoặc thật là luôn đấy nhỉ hả ấy""".split())
+ANIM_PHU_DE = ["slide-up", "pop-up", "zoom-in", "wipe-right"]
+
+
+def _bat(cfg):
+    v = cfg.get("hieu_ung_dong")
+    if not v:
+        return {}
+    phan = {"sau_dau": True, "phu_de": True, "the": True, "chia_khung": True}
+    if isinstance(v, dict):
+        phan.update({k: bool(x) for k, x in v.items() if k in phan})
+    return phan
+
+
+def _y(px_center):
+    """px tâm (từ trên xuống) -> toạ độ CapCut (-1..1, dương = lên trên)."""
+    return round((H / 2 - px_center) / (H / 2), 4)
+
+
+def _bd(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").replace("đ", "d")
+
+
+def _wav_dur(p):
+    try:
+        with wave.open(str(p)) as w:
+            return w.getnframes() / w.getframerate()
+    except Exception:
+        return 0.5
+
+
+# ------------------------------------------------------------------ dữ liệu chung
+def _tu_timeline(P, pieces):
+    """Từ (giữ lại sau cắt) kèm mốc trên timeline: [{w, s, e, ts, te, i(piece)}]."""
+    src = P / "cat" / "transcript-sach.json"
+    segs = json.loads((src if src.exists() else P / "transcript.json").read_text(encoding="utf-8"))
+    out = []
+    for gi, sg in enumerate(segs):
+        for w in sg.get("words", []):
+            mid = (w["s"] + w["e"]) / 2
+            for i, p in enumerate(pieces):
+                if p["s"] <= mid <= p["e"]:
+                    out.append({"w": w["w"].strip(), "s": w["s"], "e": w["e"], "g": gi, "i": i,
+                                "ts": p["o"] + max(0.0, w["s"] - p["s"]), "te": p["o"] + min(p["e"], w["e"]) - p["s"]})
+                    break
+    out.sort(key=lambda x: x["ts"])
+    return out
+
+
+def _mat_nguoi(P):
+    f = P / "_nguoi.npz"
+    if not f.exists():
+        return None
+    return np.load(f)["m"]          # (N, 320, 180) bool, 5 khung/giây trên timeline
+
+
+def _dinh_dau(person, a, b):
+    """Đỉnh đầu cao nhất (px từ trên) trong khoảng timeline a..b; None nếu không thấy người."""
+    if person is None or not len(person):
+        return None
+    i0, i1 = int(a * 5), max(int(a * 5) + 1, int(b * 5))
+    ds = []
+    for m in person[i0:min(i1, len(person))]:
+        cot = m[:, 45:135]                          # vùng giữa khung
+        rows = np.where(cot.sum(1) >= 6)[0]
+        if rows.size:
+            ds.append(rows[0] * 6)
+    return int(min(ds)) if ds else None
+
+
+def _che(person, a, b, x0, y0, x1, y1):
+    """Tỉ lệ hộp chữ bị người che (lớn nhất qua các khung)."""
+    if person is None:
+        return 0.0
+    i0, i1 = int(a * 5), max(int(a * 5) + 1, int(b * 5))
+    gx0, gy0, gx1, gy1 = max(0, x0 // 6), max(0, y0 // 6), min(180, x1 // 6 + 1), min(320, y1 // 6 + 1)
+    if gx1 <= gx0 or gy1 <= gy0:
+        return 0.0
+    return float(max((m[gy0:gy1, gx0:gx1].mean() for m in person[i0:min(i1, len(person))]), default=0.0))
+
+
+def _trong_canh_tram(broll, a, b):
+    return any(x["start"] - 0.05 < b and a < x["start"] + x["duration"] + 0.05 for x in broll)
+
+
+# ------------------------------------------------------------------ 2. phụ đề động
+def _ban_do_roi(P, person):
+    """Bản đồ 'không nên đặt chữ' theo thời gian (5 khung/giây, 320x180): mặt = 1, vùng nhiều chi tiết (sản phẩm, tay,
+    hoa văn) = độ rối 0..1. Tường / nền trơn ~ 0."""
+    f = P / "_nhap_bo_cuc.npz"
+    if not f.exists():
+        return None
+    fr = np.load(f)["f"].astype(np.float32).mean(-1)
+    gx = np.abs(np.diff(fr, axis=2, prepend=fr[:, :, :1]))
+    gy = np.abs(np.diff(fr, axis=1, prepend=fr[:, :1, :]))
+    roi = np.clip((gx + gy) / 40.0, 0, 1)
+    if person is not None and len(person) == len(roi):
+        import bo_cuc
+        mat = np.array([bo_cuc.face_zone(m) for m in person])
+        roi = np.maximum(roi, mat.astype(np.float32) * 3)
+    return roi
+
+
+def _diem_vung(ban_do, a, b, y0, y1):
+    if ban_do is None:
+        return 0.0
+    i0, i1 = int(a * 5), max(int(a * 5) + 1, int(b * 5))
+    v = ban_do[i0:min(i1, len(ban_do)), max(0, int(y0) // 6):int(y1) // 6 + 1, 20:160]
+    return float(v.mean() + 5 * (v >= 3).mean()) if v.size else 0.0   # đè mặt: phạt rất nặng
+
+
+
+def phu_de(P, cfg, words, fix, mau, y_mac_dinh, an):
+    """-> [{text, a, b, nhan:(i0,i1) | None}] nhóm phụ đề."""
+    nhom, cur = [], []
+    for k, w in enumerate(words):
+        if cur:
+            gap = w["ts"] - cur[-1]["te"]
+            dai = sum(len(x["w"]) + 1 for x in cur) + len(w["w"])
+            if gap > 0.55 or dai > 30 or re.search(r"[.?!…]$", cur[-1]["w"]) or (dai > 18 and re.search(r",$", cur[-1]["w"])):
+                nhom.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        nhom.append(cur)
+    out = []
+    for j, g in enumerate(nhom):
+        toks = [re.sub(r"[.?!…,;:]+$", "", x["w"]) for x in g]
+        toks = [t for t in toks if t]
+        if not toks:
+            continue
+        txt = fix(" ".join(toks))
+        dau_cau = j == 0 or re.search(r"[.?!…]$", nhom[j - 1][-1]["w"]) or g[0]["ts"] - nhom[j - 1][-1]["te"] > 0.8
+        if not dau_cau and txt and not g[0]["w"][:1].isupper():
+            txt = txt[0].lower() + txt[1:]
+        toks = txt.split()
+        if len(txt) > 16 and len(toks) >= 3:              # 2 dòng cân nhau
+            best = min(range(1, len(toks)), key=lambda c: abs(len(" ".join(toks[:c])) - len(" ".join(toks[c:]))))
+            txt = " ".join(toks[:best]) + "\n" + " ".join(toks[best:])
+        a = g[0]["ts"] - 0.04
+        b = (nhom[j + 1][0]["ts"] - 0.04) if j + 1 < len(nhom) and nhom[j + 1][0]["ts"] - g[-1]["te"] < 0.9 else g[-1]["te"] + 0.25
+        # từ nhấn: số trước, rồi từ nội dung dài nhất
+        cand = [(1 if re.search(r"\d", t) else 0, len(_bd(t)), i) for i, t in enumerate(txt.replace("\n", " ").split())
+                if _bd(re.sub(r"\W", "", t)) and t.lower() not in PHO]
+        nhan = None
+        if cand:
+            _, _, i = max(cand)
+            flat = txt.replace("\n", " ").split()
+            pos = len(" ".join(flat[:i])) + (1 if i else 0)
+            nhan = (pos, pos + len(flat[i]))
+        out.append({"text": txt, "a": round(max(0.0, a), 3), "b": round(b, 3), "nhan": nhan})
+    # gộp nhóm quá ngắn (< 0,7s) vào nhóm trước nếu vừa
+    gon = []
+    for x in out:
+        if gon and x["b"] - x["a"] < 0.7 and len(gon[-1]["text"]) + len(x["text"]) <= 30 and "\n" not in gon[-1]["text"]:
+            p = gon[-1]
+            p["text"], p["b"] = p["text"] + "\n" + x["text"], x["b"]
+            continue
+        gon.append(x)
+    return [x for x in gon if not any(a0 < x["b"] and x["a"] < b0 for a0, b0 in an)]
+
+
+# ------------------------------------------------------------------ 1. chữ sau đầu
+def chon_sau_dau(P, cfg, words, nd, broll, fix, toi_da=3, nhan_ngan=(), ban=(), tu_giay=0.0):
+    ep = cfg.get("sau_dau")
+    out = []
+    if ep:
+        for x in ep:
+            t0 = _tim(words, x.get("khi", ""))
+            if t0 is not None:
+                out.append({"chu": x["chu"].upper(), "a": t0, "b": _het_cau(words, t0)})
+    elif nhan_ngan:
+        out = [dict(x) for x in nhan_ngan]
+    elif cfg.get("sau_dau_tu_chon"):
+        ung = [c for c in nd or [] if ("sau đầu" in (c.get("mike") or "") or c.get("vai") == "hook")]
+        ung.sort(key=lambda c: (not c.get("chon_mike"), c["a"]))
+        for c in ung:
+            t0 = _tim(words, c["text"][:30])
+            if t0 is None:
+                continue
+            tu = [t for t in re.findall(r"\w+", c["text"]) if t.lower() not in PHO and len(t) >= 3]
+            if not tu:
+                continue
+            # 1–2 từ nội dung dài nhất, giữ thứ tự trong câu
+            chon = sorted(sorted(tu, key=lambda t: -len(_bd(t)))[:2], key=lambda t: c["text"].find(t))
+            out.append({"chu": fix(" ".join(chon)).upper(), "a": t0, "b": _het_cau(words, t0)})
+    kq = []
+    for x in sorted(out, key=lambda x: x["a"]):
+        x["b"] = min(x["b"], x["a"] + 3.0)
+        if x["b"] - x["a"] < 1.0 or x["a"] < tu_giay or _trong_canh_tram(broll, x["a"], x["b"]):
+            continue
+        if any(a0 < x["b"] and x["a"] < b0 for a0, b0 in ban if (a0, b0) != x.get("_khoang")):
+            continue
+        if kq and x["a"] - kq[-1]["b"] < 6.0:
+            continue
+        kq.append(x)
+        if len(kq) >= toi_da:
+            break
+    return kq
+
+
+def _tim(words, cum):
+    t = [_bd(x) for x in re.findall(r"\w+", cum)][:6]
+    if not t:
+        return None
+    ws = [_bd(re.sub(r"\W", "", w["w"])) for w in words]
+    for k in range(len(words)):
+        if ws[k:k + len(t)] == t or (len(t) >= 3 and ws[k:k + 3] == t[:3]):
+            return round(words[k]["ts"] - 0.05, 3)
+    return None
+
+
+def _het_cau(words, t0):
+    ks = [k for k, w in enumerate(words) if w["ts"] >= t0 - 0.06]
+    if not ks:
+        return t0 + 1.5
+    k = ks[0]
+    while k + 1 < len(words) and words[k + 1]["ts"] - words[k]["te"] < 0.6 and not re.search(r"[.?!…]$", words[k]["w"]):
+        k += 1
+    return round(words[k]["te"] + 0.2, 3)
+
+
+def dat_sau_dau(x, person):
+    """Cỡ + vị trí chữ: đầu người che 10–20% phần dưới chữ, không lên quá vùng an toàn trên (y >= 230)."""
+    dong = x["chu"].split("\n")
+    n = max(len(d) for d in dong)
+    px = int(min(230 if len(dong) == 1 else 170, 960 / max(1, n * 0.74)))
+    h = int(px * 1.15 * len(dong))
+    w = int(min(1040, n * px * 0.74))
+    x0, x1 = (W - w) // 2, (W + w) // 2
+    dd = _dinh_dau(person, x["a"], x["b"])
+    if dd is None:
+        cy = 470
+    else:
+        cy = dd + int(h * 0.15) - h // 2
+        for _ in range(40):
+            if _che(person, x["a"], x["b"], x0, cy - h // 2, x1, cy + h // 2) <= 0.2:
+                break
+            cy -= 12
+        cy = max(230 + h // 2, cy)
+    x.update(px=px, cy=cy, box=(x0, cy - h // 2, x1, cy + h // 2))
+    return x
+
+
+def _mau_khoa(frames):
+    """Chọn màu khoá ít gặp nhất trong khung người nói."""
+    f = np.concatenate([fr.reshape(-1, 3)[::37] for fr in frames]).astype(np.int16)
+    best, bc = None, 1e18
+    for hexc, rgb in (("#00FF00", (0, 255, 0)), ("#FF00FF", (255, 0, 255)), ("#0000FF", (0, 0, 255))):
+        d = np.abs(f - np.array(rgb)).sum(1)
+        c = (d < 260).mean()
+        if c < bc:
+            best, bc = (hexc, rgb), c
+    return best
+
+
+def tach_nen(aroll_v, pieces, a, b, out_dir, ref):
+    """Clip người nói đã tách nền (nền màu khoá) cho khoảng timeline a..b -> [{path, start, duration, i, key}]."""
+    import bo_cuc
+    sess = bo_cuc._sess()
+    if sess is None:
+        return []
+    name = sess.get_inputs()[0].name
+    mean, std = np.array([0.485, 0.456, 0.406]), np.array([0.229, 0.224, 0.225])
+    out = []
+    for i, p in enumerate(pieces):
+        o1 = p["o"] + (p["e"] - p["s"])
+        lo, hi = max(a, p["o"]), min(b, o1)
+        if hi - lo < 0.1:
+            continue
+        s0, dur = p["s"] + (lo - p["o"]), hi - lo
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-i", str(aroll_v), "-t", f"{dur:.3f}",
+                            "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+        fr = np.frombuffer(r.stdout, np.uint8).reshape(-1, H, W, 3)
+        if not len(fr):
+            continue
+        hexc, rgb = _mau_khoa(fr[::10])
+        f = out_dir / f"{ref}_{i}.mp4"
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "12", "-preset", "fast",
+                                "-pix_fmt", "yuv420p", str(f)], stdin=subprocess.PIPE)
+        bg = np.array(rgb, np.float32)
+        for im in fr:
+            x = np.asarray(Image.fromarray(im).resize((320, 320), Image.BILINEAR), np.float32)
+            x = x / max(x.max(), 1e-6)
+            pr = sess.run(None, {name: ((x - mean) / std).transpose(2, 0, 1)[None].astype(np.float32)})[0][0, 0]
+            pr = (pr - pr.min()) / max(pr.max() - pr.min(), 1e-6)
+            al = np.asarray(Image.fromarray((pr * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+            al = np.clip((al - 0.4) / 0.25, 0, 1)[..., None]
+            enc.stdin.write((im * al + bg * (1 - al)).astype(np.uint8).tobytes())
+        enc.stdin.close()
+        enc.wait()
+        out.append({"path": str(f), "start": round(lo, 4), "duration": round(hi - lo, 4), "i": i, "key": hexc})
+    return out
+
+
+# ------------------------------------------------------------------ 3. thẻ đồ hoạ
+SO_RE = re.compile(r"(\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)*)\s*(cm|mm|m|kg|g|ml|l|k|nghìn|ngàn|triệu|tr|%|đ|đồng|màu|ngày|tháng|năm|giờ|phút)?", re.I)
+NHAN_SO = [("kích thước", "KÍCH THƯỚC"), ("giá", "GIÁ"), ("màu", "SỐ MÀU"), ("giảm", "GIẢM"), ("dung tích", "DUNG TÍCH"),
+           ("nặng", "TRỌNG LƯỢNG"), ("bảo hành", "BẢO HÀNH"), ("ngày", "THỜI GIAN")]
+
+
+def chon_the(P, cfg, words, nd, broll, fix, ban=()):
+    ep = cfg.get("the")
+    out = []
+    if ep:
+        for x in ep:
+            t0 = _tim(words, x.get("khi", ""))
+            if t0 is None:
+                continue
+            x = dict(x, a=t0, b=_het_cau(words, t0) + 0.4)
+            if x.get("kieu") == "ds":
+                x["muc"] = [[m[0], _tim(words, m[1] if len(m) > 1 else m[0]) or t0 + 0.4 * j] for j, m in enumerate(x.get("muc", []))]
+            out.append(x)
+    else:
+        for c in nd or []:
+            txt = fix(c["text"])
+            t0 = _tim(words, c["text"][:30])
+            if t0 is None:
+                continue
+            b0 = _het_cau(words, t0) + 0.4
+            m = SO_RE.search(txt)
+            if m and m.group(2) and m.group(1):
+                nhan = next((v for k, v in NHAN_SO if k in txt.lower()), "")
+                so = (m.group(1).replace("x", "×").replace(" ", "") + " " + (m.group(2) or "")).strip()
+                if nhan:
+                    out.append({"kieu": "so", "nhan": nhan, "so": so, "a": t0, "b": b0})
+                    continue
+            # liệt kê: >= 3 mục ngắn tách bởi dấu phẩy / "và"
+            phan = [s.strip() for s in re.split(r",|\bvà\b|\bhay là\b|\bhoặc\b", txt) if s.strip()]
+            phan = [re.sub(r"^(là|như là|như)\s+", "", s) for s in phan]
+            if len(phan) >= 3 and all(1 <= len(s.split()) <= 4 for s in phan[-3:]):
+                muc = phan[-4:] if len(phan) >= 4 and len(phan[-4].split()) <= 4 else phan[-3:]
+                ds = [[s[0].upper() + s[1:], _tim(words, s) or t0 + 0.5 * j] for j, s in enumerate(muc)]
+                out.append({"kieu": "ds", "tieu_de": "", "muc": ds, "a": min(d[1] for d in ds) - 0.1, "b": b0 + 0.3})
+    kq = []
+    for x in sorted(out, key=lambda x: x["a"]):
+        x["b"] = min(x["b"], x["a"] + 4.0)
+        if _trong_canh_tram(broll, x["a"], x["b"]) or any(a0 < x["b"] and x["a"] < b0 for a0, b0 in ban):
+            continue
+        if kq and x["a"] - kq[-1]["b"] < 4.0:
+            continue
+        kq.append(x)
+    return kq[:int(cfg.get("the_toi_da", 4))]
+
+
+# ------------------------------------------------------------------ 4. chia khung
+def _ngang(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data=rotation",
+                        "-of", "json", str(path)], capture_output=True, text=True)
+    try:
+        s = json.loads(r.stdout)["streams"][0]
+        w, h = s["width"], s["height"]
+        rot = abs(int(next((d.get("rotation", 0) for d in s.get("side_data_list", [])), 0)))
+        if rot in (90, 270):
+            w, h = h, w
+        return w > h * 1.15
+    except Exception:
+        return False
+
+
+def _nen_mau(P, mau):
+    f = P / "chu" / "_nen_chia_khung.png"
+    f.parent.mkdir(exist_ok=True)
+    c = tuple(int(mau.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    top = np.array([int(v * 0.22) for v in c], np.float32)
+    bot = np.array([int(v * 0.08) for v in c], np.float32)
+    t = np.linspace(0, 1, H)[:, None, None]
+    im = (top * (1 - t) + bot * t).repeat(W, 1).astype(np.uint8)
+    Image.fromarray(im).save(f)
+    return f
+
+
+# ------------------------------------------------------------------ ghép vào spec
+def them(P, cfg, ctx):
+    """Thêm các lớp vào spec trước khi compile. Trả 'hau' để sau_compile() gắn khoá màu, hiệu ứng chữ, font."""
+    phan = _bat(cfg)
+    if not phan:
+        return None
+    P = Path(P)
+    pieces, total, broll, tracks, ops = ctx["pieces"], ctx["total"], ctx["broll"], ctx["tracks"], ctx["ops"]
+    mau, fix, zs = ctx["mau"], ctx["fix"], ctx["zs"]
+    words = _tu_timeline(P, pieces)
+    person = _mat_nguoi(P)
+    ndf = P / "noi-dung.json"
+    nd = json.loads(ndf.read_text(encoding="utf-8")) if ndf.exists() else []
+    # nd ở giờ nguồn -> giữ nguyên (chỉ dùng chữ để tìm mốc trên timeline)
+    hau = {"chroma": [], "anim": [], "font": {}, "bao": [], "chia": []}
+    sfx = []
+    dir_ = P / "chu" / "dong"
+    dir_.mkdir(parents=True, exist_ok=True)
+
+    # chữ nhấn sẵn có ở nửa dưới -> phụ đề nhường
+    an_duoi, an_tren = [], []
+    for t in tracks:
+        if t["type"] == "text" and t["name"].startswith("Nhan nha"):
+            for it in t["items"]:
+                (an_duoi if it.get("y", 0) < 0 else an_tren).append((it["start"], it["start"] + it["duration"]))
+
+    # 4. CHIA KHUNG + chuyển cảnh trám
+    if phan["chia_khung"] and broll:
+        goc = {f"b{i}": x for i, x in enumerate(cfg.get("broll", []))}
+        tram = next((t for t in tracks if t["name"] == "Canh tram"), None)
+        nen, ban_sao = [], []
+        luot = 0
+        for b in sorted(broll, key=lambda b: b["start"]):
+            it = next((x for x in (tram or {}).get("items", []) if x["ref"] == b["ref"]), None)
+            if not it:
+                continue
+            g = goc.get(b["ref"].split("_")[0], {})
+            ep = g.get("chia_khung")
+            if ep is True or (ep is None and _ngang(b["path"])):
+                it["scale"], it["y"] = 0.94, _y(330)
+                if not nen:
+                    nen_png = _nen_mau(P, mau)
+                nen.append({"path": str(nen_png), "start": b["start"], "duration": b["duration"], "volume": 0,
+                            "ref": f"hd_nen{len(nen)}"})
+                for i, p in enumerate(pieces):          # bản sao người nói dời xuống nửa dưới
+                    o1 = p["o"] + (p["e"] - p["s"])
+                    lo, hi = max(b["start"], p["o"]), min(b["start"] + b["duration"], o1)
+                    if hi - lo >= 0.05:
+                        ban_sao.append({"path": str(ctx["aroll_v"]), "start": round(lo, 4), "duration": round(hi - lo, 4),
+                                        "sourceStart": p["s"] + (lo - p["o"]), "volume": 0, "y": _y(1290),
+                                        "scale": max(1.0, zs[i]), "ref": f"hd_bs{len(ban_sao)}"})
+                b["vao"], b["ra"] = "slide-down", None
+                hau["chia"].append(b["ref"])
+                hau["bao"].append(f"chia khung {b['start']:.1f}s")
+                sfx.append((b["start"], "whoosh", 0.22))
+            else:
+                ref = it["ref"]
+                d = b["duration"]
+                if luot % 2 == 0:            # phóng vào
+                    ops += [{"op": "keyframe", "target": ref, "property": "uniform_scale", "time": 0, "value": 1.15},
+                            {"op": "keyframe", "target": ref, "property": "uniform_scale", "time": min(0.3, d / 3), "value": 1.0,
+                             "easing": "ease-out"}]
+                    sfx.append((b["start"], "whoosh", 0.18))
+                elif d > 1.6:                # thu nhỏ rời đi
+                    t1 = d - 0.32
+                    ops += [{"op": "keyframe", "target": ref, "property": "uniform_scale", "time": t1, "value": 1.0},
+                            {"op": "keyframe", "target": ref, "property": "uniform_scale", "time": d - 0.02, "value": 0.6,
+                             "easing": "ease-in"},
+                            {"op": "keyframe", "target": ref, "property": "alpha", "time": t1, "value": 1.0},
+                            {"op": "keyframe", "target": ref, "property": "alpha", "time": d - 0.02, "value": 0.0}]
+                    sfx.append((b["start"] + t1, "whip", 0.2))
+                b["vao"] = b["ra"] = None
+                luot += 1
+        if nen:
+            i_tram = tracks.index(tram)
+            tracks.insert(i_tram, {"type": "video", "name": "Nguoi chia khung", "items": ban_sao})
+            tracks.insert(i_tram, {"type": "video", "name": "Nen chia khung", "items": nen})
+
+    # 1. CHỮ SAU ĐẦU (+ lớp người tách nền phía trên)
+    sau = []
+    if phan["sau_dau"]:
+        thumb_het = max([i["start"] + i["duration"] for t in tracks if t["type"] == "text" and t["name"].startswith("Thumbnail")
+                         for i in t["items"]] or [0.0])
+        nhan_ngan = []
+        for t in tracks:
+            if t["type"] == "text" and t["name"].startswith("Nhan nha"):
+                for it in t["items"]:
+                    dong = [d.strip() for d in it["text"].split("\n") if d.strip()]
+                    if len(dong) <= 2 and all(len(d) <= 13 for d in dong) and "?" not in it["text"] and "·" not in it["text"]:
+                        nhan_ngan.append({"chu": "\n".join(dong).upper(), "a": it["start"], "b": it["start"] + it["duration"],
+                                          "_khoang": (it["start"], it["start"] + it["duration"]), "_it": it})
+        ban_t = an_tren + an_duoi
+        sau = [dat_sau_dau(x, person) for x in chon_sau_dau(P, cfg, words, nd, broll, fix, int(cfg.get("sau_dau_toi_da", 3)),
+                                                            nhan_ngan, ban_t, thumb_het + 0.2)]
+        for x in sau:                         # chữ nhấn đã thành chữ sau đầu -> bỏ khỏi track chữ nhấn
+            if x.get("_it"):
+                for t in tracks:
+                    if x["_it"] in t.get("items", []):
+                        t["items"].remove(x["_it"])
+                hau.setdefault("bo_nhan", []).append(x["_it"]["text"])
+                ops[:] = [o for o in ops if o.get("target") != x["_it"]["ref"]]
+        items_t, items_v = [], []
+        for j, x in enumerate(sau):
+            ref = f"hd_sd{j}"
+            items_t.append({"text": x["chu"], "fontSize": round(x["px"] / PX, 1), "color": "#FFFFFF", "x": 0.0, "y": _y(x["cy"]),
+                            "start": x["a"], "duration": round(x["b"] - x["a"], 3), "ref": ref})
+            ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "shadow": True, "shadowColor": "#000000",
+                        "shadowAlpha": 0.35, "shadowDistance": 6, "shadowAngle": -90, "shadowSmoothing": 0.6}})
+            hau["anim"].append({"text": x["chu"], "a": x["a"], "vao": "zoom-in", "vd": 0.3, "ra": "fade-out", "rd": 0.2})
+            hau["font"][x["chu"]] = 800
+            for c in tach_nen(ctx["aroll_v"], pieces, x["a"], x["b"], dir_, ref):
+                items_v.append({"path": c["path"], "start": c["start"], "duration": c["duration"], "sourceStart": 0,
+                                "volume": 0, "ref": f"{ref}_n{c['i']}", **({"scale": zs[c["i"]]} if zs[c["i"]] > 1.001 else {})})
+                hau["chroma"].append({"start": c["start"], "key": c["key"]})
+            sfx.append((x["a"], "boom" if j == 0 else "whoosh", 0.2))
+            hau["bao"].append(f"sau đầu «{x['chu']}» {x['a']:.1f}s")
+        if items_t:
+            tracks.append({"type": "text", "name": "Chu sau dau", "items": items_t})
+            tracks.append({"type": "video", "name": "Nguoi tach nen", "items": items_v})
+
+    # 3. THẺ ĐỒ HOẠ (dải trên, né chữ sau đầu + chữ nhấn trên)
+    if phan["the"]:
+        ban = [(x["a"], x["b"]) for x in sau] + an_tren
+        the = chon_the(P, cfg, words, nd, broll, fix, ban)
+        tt = []
+        for j, x in enumerate(the):
+            ref = f"hd_th{j}"
+            d = round(x["b"] - x["a"], 3)
+            if x["kieu"] == "so":
+                txt = f"{x['nhan']}\n{x['so']}"
+                tt.append(("The do hoa", {"text": txt, "fontSize": round(110 / PX, 1), "color": "#1B1B1B", "x": 0.0,
+                                          "y": _y(470), "start": x["a"], "duration": d, "ref": ref}))
+                ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "bgColor": "#FFFFFF", "bgAlpha": 0.96,
+                            "bgStyle": 1, "bgRoundRadius": 0.35, "bgWidth": 0.16, "bgHeight": 0.14,
+                            "shadow": True, "shadowColor": "#000000", "shadowAlpha": 0.25, "shadowDistance": 8, "shadowAngle": -90,
+                            "shadowSmoothing": 0.7}})
+                n = len(x["nhan"])
+                ops.append({"op": "text-ranges", "target": ref, "ranges": [
+                    {"start": 0, "end": n, "font_size": round(46 / PX, 1), "font_color": "#6B6B6B"},
+                    {"start": n + 1, "end": len(txt), "font_size": round(110 / PX, 1), "font_color": mau}]})
+                ops += [{"op": "keyframe", "target": ref, "property": "uniform_scale", "time": 0, "value": 0.6},
+                        {"op": "keyframe", "target": ref, "property": "uniform_scale", "time": 0.18, "value": 1.06, "easing": "ease-out"},
+                        {"op": "keyframe", "target": ref, "property": "uniform_scale", "time": 0.3, "value": 1.0, "easing": "ease-in-out"},
+                        {"op": "keyframe", "target": ref, "property": "alpha", "time": 0, "value": 0.0},
+                        {"op": "keyframe", "target": ref, "property": "alpha", "time": 0.12, "value": 1.0},
+                        {"op": "keyframe", "target": ref, "property": "alpha", "time": max(0.3, d - 0.22), "value": 1.0},
+                        {"op": "keyframe", "target": ref, "property": "alpha", "time": d - 0.02, "value": 0.0}]
+                hau["font"][txt] = 800
+                sfx.append((x["a"], "pop", 0.22))
+                hau["bao"].append(f"thẻ số «{x['so']}» {x['a']:.1f}s")
+            else:
+                muc = x["muc"][:4]
+                y0 = 300 + (0 if not x.get("tieu_de") else 90)
+                if x.get("tieu_de"):
+                    tt.append(("The do hoa", {"text": x["tieu_de"].upper(), "fontSize": round(60 / PX, 1), "color": "#FFFFFF",
+                                              "x": 0.0, "y": _y(300), "start": x["a"], "duration": d, "ref": ref + "t"}))
+                    hau["font"][x["tieu_de"].upper()] = 800
+                for k, (chu, tk) in enumerate(muc):
+                    r2 = f"{ref}m{k}"
+                    a = round(max(x["a"], tk - 0.08), 3)
+                    tt.append((f"The do hoa {k + 2}", {"text": chu, "fontSize": round(58 / PX, 1), "color": "#FFFFFF",
+                                                       "x": 0.0, "y": _y(y0 + k * 118), "start": a,
+                                                       "duration": round(x["b"] - a, 3), "ref": r2}))
+                    ops.append({"op": "text-style", "target": r2, "style": {"alignment": 1, "bgColor": mau, "bgAlpha": 1.0,
+                                "bgStyle": 1, "bgRoundRadius": 0.5, "bgWidth": 0.22, "bgHeight": 0.16}})
+                    ops += [{"op": "keyframe", "target": r2, "property": "position_x", "time": 0, "value": -0.35},
+                            {"op": "keyframe", "target": r2, "property": "position_x", "time": 0.22, "value": 0.0, "easing": "ease-out"},
+                            {"op": "keyframe", "target": r2, "property": "alpha", "time": 0, "value": 0.0},
+                            {"op": "keyframe", "target": r2, "property": "alpha", "time": 0.14, "value": 1.0}]
+                    hau["font"][chu] = 700
+                    sfx.append((a, "click" if k else "pop", 0.2))
+                hau["bao"].append(f"thẻ danh sách {len(muc)} mục {x['a']:.1f}s")
+        for name in dict.fromkeys(n for n, _ in tt):
+            tracks.append({"type": "text", "name": name, "items": [i for n, i in tt if n == name]})
+
+    # 2. PHỤ ĐỀ ĐỘNG Ở NGỰC
+    if phan["phu_de"]:
+        y_px = int(H / 2 - float(cfg.get("phu_de_y", -0.32)) * H / 2)
+        nh = phu_de(P, cfg, words, fix, mau, y_px, [])
+        khac = []                              # dải dọc các chữ khác: (a, b, y_tren, y_duoi)
+        for t in tracks:
+            if t["type"] != "text" or t["name"] in ("Nhan quang cao",):
+                continue
+            for it in t["items"]:
+                pxs = it["fontSize"] * PX
+                n = it["text"].count("\n") + 1
+                cy = H / 2 - it.get("y", 0) * H / 2
+                khac.append((it["start"], it["start"] + it["duration"], cy - n * pxs * 0.7 - 20, cy + n * pxs * 0.7 + 20))
+        ban_do = _ban_do_roi(P, person)
+        its = []
+        vy_truoc = y_px
+        for j, x in enumerate(nh):
+            ref = f"hd_pd{j}"
+            hc = (x["text"].count("\n") + 1) * 62 * 0.7
+            best = None
+            for cand in (y_px, y_px + 200, y_px - 220, y_px + 300, y_px - 400, 1480):
+                if any(a0 < x["b"] and x["a"] < b0 and t0 < cand + hc and cand - hc < t1 for a0, b0, t0, t1 in khac):
+                    continue
+                if cand - hc < 230 or cand + hc > 1560:
+                    continue
+                d = _diem_vung(ban_do, x["a"], x["b"], cand - hc, cand + hc) + (0.3 if cand != y_px else 0) + (0.05 if cand != vy_truoc else 0)
+                if best is None or d < best[0]:
+                    best = (d, cand)
+            if best is None:
+                continue
+            vy = vy_truoc = best[1]
+            its.append({"text": x["text"], "fontSize": round(62 / PX, 1), "color": "#FFFFFF", "x": 0.0, "y": _y(vy),
+                        "start": x["a"], "duration": round(x["b"] - x["a"], 3), "ref": ref})
+            ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "borderColor": "#000000", "borderWidth": 0.07,
+                        "borderAlpha": 0.85, "shadow": True, "shadowColor": "#000000", "shadowAlpha": 0.4, "shadowDistance": 4,
+                        "shadowAngle": -90, "shadowSmoothing": 0.5}})
+            if x["nhan"]:
+                ops.append({"op": "text-ranges", "target": ref, "ranges": [
+                    {"start": x["nhan"][0], "end": x["nhan"][1], "font_color": mau, "font_size": round(72 / PX, 1)}]})
+            hau["anim"].append({"text": x["text"], "a": x["a"], "vao": ANIM_PHU_DE[j % len(ANIM_PHU_DE)], "vd": 0.18})
+            hau["font"][x["text"]] = 800
+        if its:
+            tracks.append({"type": "text", "name": "Phu de dong", "items": its})
+            hau["bao"].append(f"phụ đề {len(its)} nhóm")
+
+    # tiếng đi kèm
+    if sfx:
+        its = []
+        last = -9
+        for t, n, vol in sorted(sfx):
+            f = ctx["sfx"](n)
+            if not Path(f).exists() or t - last < 0.3:
+                continue
+            last = t
+            its.append({"path": str(f), "start": round(max(0, t - 0.03), 3), "duration": round(min(_wav_dur(f), total - t), 3),
+                        "volume": vol, "ref": f"hd_sfx{len(its)}"})
+        if its:
+            tracks.append({"type": "audio", "name": "SFX dong", "items": its})
+    return hau
+
+
+# ------------------------------------------------------------------ sau compile
+def sau_compile(draft_path, hau, P):
+    if not hau:
+        return
+    dp = str(draft_path)
+    sh = os.name == "nt"
+    dc = json.loads((Path(dp) / "draft_content.json").read_text(encoding="utf-8"))
+    vseg = [(sg["id"], sg["target_timerange"]["start"] / 1e6) for tr in dc["tracks"]
+            if tr["type"] == "video" and tr.get("name") == "Nguoi tach nen" for sg in tr["segments"]]
+    mat = {t["id"]: json.loads(t["content"]).get("text", "") for t in dc["materials"].get("texts", [])}
+    tseg = [(sg["id"], mat.get(sg["material_id"], ""), sg["target_timerange"]["start"] / 1e6)
+            for tr in dc["tracks"] if tr["type"] == "text" for sg in tr["segments"]]
+    nk = 0
+    for c in hau["chroma"]:
+        hit = [sid for sid, st in vseg if abs(st - c["start"]) < 0.05]
+        if hit:
+            r = subprocess.run(["capcut", "chroma", dp, hit[0], "--color", c["key"], "--intensity", "0.55"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", shell=sh)
+            nk += r.returncode == 0
+            if r.returncode:
+                print("  ! khoá màu lỗi:", (r.stdout + r.stderr)[-200:])
+    na = 0
+    for a in hau["anim"]:
+        hit = [sid for sid, tx, st in tseg if tx == a["text"] and abs(st - a["a"]) < 0.05]
+        if not hit:
+            continue
+        cmd = ["capcut", "text-anim", dp, hit[0], "--intro", a["vao"], "--intro-duration", f"{a['vd']:.2f}"]
+        if a.get("ra"):
+            cmd += ["--outro", a["ra"], "--outro-duration", f"{a['rd']:.2f}"]
+        na += subprocess.run(cmd, capture_output=True, shell=sh).returncode == 0
+    # font Be Vietnam Pro theo độ đậm (chỉ chữ của gói này)
+    import chu as tc
+    nf = 0
+    fonts = {w: tc.project_font(P, w) for w in set(hau["font"].values())}
+    for f in Path(dp).rglob("*"):
+        if f.name not in ("draft_content.json", "template-2.tmp", "draft_info.json") or ".capcut-cli-history" in f.parts:
+            continue
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        doi = False
+        for t in j.get("materials", {}).get("texts", []):
+            try:
+                c = json.loads(t["content"])
+            except Exception:
+                continue
+            w = hau["font"].get(c.get("text", ""))
+            fp = fonts.get(w)
+            if not fp:
+                continue
+            ten = tc.FONT_TEN.get(w, "Be Vietnam Pro Bold")
+            t.update(font_path=Path(fp).as_posix(), font_resource_id="", font_source_platform=0, font_title=ten,
+                     font_name=ten, font_id="", line_max_width=1.0)
+            for s in c.get("styles", []):
+                s["font"] = {"path": Path(fp).as_posix(), "id": ""}
+                s["useLetterColor"] = True
+            t["content"] = json.dumps(c, ensure_ascii=False)
+            doi = True
+            nf += 1
+        if doi:
+            f.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+    print(f"Hiệu ứng động: {'; '.join(hau['bao']) or 'không có'} · khoá màu {nk}/{len(hau['chroma'])} · hoạt ảnh chữ {na}/{len(hau['anim'])}")

@@ -2033,6 +2033,12 @@ def main():
                 ops.append({"op": "keyframe", "target": ref, "property": "uniform_scale", "time": t, "value": v})
             for t, v in ak:
                 ops.append({"op": "keyframe", "target": ref, "property": "alpha", "time": t, "value": v})
+        hud = None
+        if cfg.get("hieu_ung_dong"):   # gói HIỆU ỨNG ĐỘNG (hieu_ung_dong.py): chữ sau đầu, phụ đề động, thẻ đồ hoạ, chia khung
+            import hieu_ung_dong
+            hud = hieu_ung_dong.them(P, cfg, {"pieces": pieces, "total": total, "broll": broll, "aroll_v": aroll_v, "zs": zs,
+                                              "tracks": tracks, "ops": ops, "mau": GREEN, "sfx": sfx_file,
+                                              "fix": lambda s_: apply_fix(s_, cfg.get("fix", {}))})
         spec = {"name": name, "width": W, "height": H, "fps": FPS, "tracks": tracks, "operations": ops}
         sp = P / "spec.json"
         sp.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -2125,6 +2131,9 @@ def main():
                 tc.patch_fonts(res["draft_path"], fp, by_text)
             print(f"Hiệu ứng chữ CapCut: {na}/{len(nhans)} chữ · chuyển cảnh: {len(trans_ops)} · hiệu ứng cảnh: "
                   f"{so_hu}")
+        if hud:
+            hieu_ung_dong.sau_compile(res["draft_path"], hud, P)
+            mat_na_ds = {k: v for k, v in (mat_na_ds or {}).items() if k not in hud.get("chia", [])}
         if mat_na_ds:   # mặt nạ CapCut lên cảnh trám (capcut mask)
             kq = mat_na.ap(res["draft_path"], [{"start": b["start"], "kieu": mat_na_ds[b["ref"]]} for b in broll
                                                if b["ref"] in mat_na_ds])

@@ -541,6 +541,16 @@ def _nen_khung(P, mau, toi):
     return f
 
 
+def _gop(ds):
+    out = []
+    for a, b in sorted(ds):
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
 # ------------------------------------------------------------------ ghép vào spec
 def them(P, cfg, ctx):
     """Thêm các lớp vào spec trước khi compile. Trả 'hau' để sau_compile() gắn khoá màu, hiệu ứng chữ, font."""
@@ -988,6 +998,37 @@ def them(P, cfg, ctx):
                     sfx.append((e - 0.05, "whip", 0.18))
                 n += 1
                 hau["bao"].append(f"rời cảnh trám {k} {e:.1f}s")
+
+    # 9. DÀN CẢNH: đo nhịp hình (mỗi 2–4s nên có 1 thay đổi: cảnh trám / khung / đồ hoạ / chữ nhấn / chữ sau đầu). Khoảng
+    #    người nói trơn >= 3.5s -> máy quay đẩy chậm (1 -> 1.08) trên đoạn người nói đó để hình không đứng.
+    ev = []
+    for t in tracks:
+        n_ = t["name"]
+        if n_ in ("Canh tram", "Chu sau dau", "Nen khung tram") or n_.startswith(("Do hoa", "The do hoa", "Nhan nha")):
+            ev += [(i["start"], i["start"] + i["duration"]) for i in t["items"]]
+    ev.sort()
+    main = next((t for t in tracks if t["name"] == "Hinh chinh"), None)
+    da_kf = {o["target"] for o in ops if o.get("op") == "keyframe"}
+    t0, trong = 0.0, []
+    for a0, b0 in ev + [(total, total)]:
+        if a0 - t0 >= 3.5:
+            trong.append((t0, a0))
+        t0 = max(t0, b0)
+    nday = 0
+    for g0, g1 in trong:
+        for x in (main or {}).get("items", []):
+            lo, hi = max(g0, x["start"]), min(g1, x["start"] + x["duration"])
+            if hi - lo >= 2.0 and x["ref"] not in da_kf:
+                sc = float(x.get("scale") or 1.0)
+                ops += [{"op": "keyframe", "target": x["ref"], "property": "uniform_scale", "time": round(lo - x["start"], 3),
+                         "value": sc},
+                        {"op": "keyframe", "target": x["ref"], "property": "uniform_scale", "time": round(hi - x["start"], 3),
+                         "value": round(sc * 1.08, 3), "easing": "ease-in-out"}]
+                da_kf.add(x["ref"])
+                nday += 1
+    phu = sum(min(b0, total) - max(a0, 0) for a0, b0 in _gop(ev)) / max(total, 1)
+    hau["bao"].append(f"dàn cảnh: {phu:.0%} thời lượng có điểm nhấn, {len(trong)} khoảng trơn >= 3.5s"
+                      + (f" ({nday} đoạn đẩy máy chậm)" if nday else ""))
 
     # tiếng đi kèm
     if sfx:

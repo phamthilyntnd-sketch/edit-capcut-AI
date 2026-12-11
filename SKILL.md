@@ -54,6 +54,24 @@ Người dùng: "cần các hiệu ứng video của Mike, tạo 1 bản riêng"
   "TUI HIEU UNG DONG (thu)", "KB4 HIEU UNG DONG (thu)"): lint 0 lỗi, khoá màu 3/3, hoạt ảnh chữ đủ. CHƯA xem trong CapCut
   (khoá màu + cỡ chữ thật cần người dùng mở kiểm). Chia khung chưa thử được (chưa có video có cảnh trám ngang).
 - Sửa kèm: `may.json` có BOM (bộ cài Windows ghi) làm skill không đọc được → không tách người cho bố cục chữ; nay đọc utf-8-sig.
+- **NÂNG CẤP 11/12/2026** (người dùng: "nâng cấp lên giống Mike tiếp"; so KB4 với bản Mike: ~65% → ~78%). Thêm 3 phần,
+  bật sẵn trong `hieu_ung_dong: true` (tắt riêng: `{"do_hoa": false, "khung_tram": false, "chu_nghieng": false}`):
+  - **Đồ hoạ minh hoạ** (track `Do hoa…`, tối đa 1 mỗi kiểu): *dấu mộc* (chữ đỏ nghiêng trên nền kem, đập vào 2.1→1 +
+    tiếng impact) khi nói "quá hời / siêu hời / giảm X% / miễn phí / siêu rẻ / chính hãng / bảo hành X tháng"; *2 thẻ hai
+    bên* người nói (viên màu thương hiệu trượt vào đúng lúc nói từng vế) khi nói "từ X đến Y / cả X lẫn Y / vừa X vừa Y";
+    *biển tên thương hiệu* (chữ vàng nhạt trên nền đen, giãn chữ, nhấp nháy như đèn) ở lần nhắc tên đầu sau thumbnail —
+    trên đầu, hoặc cạnh đầu khi đầu sát mép trên. Tên lấy từ `"ten_thuong_hieu"` hoặc giá trị IN HOA trong `fix`.
+    Đồ hoạ trùng giờ chữ nhấn cùng dải trên / cùng ý → thay chữ nhấn đó; cảnh trám che đầu câu → lùi ra sau cảnh trám.
+  - **Khung cảnh trám** (`Nen khung tram` + `Nguoi khung tram`): cứ ~3 cảnh trám dọc có 1 cảnh thành thẻ bo góc (cỡ 0.5)
+    trên nền trơn sáng / tối xen kẽ, người nói thu nhỏ (0.27) ở góc dưới phải, phụ đề dời xuống y 1470. Ép / cấm:
+    `broll[i]["khung"]: true|false`.
+  - **Chữ nghiêng có chân** trong phụ đề: cứ 2 nhóm có từ nhấn thì 1 nhóm đổi từ nhấn sang Playfair Display 700 (OFL, kèm
+    skill) + nghiêng của CapCut, cỡ 84px. Không dùng font UTM (cần giấy phép thương mại).
+  - Chuyển cảnh dày hơn khi bật gói: `chuyen_toi_da` 6, `chuyen_cach` 4.5s, vết cắt người nói thêm khi đổi sang câu chi
+    tiết / lợi ích / dịch vụ (+3). KB4 thực tế vẫn chỉ 4 chỗ (ít vết cắt đủ dài) — Mike có 9.
+  - Thử 11/12 trên KB4 (draft "KB4 SKILL MOI (so Mike)", `projects/_so-mike-kb4`, bảng so `so-mike.jpg`): lint 0 lỗi, bo góc
+    8/8, chữ nghiêng 18 nhóm. CHƯA xem trong CapCut: góc xoay dấu mộc, mặt nạ bo góc, giãn chữ, chữ nghiêng.
+  - Còn thua Mike: chuyển cảnh ít hơn; chưa có đoạn kết chiếu cửa hàng + biểu tượng nhắn tin; chưa có quét sáng / nền lấp lánh.
 
 ## BƯỚC 0 — LUÔN DÙNG BẢN MỚI NHẤT
 Trước khi làm bất cứ việc gì: `git -C SK pull --ff-only -q` (im lặng; lỗi mạng thì bỏ qua và làm tiếp). Nhờ vậy máy nào dùng

@@ -1008,7 +1008,8 @@ def chon_chuyen_aroll(cfg, pieces, nd, broll, trans, total):
     if cfg.get("chuyen_cat") is False or cfg.get("chuyen_canh") is False or not nd or len(pieces) < 2:
         return {}
     g = nhom_video(cfg) or "review"
-    toi_da = {"ban": 3, "vui": 3, "review": 2, "chuyen": 2, "sang": 1}[g]
+    toi_da = {"ban": 3, "vui": 3, "review": 2, "chuyen": 2, "sang": 1}[g] + (3 if cfg.get("hieu_ung_dong") else 0)
+    phan_moi = ("gia", "uu_dai", "cta", "so_sanh", "thuong_hieu") + (("chi_tiet", "dich_vu", "loi_ich") if cfg.get("hieu_ung_dong") else ())
     da = [b["start"] for b in broll if (b["ref"], "vao") in trans] +          [b["start"] + b["duration"] for b in broll if (b["ref"], "ra") in trans]
     out = {}
     for i in range(len(pieces) - 1):
@@ -1019,11 +1020,11 @@ def chon_chuyen_aroll(cfg, pieces, nd, broll, trans, total):
         if any(b["start"] - 0.1 <= t <= b["start"] + b["duration"] + 0.1 for b in broll):
             continue                                            # cảnh trám che vết cắt
         lo1, lo2 = _loai_tai(nd, x["e"] - 0.3), _loai_tai(nd, y["s"] + 0.3)
-        if lo2 not in ("gia", "uu_dai", "cta", "so_sanh", "thuong_hieu") or lo2 == lo1:
+        if lo2 not in phan_moi or lo2 == lo1:
             continue
         if any(abs(t - u) < 4.0 for u in da):
             continue
-        pool = [CHUYEN_EM.get(z, z) if g == "sang" else z for z in CHUYEN_NOI_DUNG[lo2]]
+        pool = [CHUYEN_EM.get(z, z) if g == "sang" else z for z in CHUYEN_NOI_DUNG.get(lo2, ["pull-in", "slide", "dissolve"])]
         out[i] = pool[len(out) % len(pool)]
         da.append(t)
         if len(out) >= toi_da:
@@ -1426,6 +1427,9 @@ def main():
     nd_P = _noi_dung_P(P)
     pieces = tach_theo_cau(cfg, pieces, nd_P)
     zs = zoom_doan(cfg, pieces, nd_P, punch)
+    if cfg.get("hieu_ung_dong"):   # gói hiệu ứng động: nhịp chuyển cảnh dày hơn (gần nhịp video người nói hiện đại)
+        cfg.setdefault("chuyen_toi_da", 6)
+        cfg.setdefault("chuyen_cach", 4.5)
     trans = chon_chuyen_canh(cfg, broll, total, hat=P.name, pieces=pieces, nd=nd_P)
     trans_a = chon_chuyen_aroll(cfg, pieces, nd_P, broll, trans, total)
     if nd_P:

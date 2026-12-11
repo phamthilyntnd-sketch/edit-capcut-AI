@@ -1338,15 +1338,29 @@ def main():
     diem_min = float(cfg.get("tram_diem_min", 0.4))
     spans = []
     for i, b in enumerate(cfg["broll"]):
-        oa, ob = fr(m(b["src"][0], "start")), fr(m(b["src"][1], "end"))
-        spans.append([i, b, oa, ob])
+        sa, sb = b["src"]
+        # KHỚP LỜI: cảnh trám không tràn sang đầu câu MỚI (vd cảnh tư vấn còn chiếu khi đã nói "Và đặc biệt…")
+        # -> cắt ở chỗ hết câu nếu phần tràn < 1.8s và còn lại >= 2s. "giu_tron": true để giữ nguyên.
+        cat_cau = False
+        if not b.get("giu_tron"):
+            dau_cau = [(sg["words"][0]["s"], sg["words"][0]["w"].strip()) for sg in segs if sg.get("words")]
+            for j in range(1, len(words)):
+                s0 = words[j]["s"]
+                het = words[j - 1]["w"].strip()[-1:] in ".?!" or (any(abs(t_ - s0) < 0.3 and w_ == words[j]["w"].strip() for t_, w_ in dau_cau) and words[j]["w"].strip()[:1].isupper())
+                if sa + 2.0 <= s0 < sb and sb - s0 < 1.8 and het:
+                    print(f"· Cảnh trám {b['file']}: cắt ở hết câu {words[j - 1]['e']:.1f}s (không tràn sang "
+                          f"\"{' '.join(w['w'].strip() for w in words[j:j + 3])}…\")")
+                    sb, cat_cau = words[j - 1]["e"] + 0.08, True
+                    break
+        oa, ob = fr(m(sa, "start")), fr(m(sb, "end"))
+        spans.append([i, b, oa, ob, cat_cau])
     spans.sort(key=lambda x: x[2])
     for k_, sp in enumerate(spans):
         lim = spans[k_ + 1][2] if k_ + 1 < len(spans) else total
-        if sp[3] - sp[2] < tmin:
+        if sp[3] - sp[2] < tmin and not sp[4]:
             sp[3] = fr(min(lim, sp[2] + tmin, total))
     broll, used, chon = [], {}, []
-    for i, b, oa, ob in spans:
+    for i, b, oa, ob, _ in spans:
         if ob - oa < min(2.0, tmin):
             print(f"! Bỏ cảnh trám {b['file']} @{oa:.1f}s: chỉ còn {ob - oa:.1f}s (quá ngắn, không kịp thấy nội dung)")
             continue

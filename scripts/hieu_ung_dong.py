@@ -883,8 +883,13 @@ def them(P, cfg, ctx):
                                                    "duration": round(x["b"] - a, 3), "ref": r2}))
                     ops.append({"op": "text-style", "target": r2, "style": {"alignment": 1, "bgColor": mau, "bgAlpha": 0.95,
                                 "bgStyle": 1, "bgRoundRadius": 0.5, "bgWidth": 0.2, "bgHeight": 0.18,
-                                "shadow": True, "shadowColor": "#000000", "shadowAlpha": 0.3, "shadowDistance": 5,
-                                "shadowAngle": -90, "shadowSmoothing": 0.6}})
+                                "shadow": True, "shadowColor": "#000000", "shadowAlpha": 0.35, "shadowDistance": 9,
+                                "shadowAngle": -90, "shadowSmoothing": 0.95}})
+                    goc = -3.0 if k == 0 else 3.0          # thẻ nghiêng nhẹ, lắc rồi đứng (kiểu thẻ dán)
+                    ops += [{"op": "keyframe", "target": r2, "property": "rotation", "time": 0, "value": goc * 3},
+                            {"op": "keyframe", "target": r2, "property": "rotation", "time": 0.24, "value": -goc * 0.6,
+                             "easing": "ease-out"},
+                            {"op": "keyframe", "target": r2, "property": "rotation", "time": 0.4, "value": goc, "easing": "ease-in-out"}]
                     ops += [{"op": "keyframe", "target": r2, "property": "position_x", "time": 0, "value": sx * 1.9},
                             {"op": "keyframe", "target": r2, "property": "position_x", "time": 0.24, "value": sx, "easing": "ease-out"},
                             {"op": "keyframe", "target": r2, "property": "alpha", "time": 0, "value": 0.0},
@@ -1083,6 +1088,7 @@ def them(P, cfg, ctx):
             ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "bgColor": mau, "bgAlpha": 1.0, "bgStyle": 1,
                         "bgRoundRadius": 0.5, "bgWidth": 0.22, "bgHeight": 0.2, "shadow": True, "shadowColor": "#000000",
                         "shadowAlpha": 0.35, "shadowDistance": 6, "shadowAngle": -90, "shadowSmoothing": 0.6}})
+            ops.append({"op": "keyframe", "target": ref, "property": "rotation", "time": 0, "value": -2.0})
             kf = [(0, 0.5), (0.2, 1.08), (0.3, 1.0)]
             t_ = 0.9
             while t_ + 0.5 < d:

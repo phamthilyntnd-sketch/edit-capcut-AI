@@ -999,6 +999,47 @@ def them(P, cfg, ctx):
                 n += 1
                 hau["bao"].append(f"rời cảnh trám {k} {e:.1f}s")
 
+    # 10. ĐOẠN KẾT: thẻ kêu gọi nhịp đập (viên màu thương hiệu + mũi tên, phóng nhẹ lặp lại) đúng lúc nói câu kêu gọi
+    if phan.get("ket", True):
+        s_, st_ = _chuoi(words)
+        nut = " ".join(i.get("text", "") for t in tracks if t["name"] == "Gio hang" for i in t["items"]).upper()
+        best = None
+        for pat, chu in ((r"\bnhan tin\b", "NHẮN TIN NGAY"), (r"\binbox\b", "INBOX NGAY"), (r"\bgio hang\b", "BẤM GIỎ HÀNG"),
+                         (r"\bdat hang\b", "ĐẶT HÀNG NGAY"), (r"\bgoi (ngay|cho)\b", "GỌI NGAY"), (r"\bghe (ngay )?cua hang\b", "GHÉ CỬA HÀNG")):
+            for m in re.finditer(pat, s_):
+                k = _k(st_, m.start())
+                ta = words[k]["ts"] - 0.05
+                if ta < total * 0.6 or _bd(chu) in _bd(nut) or _trong_canh_tram(broll, ta, ta + 1.2):
+                    continue
+                if best is None or ta > best[0]:
+                    best = (ta, chu)
+        if best:
+            ta, chu = best
+            tb = min(total, max(ta + 2.2, _het_cau(words, ta) + 0.6))
+            che_l = _che(person, ta, tb, 40, 1040, 520, 1160)
+            che_r = _che(person, ta, tb, 560, 1040, 1040, 1160)
+            sx = -0.42 if che_l <= che_r else 0.42
+            txt = chu + "  →"
+            ref = "hd_ket"
+            d = round(tb - ta, 3)
+            tracks.append({"type": "text", "name": "The ket", "items": [{"text": txt, "fontSize": round(50 / PX, 1),
+                           "color": "#FFFFFF", "x": sx, "y": _y(1100), "start": round(ta, 3), "duration": d, "ref": ref}]})
+            ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "bgColor": mau, "bgAlpha": 1.0, "bgStyle": 1,
+                        "bgRoundRadius": 0.5, "bgWidth": 0.22, "bgHeight": 0.2, "shadow": True, "shadowColor": "#000000",
+                        "shadowAlpha": 0.35, "shadowDistance": 6, "shadowAngle": -90, "shadowSmoothing": 0.6}})
+            kf = [(0, 0.5), (0.2, 1.08), (0.3, 1.0)]
+            t_ = 0.9
+            while t_ + 0.5 < d:
+                kf += [(t_, 1.0), (t_ + 0.18, 1.07), (t_ + 0.4, 1.0)]
+                t_ += 0.9
+            ops += [{"op": "keyframe", "target": ref, "property": "uniform_scale", "time": round(a_, 3), "value": v,
+                     "easing": "ease-in-out"} for a_, v in kf]
+            ops += [{"op": "keyframe", "target": ref, "property": "alpha", "time": 0, "value": 0.0},
+                    {"op": "keyframe", "target": ref, "property": "alpha", "time": 0.12, "value": 1.0}]
+            hau["font"][txt] = 800
+            sfx.append((ta, "ding", 0.22))
+            hau["bao"].append(f"thẻ kêu gọi «{chu}» {ta:.1f}s")
+
     # 9. DÀN CẢNH: đo nhịp hình (mỗi 2–4s nên có 1 thay đổi: cảnh trám / khung / đồ hoạ / chữ nhấn / chữ sau đầu). Khoảng
     #    người nói trơn >= 3.5s -> máy quay đẩy chậm (1 -> 1.08) trên đoạn người nói đó để hình không đứng.
     ev = []

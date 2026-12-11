@@ -497,7 +497,7 @@ def chon_do_hoa(cfg, words, broll, fix, tu_giay, person):
                 x["b"] = b0 - 0.1
         if x["kieu"] == "hai_ben":
             x["muc"] = [[c, max(t, x["a"])] for c, t in x["muc"]]
-            x["b"] = min(max(x["b"], x["a"] + 1.2, x["muc"][-1][1] + 0.8), x["a"] + 3.2)
+            x["b"] = min(max(x["b"], x["a"] + 1.2, x["muc"][-1][1] + 0.8), x["a"] + 2.2)
         x["a"], x["b"] = round(max(0.0, x["a"]), 3), round(x["b"], 3)
         if x["a"] < tu_giay or x["b"] - x["a"] < (0.9 if x["kieu"] == "bien" else 1.1) or _trong_canh_tram(broll, x["a"], x["b"]):
             print(f"  · bỏ đồ hoạ {x['kieu']} {x['a']:.1f}s: dính cảnh trám / quá ngắn")

@@ -555,6 +555,7 @@ def them(P, cfg, ctx):
     ndf = P / "noi-dung.json"
     nd = json.loads(ndf.read_text(encoding="utf-8")) if ndf.exists() else []
     # nd ở giờ nguồn -> giữ nguyên (chỉ dùng chữ để tìm mốc trên timeline)
+    co_ra = set()                                         # cảnh trám đã có hiệu ứng rời đi riêng
     hau = {"chroma": [], "anim": [], "font": {}, "bao": [], "chia": [], "khung_tram": [], "khung_nho": [], "vung_khung": [],
            "serif": [], "gian_chu": {}}
     sfx = []
@@ -646,6 +647,7 @@ def them(P, cfg, ctx):
                             {"op": "keyframe", "target": ref, "property": "alpha", "time": t1, "value": 1.0},
                             {"op": "keyframe", "target": ref, "property": "alpha", "time": d - 0.02, "value": 0.0}]
                     sfx.append((b["start"] + t1, "whip", 0.2))
+                    co_ra.add(b["ref"])
                 b["vao"] = b["ra"] = None
                 luot += 1
         if nen:
@@ -914,6 +916,78 @@ def them(P, cfg, ctx):
         if its:
             tracks.append({"type": "text", "name": "Phu de dong", "items": its})
             hau["bao"].append(f"phụ đề {len(its)} nhóm")
+
+    # 8. CHUYỂN CẢNH Ở VẾT CẮT NGƯỜI NÓI (11/12): ~1 lần / 6s, chỉ ở chỗ hết câu (không giữa câu), không khi cảnh trám che.
+    #    Xoay vòng 3 kiểu tự làm: "đẩy" (phóng 1.14→1 nhanh + whoosh), "lia" (trượt ngang + whip), "mờ" (chuyển cảnh mờ CapCut).
+    if phan.get("chuyen_canh", True) and cfg.get("chuyen_canh") is not False:
+        main = next((t for t in tracks if t["name"] == "Hinh chinh"), None)
+        if main:
+            its_m = sorted(main["items"], key=lambda x: x["start"])
+            co = [o["target"] for o in ops if o.get("op") == "transition"]
+            moc = [x["start"] for x in its_m if x["ref"] in co] + [b["start"] for b in broll] + \
+                  [b["start"] + b["duration"] for b in broll]
+            het_cau = [w["te"] for w in words if re.search(r"[.?!…]$", w["w"])]
+            kieu = ["day", "lia", "mo"]
+            n = 0
+            for x, y in zip(its_m, its_m[1:]):
+                if n >= max(2, int(total / 8)):
+                    break
+                t = y["start"]
+                if not y["ref"].startswith("a") or x["ref"] in co or x["duration"] < 1.2 or y["duration"] < 1.2 or t > total - 1.0:
+                    continue
+                if _trong_canh_tram(broll, t - 0.15, t + 0.15) or any(abs(t - u) < 1.5 for u in moc):
+                    continue
+                gan = [w for w in words if abs(w["ts"] - t) < 0.4]
+                if not any(abs(h - t) < 0.7 for h in het_cau) and not (gan and gan[0]["w"][:1].isupper()):
+                    continue                                    # giữa câu -> cắt thẳng
+                k = kieu[n % 3]
+                sc = float(y.get("scale") or 1.0)
+                if k == "day":
+                    ops += [{"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": 0, "value": round(sc * 1.14, 3)},
+                            {"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": 0.22, "value": sc,
+                             "easing": "ease-out"}]
+                    sfx.append((t - 0.05, "whoosh", 0.2))
+                elif k == "lia":
+                    ops += [{"op": "keyframe", "target": y["ref"], "property": "position_x", "time": 0, "value": 0.14},
+                            {"op": "keyframe", "target": y["ref"], "property": "position_x", "time": 0.18, "value": 0.0,
+                             "easing": "ease-out"},
+                            {"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": 0, "value": round(sc * 1.06, 3)},
+                            {"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": 0.18, "value": sc,
+                             "easing": "ease-out"}]
+                    sfx.append((t - 0.05, "whip", 0.2))
+                else:
+                    ops.append({"op": "transition", "target": x["ref"], "slug": "blur",
+                                "duration": round(min(0.3, x["duration"] / 4, y["duration"] / 4), 3)})
+                    sfx.append((t - 0.1, "swish", 0.18))
+                moc.append(t)
+                n += 1
+                hau["bao"].append(f"chuyển cảnh {k} {t:.1f}s")
+            # RỜI CẢNH TRÁM về người nói: cú đẩy / lia trên đoạn người nói ngay lúc lộ ra (giống cú cắt có lực)
+            bs = sorted(broll, key=lambda b: b["start"])
+            for j, b in enumerate(bs):
+                e = b["start"] + b["duration"]
+                if b["ref"] in co or b["ref"] in co_ra or b["ref"] in hau["chia"] or e > total - 1.0:
+                    continue
+                if j + 1 < len(bs) and bs[j + 1]["start"] - e < 0.6:
+                    continue                                     # cảnh trám nối cảnh trám
+                y = next((x for x in its_m if x["start"] - 0.1 <= e < x["start"] + x["duration"] - 0.5), None)
+                if not y or y["ref"] in [o["target"] for o in ops if o.get("op") == "keyframe"]:
+                    continue
+                tr_ = round(max(0.0, e - y["start"]), 3)
+                sc = float(y.get("scale") or 1.0)
+                k = "day" if n % 2 == 0 else "lia"
+                if k == "day":
+                    ops += [{"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": tr_, "value": round(sc * 1.12, 3)},
+                            {"op": "keyframe", "target": y["ref"], "property": "uniform_scale", "time": tr_ + 0.22, "value": sc,
+                             "easing": "ease-out"}]
+                    sfx.append((e - 0.05, "whoosh", 0.18))
+                else:
+                    ops += [{"op": "keyframe", "target": y["ref"], "property": "position_x", "time": tr_, "value": -0.12},
+                            {"op": "keyframe", "target": y["ref"], "property": "position_x", "time": tr_ + 0.18, "value": 0.0,
+                             "easing": "ease-out"}]
+                    sfx.append((e - 0.05, "whip", 0.18))
+                n += 1
+                hau["bao"].append(f"rời cảnh trám {k} {e:.1f}s")
 
     # tiếng đi kèm
     if sfx:

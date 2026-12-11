@@ -44,7 +44,9 @@ PX = 5.2                      # px / cỡ chữ CapCut (giống chu.PX_PER_SIZE)
 PHO = set("""và với cho của là thì mà nhé nha nhá này đấy đây đó ạ ơi luôn rồi cũng các những một cái chiếc rất lắm quá
 cực kỳ khi nên vì nếu như thế nào em anh chị mình bạn mọi người các bà chúng ta có được không đã đang sẽ vẫn còn ra vào
 lên xuống đi về tới để trong ngoài trên dưới hơn nhất hay hoặc thật là luôn đấy nhỉ hả ấy""".split())
-ANIM_PHU_DE = ["slide-up", "pop-up", "zoom-in", "wipe-right"]
+ANIM_PHU_DE = ["slide-up", "blur", "pop-up", "wipe-right", "mini-zoom", "showing-up", "typewriter", "bounce-in"]
+PD_PX = 54                                                     # cỡ phụ đề ngực (Mike: nhỏ, nhẹ)
+ANIM_NHAN_PD = ["pop-up", "mini-zoom", "bounce-in", "zoom-in"]   # nhóm có từ nhấn: vào có lực
 
 
 def _bat(cfg):
@@ -923,7 +925,7 @@ def them(P, cfg, ctx):
 
     # 2. PHỤ ĐỀ ĐỘNG Ở NGỰC
     if phan["phu_de"]:
-        y_px = int(H / 2 - float(cfg.get("phu_de_y", -0.32)) * H / 2)
+        y_px = int(H / 2 - float(cfg.get("phu_de_y", -0.26)) * H / 2)
         nh = phu_de(P, cfg, words, fix, mau, y_px, [])
         khac = []                              # dải dọc các chữ khác: (a, b, y_tren, y_duoi)
         for t in tracks:
@@ -939,7 +941,7 @@ def them(P, cfg, ctx):
         vy_truoc = y_px
         for j, x in enumerate(nh):
             ref = f"hd_pd{j}"
-            hc = (x["text"].count("\n") + 1) * 62 * 0.7
+            hc = (x["text"].count("\n") + 1) * PD_PX * 0.7
             best = None
             trong_khung = any(a0 - 0.05 < x["b"] and x["a"] < b0 + 0.05 for a0, b0 in hau["vung_khung"])
             ds_cand = (1470,) if trong_khung else (y_px, y_px + 200, y_px - 220, y_px + 300, y_px - 400, 1480)
@@ -955,7 +957,7 @@ def them(P, cfg, ctx):
             if best is None:
                 continue
             vy = vy_truoc = best[1]
-            its.append({"text": x["text"], "fontSize": round(62 / PX, 1), "color": "#FFFFFF", "x": 0.0, "y": _y(vy),
+            its.append({"text": x["text"], "fontSize": round(PD_PX / PX, 1), "color": "#FFFFFF", "x": 0.0, "y": _y(vy),
                         "start": x["a"], "duration": round(x["b"] - x["a"], 3), "ref": ref})
             ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "borderColor": "#000000", "borderWidth": 0.07,
                         "borderAlpha": 0.85, "shadow": True, "shadowColor": "#000000", "shadowAlpha": 0.4, "shadowDistance": 4,
@@ -965,12 +967,16 @@ def them(P, cfg, ctx):
                 nghieng = phan["chu_nghieng"] and len(hau["serif"]) * 2 <= sum(1 for y_ in its if y_.get("_nhan"))
                 ops.append({"op": "text-ranges", "target": ref, "ranges": [
                     {"start": x["nhan"][0], "end": x["nhan"][1], "font_color": mau,
-                     "font_size": round((84 if nghieng else 72) / PX, 1)}]})
+                     "font_size": round((PD_PX + 24 if nghieng else PD_PX + 12) / PX, 1)}]})
                 if nghieng:
                     hau["serif"].append({"text": x["text"], "a": x["a"], "range": list(x["nhan"])})
                 its[-1]["_nhan"] = True
-            hau["anim"].append({"text": x["text"], "a": x["a"], "vao": ANIM_PHU_DE[j % len(ANIM_PHU_DE)], "vd": 0.18})
-            hau["font"][x["text"]] = 800
+            ds_an = ANIM_NHAN_PD if x["nhan"] else ANIM_PHU_DE
+            vao = ds_an[j % len(ds_an)]
+            if hau["anim"] and hau["anim"][-1].get("vao") == vao:
+                vao = ds_an[(j + 1) % len(ds_an)]
+            hau["anim"].append({"text": x["text"], "a": x["a"], "vao": vao, "vd": 0.18 if vao != "typewriter" else 0.35})
+            hau["font"][x["text"]] = 700
         for y_ in its:
             y_.pop("_nhan", None)
         if its:

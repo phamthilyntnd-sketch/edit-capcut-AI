@@ -235,9 +235,9 @@ def chon_sau_dau(P, cfg, words, nd, broll, fix, toi_da=3, nhan_ngan=(), ban=(), 
         x["b"] = min(x["b"], x["a"] + 3.0)
         if x["b"] - x["a"] < 1.0 or x["a"] < tu_giay or _trong_canh_tram(broll, x["a"], x["b"]):
             continue
-        if any(a0 < x["b"] and x["a"] < b0 for a0, b0 in ban if (a0, b0) != x.get("_khoang")):
+        if not x.get("_thay") and any(a0 < x["b"] and x["a"] < b0 for a0, b0 in ban if (a0, b0) != x.get("_khoang")):
             continue
-        if kq and x["a"] - kq[-1]["b"] < 6.0:
+        if kq and x["a"] - kq[-1]["b"] < (1.0 if x.get("_thay") else 6.0):
             continue
         kq.append(x)
         if len(kq) >= toi_da:
@@ -541,6 +541,23 @@ def _nen_khung(P, mau, toi):
     return f
 
 
+def _nen_sau_dau(P, cy):
+    f = P / "chu" / f"_nen_sau_dau_{int(cy)}.png"
+    if f.exists():
+        return f
+    f.parent.mkdir(exist_ok=True)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.55) / (H * 0.65)) ** 2)
+    toi = np.clip(0.35 + 0.35 * r, 0, 0.7)                       # tối dần ra mép
+    glow = np.exp(-(((xx - W / 2) / 420) ** 2 + ((yy - cy) / 170) ** 2))
+    rgb = np.zeros((H, W, 3), np.float32)
+    rgb += np.array([255, 205, 130], np.float32) * glow[..., None]
+    a = np.clip(toi * (1 - glow) + 0.45 * glow, 0, 1)
+    im = np.dstack([np.clip(rgb, 0, 255), a * 255]).astype(np.uint8)
+    Image.fromarray(im, "RGBA").save(f)
+    return f
+
+
 def _gop(ds):
     out = []
     for a, b in sorted(ds):
@@ -683,8 +700,25 @@ def them(P, cfg, ctx):
                         nhan_ngan.append({"chu": "\n".join(dong).upper(), "a": it["start"], "b": it["start"] + it["duration"],
                                           "_khoang": (it["start"], it["start"] + it["duration"]), "_it": it})
         ban_t = an_tren + an_duoi
+        th = _thuong_hieu(cfg)                 # câu thương hiệu / slogan -> tên thương hiệu thành chữ sau đầu
+        if th and cfg.get("sau_dau_thuong_hieu", True) and not cfg.get("sau_dau"):
+            for c in nd or []:
+                if c.get("loai") == "thuong_hieu" or c.get("vai") == "thuong_hieu":
+                    t0 = _tim(words, c["text"][:30])
+                    if t0 is not None:
+                        nhan_ngan.append({"chu": th, "a": t0, "b": _het_cau(words, t0), "_khoang": (t0, t0), "_thay": True})
+                        break
         sau = [dat_sau_dau(x, person) for x in chon_sau_dau(P, cfg, words, nd, broll, fix, int(cfg.get("sau_dau_toi_da", 3)),
                                                             nhan_ngan, ban_t, thumb_het + 0.2)]
+        for x in sau:                         # tên thương hiệu sau đầu thay chữ nhấn trùng giờ
+            if x.get("_thay"):
+                for t in tracks:
+                    if t["type"] == "text" and t["name"].startswith("Nhan nha"):
+                        for it in list(t["items"]):
+                            if it["start"] < x["b"] and x["a"] < it["start"] + it["duration"]:
+                                t["items"].remove(it)
+                                ops[:] = [o for o in ops if o.get("target") != it.get("ref")]
+                                hau.setdefault("bo_nhan", []).append(it["text"])
         for x in sau:                         # chữ nhấn đã thành chữ sau đầu -> bỏ khỏi track chữ nhấn
             if x.get("_it"):
                 for t in tracks:
@@ -695,7 +729,7 @@ def them(P, cfg, ctx):
         items_t, items_v = [], []
         for j, x in enumerate(sau):
             ref = f"hd_sd{j}"
-            items_t.append({"text": x["chu"], "fontSize": round(x["px"] / PX, 1), "color": "#FFFFFF", "x": 0.0, "y": _y(x["cy"]),
+            items_t.append({"text": x["chu"], "fontSize": round(x["px"] / PX, 1), "color": "#FFF1D6" if cfg.get("sau_dau_nen", True) else "#FFFFFF", "x": 0.0, "y": _y(x["cy"]),
                             "start": x["a"], "duration": round(x["b"] - x["a"], 3), "ref": ref})
             ops.append({"op": "text-style", "target": ref, "style": {"alignment": 1, "shadow": True, "shadowColor": "#000000",
                         "shadowAlpha": 0.35, "shadowDistance": 6, "shadowAngle": -90, "shadowSmoothing": 0.6}})
@@ -707,6 +741,21 @@ def them(P, cfg, ctx):
                 hau["chroma"].append({"start": c["start"], "key": c["key"]})
             sfx.append((x["a"], "boom" if j == 0 else "whoosh", 0.2))
             hau["bao"].append(f"sau đầu «{x['chu']}» {x['a']:.1f}s")
+        if items_t and cfg.get("sau_dau_nen", True):
+            # NỀN SAU ĐẦU: tối nền quanh + quầng sáng ấm sau chữ (lớp ảnh dưới chữ; người tách nền ở trên nên người vẫn sáng)
+            # + hiệu ứng cảnh "star" lấp lánh của CapCut.
+            nen_sd = []
+            for j, x in enumerate(sau):
+                f = _nen_sau_dau(P, x["cy"])
+                d = round(x["b"] - x["a"], 3)
+                r3 = f"hd_sdn{j}"
+                nen_sd.append({"path": str(f), "start": x["a"], "duration": d, "volume": 0, "ref": r3})
+                ops += [{"op": "keyframe", "target": r3, "property": "alpha", "time": 0, "value": 0.0},
+                        {"op": "keyframe", "target": r3, "property": "alpha", "time": 0.25, "value": 1.0},
+                        {"op": "keyframe", "target": r3, "property": "alpha", "time": max(0.3, d - 0.2), "value": 1.0},
+                        {"op": "keyframe", "target": r3, "property": "alpha", "time": d - 0.02, "value": 0.0}]
+                ops.append({"op": "effect", "slug": cfg.get("sau_dau_hieu_ung", "star"), "start": x["a"], "duration": d})
+            tracks.append({"type": "video", "name": "Nen sau dau", "items": nen_sd})
         if items_t:
             tracks.append({"type": "text", "name": "Chu sau dau", "items": items_t})
             tracks.append({"type": "video", "name": "Nguoi tach nen", "items": items_v})
@@ -864,7 +913,8 @@ def them(P, cfg, ctx):
                                (max(0.4, d - 0.2), 1.0), (d - 0.02, 0.0)):
                     ops.append({"op": "keyframe", "target": ref, "property": "alpha", "time": tt_, "value": v})
                 hau["font"][x["chu"]] = 800
-                hau["gian_chu"][x["chu"]] = 0.25
+                if not any(z["chu"] == x["chu"] for z in sau):   # cùng chữ với chữ sau đầu -> không giãn (giãn theo nội dung)
+                    hau["gian_chu"][x["chu"]] = 0.25
                 sfx.append((x["a"], "ding", 0.22))
                 hau["bao"].append(f"biển tên «{x['chu']}» {x['a']:.1f}s")
             (da_tren if tren else da_giua).append((x["a"], x["b"]))

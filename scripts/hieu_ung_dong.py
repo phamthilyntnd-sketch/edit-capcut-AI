@@ -1063,9 +1063,9 @@ def them(P, cfg, ctx):
     # 10. ĐOẠN KẾT: thẻ kêu gọi nhịp đập (viên màu thương hiệu + mũi tên, phóng nhẹ lặp lại) đúng lúc nói câu kêu gọi
     if phan.get("ket", True):
         s_, st_ = _chuoi(words)
-        nut = " ".join(i.get("text", "") for t in tracks if t["name"] == "Gio hang" for i in t["items"]).upper()
+        nut = " ".join(i.get("text", "") for t in tracks if t["name"] in ("Gio hang", "Chu sau dau") for i in t["items"]).upper()
         best = None
-        for pat, chu in ((r"\bnhan tin\b", "NHẮN TIN NGAY"), (r"\binbox\b", "INBOX NGAY"), (r"\bgio hang\b", "BẤM GIỎ HÀNG"),
+        for pat, chu in ((r"\bnhan tin\b", "NHẮN TIN NGAY"), (r"\binbox\b", "INBOX NGAY"), (r"\b(gio|do|ro|gio) hang\b", "BẤM GIỎ HÀNG"), (r"\bchot don\b", "CHỐT ĐƠN NGAY"),
                          (r"\bdat hang\b", "ĐẶT HÀNG NGAY"), (r"\bgoi (ngay|cho)\b", "GỌI NGAY"), (r"\bghe (ngay )?cua hang\b", "GHÉ CỬA HÀNG")):
             for m in re.finditer(pat, s_):
                 k = _k(st_, m.start())

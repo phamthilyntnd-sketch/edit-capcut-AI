@@ -981,6 +981,8 @@ def zoom_doan(cfg, pieces, nd, punch):
         return [punch if i % 2 and punch > 1.001 else 1.0 for i in range(len(pieces))]
     g = nhom_video(cfg) or "review"
     manh = 1.10 if g in ("sang", "chuyen") else 1.12   # > 1.12 dễ cắt mất đỉnh đầu ở cảnh cận
+    if cfg.get("hieu_ung_dong"):                       # kiểu Mike: rộng / cận rõ rệt giữa các phần (đầu đủ chỗ: xem _dau_tren)
+        manh = float(cfg.get("zoom_manh", 1.18 if g not in ("sang", "chuyen") else 1.15))
     out = []
     for i, p in enumerate(pieces):
         lo = _loai_tai(nd, p["s"] + 0.25)

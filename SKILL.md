@@ -54,6 +54,17 @@ Người dùng: "cần các hiệu ứng video của Mike, tạo 1 bản riêng"
   "TUI HIEU UNG DONG (thu)", "KB4 HIEU UNG DONG (thu)"): lint 0 lỗi, khoá màu 3/3, hoạt ảnh chữ đủ. CHƯA xem trong CapCut
   (khoá màu + cỡ chữ thật cần người dùng mở kiểm). Chia khung chưa thử được (chưa có video có cảnh trám ngang).
 - Sửa kèm: `may.json` có BOM (bộ cài Windows ghi) làm skill không đọc được → không tách người cho bố cục chữ; nay đọc utf-8-sig.
+- **NÂNG CẤP 12/12/2026 — CẮT + PHỤ ĐỀ CHUẨN NHƯ MIKE** (bật trong `hieu_ung_dong: true`):
+  - **Nhịp khung**: mở đầu RỘNG; đổi rộng ↔ cận mạnh (1.22, sang/chuyên gia 1.18; `zoom_manh`) chỉ ở đầu câu/phần và cách
+    lần đổi trước ≥ `khung_cach` 5.5s; vết cắt nhảy thật luôn đổi khung. Cận thì DỜI KHUNG LÊN (tâm ~42% chiều cao,
+    `zoom_cy`) giữ đỉnh đầu. Tắt: `"nhip_khung": "cu"`.
+  - **Phụ đề BIÊN TẬP** (giống người dựng viết tay): Claude viết `projects/<du-an>/phu-de.json` cho MỖI câu —
+    `[{"khi": "<2–4 chữ đầu câu>", "phu_de": ["dòng 1/dòng 2", "…"]}]`, `/` = xuống dòng, `*cụm*` = cụm nhấn (màu thương
+    hiệu, nghiêng có chân). Viết RÚT GỌN: bỏ từ đệm (nè, nha, thì, với lại…), mỗi nhóm ≤ ~26 ký tự, 1 dòng ngắn + 1 dòng
+    nhấn, sửa chữ Whisper nghe sai, không vắt 2 câu. Skill tự canh giờ theo chữ đầu mỗi nhóm. Câu không có trong file →
+    tự chia: theo câu, sửa `fix` trên cả câu, bỏ đệm đầu/cuối câu, ngắt ở chỗ nghỉ khi nói / trước từ nối, không cắt đôi
+    từ ghép (danh sách `TU_GHEP`) hay tên riêng, nhấn cụm 1–3 từ. Giữ đệm: `"phu_de_giu_dem": true`.
+  - **Cảnh trám cuối video** (cửa hàng / sản phẩm, 25% cuối) luôn TOÀN KHUNG, không đặt vào khung thẻ.
 - **NÂNG CẤP 11/12/2026** (người dùng: "nâng cấp lên giống Mike tiếp"; so KB4 với bản Mike: ~65% → ~78%). Thêm 3 phần,
   bật sẵn trong `hieu_ung_dong: true` (tắt riêng: `{"do_hoa": false, "khung_tram": false, "chu_nghieng": false}`):
   - **Đồ hoạ minh hoạ** (track `Do hoa…`, tối đa 1 mỗi kiểu): *dấu mộc* (chữ đỏ nghiêng trên nền kem, đập vào 2.1→1 +

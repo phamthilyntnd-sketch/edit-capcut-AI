@@ -159,53 +159,197 @@ def _diem_vung(ban_do, a, b, y0, y1):
 
 
 
+DEM_CUOI = {"nè", "nha", "nhé", "nhá", "đó", "à", "ạ", "ha", "hen", "luôn nha", "đâu nha"}   # đệm cuối câu: bỏ khỏi phụ đề
+DEM_DAU = {"thì", "rồi", "à", "ừ", "ờ"}
+
+
+TU_GHEP = set(_bd(x) for x in """tỷ lệ|sử dụng|hỗ trợ|thiết kế|thanh thoát|bất kỳ|vô tình|đàn hồi|biến dạng|khuôn mặt|nhân viên|tư vấn
+cửa hàng|địa chỉ|chất liệu|sản phẩm|khách hàng|giá cả|chất lượng|ưu đãi|miễn phí|giao hàng|thanh toán|bảo hành|chính hãng
+tự nhiên|mềm mại|sang trọng|đơn giản|tiện lợi|an toàn|hiệu quả|trải nghiệm|tinh tế|tinh xảo|thoải mái|lịch sự|đối tác
+văn phòng|thực tế|nhu cầu|đặc biệt|kích thước|màu sắc|thời trang|phong cách|làn da|mỹ phẩm|dưỡng ẩm|làm sạch|đường nét
+sống mũi|cả ngày|vết đỏ|siêu nhẹ|siêu dẻo|nhẹ tay|cầm lên|chi tiết|đường may|tỉ mỉ|bền đẹp|dễ chịu|thông minh|rộng rãi
+đựng đồ|đi làm|đi chơi|hằng ngày|mỗi ngày|công dụng|thành phần|nguồn gốc|xuất xứ|uy tín|cam kết|hoàn tiền|đổi trả
+số lượng|có hạn|giá rẻ|giá tốt|hôm nay|ngay bây giờ|liền tay|chốt đơn|giỏ hàng|đặt hàng|mua hàng|nhắn tin|liên hệ
+gia đình|con cái|vợ chồng|bạn bè|người dùng|mọi người|chị em|anh em|các bạn|nhân dịp|khuyến mãi|giảm giá|tặng kèm
+quà tặng|mắt kính|gọng kính|tròng kính|kính mắt|túi xách|da thật|chống nước|chống trầy|cao cấp|bình dân|nhỏ gọn
+bên ngoài|bên trong|kết hợp|điện thoại|độc đáo|chìa khóa|cẩu thả|trên mạng|xem kỹ|cận cảnh|êm tay|độ bóng|rất là|quá là
+cực kỳ|đúng không|phải không|chắc chắn|trên ảnh|dây đeo|đeo chéo|đeo vai|phụ kiện|đi kèm|có thể|bởi vì|cho nên|vì vậy|nói chung|thật sự|thực sự|hiện nay|bây giờ|lúc nào""".replace("\n", "|").split("|"))
+NGAT_TRUOC = set("""và với cho của là thì mà để khi còn trong tại từ đến hay hoặc nhưng nên vì nếu như theo cùng
+mà còn được rồi đều vẫn lại""".split())
+
+
+def _phat(toks, i, gaps=None):
+    """Điểm phạt khi ngắt NGAY TRƯỚC toks[i] (âm = chỗ ngắt đẹp). gaps[i] = khoảng nghỉ (s) trước toks[i] khi nói:
+    tiếng trong 1 từ ghép nói liền (~0s), giữa 2 cụm hay có nghỉ nhỏ -> nghỉ càng dài càng nên ngắt."""
+    a, b = toks[i - 1], toks[i]
+    g = -min(14.0, gaps[i] * 90) if gaps else 0.0
+    if a[:1].isupper() and b[:1].isupper() or (a[:1].isupper() and re.match(r"\d", b)) or re.match(r"\d", a) and b[:1].isupper():
+        return 60                                    # tên riêng / địa chỉ: không tách
+    if a.endswith((",", ";", ":")):
+        return -12 + g
+    if b.lower() in NGAT_TRUOC and not (b.lower() == "là" and a.lower() in ("rất", "quá", "cực", "kỳ", "thì", "đó", "này", "gọi", "như", "nên")):
+        return -8 + g
+    if a.lower() in NGAT_TRUOC:
+        return 10 + g                                # đừng để từ nối treo cuối dòng
+    if _bd(a + " " + b) in TU_GHEP:
+        return 40                                    # từ ghép quen thuộc: không cắt đôi
+    if a.lower() not in PHO and b.lower() not in PHO:
+        return 9 + g                                 # 2 tiếng nội dung liền nhau: hay là 1 từ ghép
+    return g
+
+
+def _cat_tot(toks, k, gaps=None):
+    """Chia toks thành k phần dài gần bằng nhau, ngắt ở chỗ tự nhiên (quy hoạch động)."""
+    n = len(toks)
+    if k <= 1 or n <= 1:
+        return [toks]
+    k = min(k, n)
+    muc = len(" ".join(toks)) / k
+    INF = float("inf")
+    f = [[INF] * (n + 1) for _ in range(k + 1)]
+    tr = [[0] * (n + 1) for _ in range(k + 1)]
+    f[0][0] = 0
+    for j in range(1, k + 1):
+        for e in range(1, n + 1):
+            for b in range(j - 1, e):
+                if f[j - 1][b] == INF:
+                    continue
+                L = len(" ".join(toks[b:e]))
+                c = f[j - 1][b] + (L - muc) ** 2 / max(muc, 1) + (_phat(toks, b, gaps) if b else 0) + (25 if e - b == 1 and n > 2 else 0)
+                if c < f[j][e]:
+                    f[j][e], tr[j][e] = c, b
+    out, e = [], n
+    for j in range(k, 0, -1):
+        b = tr[j][e]
+        out.append(toks[b:e]); e = b
+    return out[::-1]
+
+
+def _chia_deu(toks, toi_da=32, gaps=None):
+    """Chia 1 câu thành các nhóm (<= toi_da ký tự / nhóm), ngắt ở chỗ tự nhiên, không để từ lẻ."""
+    L = len(" ".join(toks))
+    return _cat_tot(toks, max(1, -(-L // toi_da)), gaps)
+
+
+def _hai_dong(txt, gaps=None):
+    toks = txt.split()
+    if len(txt) > 16 and len(toks) >= 3:
+        a, b = _cat_tot(toks, 2, gaps)
+        return " ".join(a) + "\n" + " ".join(b)
+    return txt
+
+
+def _cum_nhan(txt):
+    """Từ nhấn: CỤM 1–3 từ nội dung (số trước, rồi cụm dài nhất) -> (vị trí đầu, cuối) trên chuỗi (\n = 1 ký tự)."""
+    flat = txt.replace("\n", " ").split()
+    noi = [not (_bd(re.sub(r"\W", "", t)) == "" or t.lower() in PHO) for t in flat]
+    best = None
+    for i in range(len(flat)):
+        if not noi[i]:
+            continue
+        j = i
+        while j + 1 < len(flat) and noi[j + 1] and j - i < 2 and "\n" not in " ".join(flat[i:j + 2]):
+            j += 1
+        cum = " ".join(flat[i:j + 1])
+        diem = (1 if re.search(r"\d", cum) else 0, len(cum))
+        if best is None or diem > best[0]:
+            best = (diem, i, j)
+    if not best:
+        return None
+    _, i, j = best
+    pos = len(" ".join(flat[:i])) + (1 if i else 0)
+    return (pos, pos + len(" ".join(flat[i:j + 1])))
+
+
+def _ghep_tg(cau, toks_moi):
+    """Gán mốc thời gian cho các từ sau khi sửa (số từ có thể đổi): theo vị trí tỉ lệ trong câu."""
+    n0, n1 = len(cau), len(toks_moi)
+    return [(cau[min(n0 - 1, int(i * n0 / n1))]["ts"], cau[min(n0 - 1, int(i * n0 / n1))]["te"]) for i in range(n1)]
+
+
 def phu_de(P, cfg, words, fix, mau, y_mac_dinh, an):
-    """-> [{text, a, b, nhan:(i0,i1) | None}] nhóm phụ đề."""
-    nhom, cur = [], []
-    for k, w in enumerate(words):
-        if cur:
-            gap = w["ts"] - cur[-1]["te"]
-            dai = sum(len(x["w"]) + 1 for x in cur) + len(w["w"])
-            if gap > 0.55 or dai > 30 or re.search(r"[.?!…]$", cur[-1]["w"]) or (dai > 18 and re.search(r",$", cur[-1]["w"])):
-                nhom.append(cur); cur = []
+    """-> [{text, a, b, nhan:(i0,i1) | None}] nhóm phụ đề, kiểu BIÊN TẬP (12/12):
+    · chia theo CÂU (đoạn Whisper mới viết hoa / dấu chấm / nghỉ > 0.8s) — không nhóm nào vắt qua 2 câu;
+    · sửa chữ (fix) trên CẢ CÂU trước khi chia (cụm sửa không bị cắt đôi);
+    · bỏ từ đệm cuối câu (nè, nha, đó…) và đầu câu (thì, rồi…) — "phu_de_giu_dem": true để giữ;
+    · chia đều theo độ dài (<= 24 ký tự / nhóm), không để từ lẻ; 2 dòng cân nhau; nhấn CỤM 1–3 từ;
+    · noi-dung.json có "phu_de": ["dòng/dòng", ...] cho câu đó -> dùng đúng chữ biên tập ("*cụm*" = nhấn)."""
+    nd, bien_tap = [], []
+    for ten, ds in (("noi-dung.json", nd), ("phu-de.json", bien_tap)):
+        try:
+            ds += json.loads((P / ten).read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    cau_ds, cur = [], []
+    for w in words:
+        if cur and (w["ts"] - cur[-1]["te"] > 0.8 or re.search(r"[.?!…]$", cur[-1]["w"])
+                    or (w.get("g") != cur[-1].get("g") and w["w"][:1].isupper())):
+            cau_ds.append(cur); cur = []
         cur.append(w)
     if cur:
-        nhom.append(cur)
+        cau_ds.append(cur)
     out = []
-    for j, g in enumerate(nhom):
-        toks = [re.sub(r"[.?!…,;:]+$", "", x["w"]) for x in g]
-        toks = [t for t in toks if t]
-        if not toks:
+    giu_dem = cfg.get("phu_de_giu_dem")
+    for ci, cau in enumerate(cau_ds):
+        het = (cau_ds[ci + 1][0]["ts"] - 0.04) if ci + 1 < len(cau_ds) and cau_ds[ci + 1][0]["ts"] - cau[-1]["te"] < 0.9 \
+            else cau[-1]["te"] + 0.25
+        mid = (cau[0]["s"] + cau[-1]["e"]) / 2
+        bt = next((c.get("phu_de") for c in nd if c.get("phu_de") and c["a"] - 0.3 <= mid <= c["b"] + 0.3), None)
+        if not bt:                                     # phu-de.json: [{"khi": "<vài chữ đầu câu>", "phu_de": [...]}]
+            chuoi = " ".join(_bd(re.sub(r"[^\w%]", "", t)) for t in fix(" ".join(x["w"] for x in cau)).split())
+            bt = next((c["phu_de"] for c in bien_tap if c.get("khi")
+                       and " ".join(_bd(re.sub(r"[^\w%]", "", t)) for t in c["khi"].split()) in chuoi), None)
+        if bt:                                         # chữ biên tập sẵn: mỗi nhóm bắt đầu lúc nói chữ đầu của nhóm
+            tong = sum(len(x) for x in bt)
+            t0, t1, da = cau[0]["ts"] - 0.04, het, 0
+            bd_cau = [_bd(re.sub(r"[^\w%]", "", fix(w["w"]))) for w in cau]
+            moc, con_tro = [], 0
+            for gi, x in enumerate(bt):
+                dau = [_bd(re.sub(r"[^\w%]", "", t)) for t in x.replace("*", "").replace("/", " ").split()][:2]
+                k = next((i for i in range(con_tro, len(cau)) if dau and bd_cau[i] == dau[0]
+                          and (len(dau) < 2 or i + 1 >= len(cau) or bd_cau[i + 1] == dau[1])), None)
+                if gi == 0:
+                    k = 0
+                moc.append(cau[k]["ts"] - 0.04 if k is not None else None)
+                con_tro = k + 1 if k is not None else con_tro
+            A = []
+            for gi, x in enumerate(bt):                # mốc đầu nhóm: theo chữ khớp, không khớp thì theo tỉ lệ độ dài
+                a = moc[gi] if moc[gi] is not None else t0 + (t1 - t0) * da / tong
+                A.append(max(a, A[-1] + 0.4) if A else a)
+                da += len(x)
+            A.append(t1)
+            for gi, x in enumerate(bt):
+                x = re.sub(r"\s*/\s*", "/", x.strip())
+                a, b_ = A[gi], max(A[gi + 1], A[gi] + 0.4)
+                txt = x.replace("*", "").replace("/", "\n").strip()
+                m = re.search(r"\*([^*]+)\*", x.replace("/", "\n"))
+                nhan = None
+                if m:
+                    pos = len(x.replace("/", "\n")[:m.start()].replace("*", ""))
+                    nhan = (pos, pos + len(m.group(1)))
+                out.append({"text": txt, "a": round(max(0.0, a), 3), "b": round(b_, 3), "nhan": nhan})
             continue
-        txt = fix(" ".join(toks))
-        dau_cau = j == 0 or re.search(r"[.?!…]$", nhom[j - 1][-1]["w"]) or g[0]["ts"] - nhom[j - 1][-1]["te"] > 0.8
-        if not dau_cau and txt and not g[0]["w"][:1].isupper():
-            txt = txt[0].lower() + txt[1:]
-        toks = txt.split()
-        if len(txt) > 16 and len(toks) >= 3:              # 2 dòng cân nhau
-            best = min(range(1, len(toks)), key=lambda c: abs(len(" ".join(toks[:c])) - len(" ".join(toks[c:]))))
-            txt = " ".join(toks[:best]) + "\n" + " ".join(toks[best:])
-        a = g[0]["ts"] - 0.04
-        b = (nhom[j + 1][0]["ts"] - 0.04) if j + 1 < len(nhom) and nhom[j + 1][0]["ts"] - g[-1]["te"] < 0.9 else g[-1]["te"] + 0.25
-        # từ nhấn: số trước, rồi từ nội dung dài nhất
-        cand = [(1 if re.search(r"\d", t) else 0, len(_bd(t)), i) for i, t in enumerate(txt.replace("\n", " ").split())
-                if _bd(re.sub(r"\W", "", t)) and t.lower() not in PHO]
-        nhan = None
-        if cand:
-            _, _, i = max(cand)
-            flat = txt.replace("\n", " ").split()
-            pos = len(" ".join(flat[:i])) + (1 if i else 0)
-            nhan = (pos, pos + len(flat[i]))
-        out.append({"text": txt, "a": round(max(0.0, a), 3), "b": round(b, 3), "nhan": nhan})
-    # gộp nhóm quá ngắn (< 0,7s) vào nhóm trước nếu vừa
-    gon = []
-    for x in out:
-        if gon and x["b"] - x["a"] < 0.7 and len(gon[-1]["text"]) + len(x["text"]) <= 30 and "\n" not in gon[-1]["text"]:
-            p = gon[-1]
-            p["text"], p["b"] = p["text"] + "\n" + x["text"], x["b"]
-            continue
-        gon.append(x)
-    return [x for x in gon if not any(a0 < x["b"] and x["a"] < b0 for a0, b0 in an)]
+        goc = [re.sub(r"[.?!…,;:]+$", "", x["w"]) for x in cau]
+        toks = fix(" ".join(t for t in goc if t)).split()
+        if not giu_dem:
+            while len(toks) > 2 and (toks[-1].lower() in DEM_CUOI or " ".join(toks[-2:]).lower() in DEM_CUOI):
+                toks = toks[:-2] if " ".join(toks[-2:]).lower() in DEM_CUOI else toks[:-1]
+            while len(toks) > 2 and toks[0].lower() in DEM_DAU:
+                toks = toks[1:]
+        if not toks or (len(toks) == 1 and (toks[0].lower() in PHO or toks[0].lower() in ("cái", "này", "à", "ừ", "ờ"))):
+            continue                                   # câu chỉ 1 tiếng đệm: không làm phụ đề
+        tg = _ghep_tg(cau, toks)
+        gaps = [0.0] + [max(0.0, tg[i][0] - tg[i - 1][1]) for i in range(1, len(tg))]
+        k = 0
+        nh = _chia_deu(toks, int(cfg.get("phu_de_toi_da", 32)), gaps)
+        for gi, g in enumerate(nh):
+            a = tg[k][0] - 0.04
+            gp = [0.0] + gaps[k + 1:k + len(g)]
+            k += len(g)
+            b = (tg[k][0] - 0.04) if gi + 1 < len(nh) else het
+            txt = _hai_dong(" ".join(g), gp)
+            out.append({"text": txt, "a": round(max(0.0, a), 3), "b": round(b, 3), "nhan": _cum_nhan(txt)})
+    return [x for x in out if x["b"] - x["a"] > 0.2 and not any(a0 < x["b"] and x["a"] < b0 for a0, b0 in an)]
 
 
 # ------------------------------------------------------------------ 1. chữ sau đầu
@@ -604,6 +748,7 @@ def them(P, cfg, ctx):
         tram = next((t for t in tracks if t["name"] == "Canh tram"), None)
         nen, ban_sao, khung, goc_nho = [], [], [], []
         luot = 0
+        cuoi = max(broll, key=lambda b: b["start"])
         for b in sorted(broll, key=lambda b: b["start"]):
             it = next((x for x in (tram or {}).get("items", []) if x["ref"] == b["ref"]), None)
             if not it:
@@ -628,7 +773,8 @@ def them(P, cfg, ctx):
                 hau["bao"].append(f"chia khung {b['start']:.1f}s")
                 sfx.append((b["start"], "whoosh", 0.22))
             elif phan["khung_tram"] and g.get("khung") is not False and (
-                    g.get("khung") or (luot % 3 == 1 and b["duration"] >= 2.0 and b["start"] > 3.0)):
+                    g.get("khung") or (luot % 3 == 1 and b["duration"] >= 2.0 and b["start"] > 3.0
+                                       and not (b is cuoi and b["start"] > total * 0.75))):   # cảnh kết: toàn khung (Mike)
                 # KHUNG CẢNH TRÁM: cảnh trám thành thẻ bo góc trên nền trơn, người nói thu nhỏ ở góc dưới phải
                 ref, d = it["ref"], b["duration"]
                 toi = len(khung) % 2 == 1
@@ -739,7 +885,8 @@ def them(P, cfg, ctx):
             hau["font"][x["chu"]] = 800
             for c in tach_nen(ctx["aroll_v"], pieces, x["a"], x["b"], dir_, ref):
                 items_v.append({"path": c["path"], "start": c["start"], "duration": c["duration"], "sourceStart": 0,
-                                "volume": 0, "ref": f"{ref}_n{c['i']}", **({"scale": zs[c["i"]]} if zs[c["i"]] > 1.001 else {})})
+                                "volume": 0, "ref": f"{ref}_n{c['i']}", **({"scale": zs[c["i"]]} if zs[c["i"]] > 1.001 else {}),
+                                **({"y": ctx["zy"][c["i"]]} if ctx.get("zy") and ctx["zy"][c["i"]] else {})})
                 hau["chroma"].append({"start": c["start"], "key": c["key"]})
             sfx.append((x["a"], "boom" if j == 0 else "whoosh", 0.2))
             hau["bao"].append(f"sau đầu «{x['chu']}» {x['a']:.1f}s")

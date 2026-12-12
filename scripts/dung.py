@@ -972,6 +972,15 @@ def tach_theo_cau(cfg, pieces, nd):
     return out
 
 
+def zoom_y(cfg, z):
+    """Cận mạnh kiểu Mike: dời khung lên (tâm khung ở ~42% chiều cao gốc) để giữ đỉnh đầu, cắt bớt phần dưới.
+    Trả y CapCut (âm = dời ảnh xuống); vẫn phủ kín khung (tâm >= 0.5/z)."""
+    if z <= 1.001 or not cfg.get("hieu_ung_dong"):
+        return 0.0
+    cy = max(float(cfg.get("zoom_cy", 0.42)), 0.5 / z + 0.004)
+    return round(-2 * (0.5 - cy) * z, 4) if cy < 0.5 else 0.0
+
+
 def zoom_doan(cfg, pieces, nd, punch):
     """CẮT GHÉP ĐA DẠNG: độ phóng của từng đoạn A-roll theo nội dung câu (thay cho xen kẽ 1 / 1.08 cố định):
     câu chi tiết / thông số / hướng dẫn -> khung RỘNG 1.0 (thấy sản phẩm trên tay); câu mở đầu / hỏi / giá / ưu đãi / kêu
@@ -981,8 +990,20 @@ def zoom_doan(cfg, pieces, nd, punch):
         return [punch if i % 2 and punch > 1.001 else 1.0 for i in range(len(pieces))]
     g = nhom_video(cfg) or "review"
     manh = 1.10 if g in ("sang", "chuyen") else 1.12   # > 1.12 dễ cắt mất đỉnh đầu ở cảnh cận
-    if cfg.get("hieu_ung_dong"):                       # kiểu Mike: rộng / cận rõ rệt giữa các phần (đầu đủ chỗ: xem _dau_tren)
-        manh = float(cfg.get("zoom_manh", 1.18 if g not in ("sang", "chuyen") else 1.15))
+    if cfg.get("hieu_ung_dong"):                       # kiểu Mike: rộng / cận rõ rệt giữa các phần (đầu đủ chỗ: zoom_y)
+        manh = float(cfg.get("zoom_manh", 1.22 if g not in ("sang", "chuyen") else 1.18))
+        if cfg.get("nhip_khung", "mike") == "mike":
+            # NHỊP KHUNG KIỂU MIKE (12/12): mở đầu RỘNG; đổi khung (rộng <-> cận mạnh) chỉ ở đầu phần/câu và cách lần đổi
+            # trước >= "khung_cach" (5.5s) — không đổi khung mỗi 3s; vết cắt nhảy thật (bỏ 1 khúc) thì luôn đổi để che.
+            cach = float(cfg.get("khung_cach", 5.5))
+            out, moc, z = [], 0.0, 1.0
+            for i, p in enumerate(pieces):
+                nhay = i > 0 and abs(p["s"] - pieces[i - 1]["e"]) > 0.05
+                con = (pieces[i + 1]["o"] if i + 1 < len(pieces) else p["o"] + p["e"] - p["s"]) - p["o"]
+                if i > 0 and (nhay or (p["o"] - moc >= cach and con >= 1.5)):
+                    z, moc = (manh if z < 1.001 else 1.0), p["o"]
+                out.append(round(z, 3))
+            return out
     out = []
     for i, p in enumerate(pieces):
         lo = _loai_tai(nd, p["s"] + 0.25)
@@ -1856,7 +1877,8 @@ def main():
             o0 = p["o"]
             o1 = pieces[i + 1]["o"] if i + 1 < len(pieces) else total
             main.append({"path": str(aroll_v), "start": fr(o0), "duration": fr(o1 - o0), "sourceStart": p["s"],
-                         "volume": vol, "ref": f"a{i}", **({"scale": zs[i]} if zs[i] > 1.001 else {})})
+                         "volume": vol, "ref": f"a{i}", **({"scale": zs[i]} if zs[i] > 1.001 else {}),
+                         **({"y": zoom_y(cfg, zs[i])} if zoom_y(cfg, zs[i]) else {})})
         us = [round(x["start"] * 1e6) for x in main] + [round(total * 1e6)]   # khít tuyệt đối (micro giây nguyên)
         for k_, x in enumerate(main):
             x["start"] = us[k_] / 1e6
@@ -2056,7 +2078,7 @@ def main():
         hud = None
         if cfg.get("hieu_ung_dong"):   # gói HIỆU ỨNG ĐỘNG (hieu_ung_dong.py): chữ sau đầu, phụ đề động, thẻ đồ hoạ, chia khung
             import hieu_ung_dong
-            hud = hieu_ung_dong.them(P, cfg, {"pieces": pieces, "total": total, "broll": broll, "aroll_v": aroll_v, "zs": zs,
+            hud = hieu_ung_dong.them(P, cfg, {"pieces": pieces, "total": total, "broll": broll, "aroll_v": aroll_v, "zs": zs, "zy": [zoom_y(cfg, z_) for z_ in zs],
                                               "tracks": tracks, "ops": ops, "mau": GREEN, "sfx": sfx_file,
                                               "fix": lambda s_: apply_fix(s_, cfg.get("fix", {}))})
         spec = {"name": name, "width": W, "height": H, "fps": FPS, "tracks": tracks, "operations": ops}
